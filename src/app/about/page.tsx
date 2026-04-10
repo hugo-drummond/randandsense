@@ -13,7 +13,7 @@ export default function AboutPage() {
 
       <div className="mt-10 space-y-6 text-[var(--text-light)] leading-relaxed">
         <p>
-          Hi, I&apos;m Hugo. I started Rand and Sense because I was tired of budgeting tools that didn&apos;t work for South Africans.
+          Hi, I&apos;m Liam. I started Rand and Sense because I was tired of budgeting tools that didn&apos;t work for South Africans.
         </p>
         <p>
           Every app I tried was in dollars. Every template assumed American tax brackets and tipping culture. None of them understood load-shedding anxiety, petrol price hikes, or the reality of making your salary stretch to the end of the month in Rands.
