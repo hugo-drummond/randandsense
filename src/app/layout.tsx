@@ -1,0 +1,31 @@
+import type { Metadata } from "next";
+import { Geist } from "next/font/google";
+import "./globals.css";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import WhatsAppButton from "@/components/WhatsAppButton";
+
+const geist = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
+
+export const metadata: Metadata = {
+  title: "Rand and Sense — Budget Planners for South Africa",
+  description: "Digital budget planners and trackers in Rands. Works with GoodNotes, OneNote, Notability, or print at home. Get your money sorted.",
+  openGraph: {
+    title: "Rand and Sense",
+    description: "Digital budget planners for South Africans who want to get their money sorted.",
+    type: "website",
+  },
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" className={`${geist.variable} h-full antialiased`}>
+      <body className="min-h-full flex flex-col">
+        <Header />
+        <main className="flex-1">{children}</main>
+        <Footer />
+        <WhatsAppButton />
+      </body>
+    </html>
+  );
+}

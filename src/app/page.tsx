@@ -1,0 +1,135 @@
+import Link from "next/link";
+import ProductCard from "@/components/ProductCard";
+import { products } from "@/data/products";
+
+const faqs = [
+  { q: "What format are the planners in?", a: "All planners are delivered as PDF files. Use them digitally on iPad (GoodNotes, Notability), tablet, computer (OneNote), or print them at home." },
+  { q: "Can I use these on my phone?", a: "Yes! The PDFs work on any device. They're optimised for tablets and printing, but you can view and fill them in on your phone too." },
+  { q: "Are prices in South African Rands?", a: "Yes — all prices are in ZAR. No hidden fees, no dollar conversions, no surprises." },
+];
+
+export default function Home() {
+  const featured = products.filter((p) => p.featured);
+  return (
+    <>
+      {/* Hero */}
+      <section className="bg-[var(--primary)] text-white">
+        <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28 text-center">
+          <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl md:text-6xl">
+            Get your <span className="text-[var(--accent)]">rands</span> in order
+          </h1>
+          <p className="mx-auto mt-6 max-w-2xl text-lg text-gray-300">
+            Digital budget planners and trackers built for South Africans. Works with GoodNotes, OneNote, Notability, or print at home. No apps. No subscriptions. Just you and your money.
+          </p>
+          <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
+            <Link href="/products" className="rounded-lg bg-[var(--accent)] px-8 py-3 text-lg font-semibold text-white hover:opacity-90 transition-opacity">
+              Shop Planners
+            </Link>
+            <Link href="/free" className="rounded-lg border border-white/30 px-8 py-3 text-lg font-semibold text-white hover:bg-white/10 transition-colors">
+              Get Free Planner
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Works With */}
+      <section className="border-b border-[var(--card-border)] bg-[var(--card)] py-8">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+          <p className="text-center text-sm font-medium text-[var(--text-light)]">
+            Works with &nbsp;
+            <span className="font-semibold text-[var(--primary)]">GoodNotes</span> &middot;{" "}
+            <span className="font-semibold text-[var(--primary)]">Notability</span> &middot;{" "}
+            <span className="font-semibold text-[var(--primary)]">OneNote</span> &middot;{" "}
+            <span className="font-semibold text-[var(--primary)]">Print at Home</span>
+          </p>
+        </div>
+      </section>
+
+      {/* Featured Products */}
+      <section className="py-16 sm:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+          <h2 className="text-center text-3xl font-bold text-[var(--primary)]">Popular Planners</h2>
+          <p className="mx-auto mt-3 max-w-xl text-center text-[var(--text-light)]">
+            Simple, practical tools to help you budget, save, and pay off debt — all in Rands.
+          </p>
+          <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            {featured.map((p) => (
+              <ProductCard key={p.slug} product={p} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* How It Works */}
+      <section className="bg-[var(--card)] py-16 sm:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+          <h2 className="text-center text-3xl font-bold text-[var(--primary)]">How It Works</h2>
+          <div className="mt-12 grid gap-8 sm:grid-cols-3">
+            {[
+              { step: "1", title: "Choose your planner", desc: "Pick the planner that fits your needs — budgeting, debt payoff, or the full bundle." },
+              { step: "2", title: "Download instantly", desc: "Get your PDF delivered to your inbox straight away. No waiting, no shipping." },
+              { step: "3", title: "Start tracking", desc: "Open in GoodNotes, OneNote, or print it out. Fill it in daily and watch your finances improve." },
+            ].map((s) => (
+              <div key={s.step} className="text-center">
+                <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[var(--accent)] text-xl font-bold text-white">
+                  {s.step}
+                </div>
+                <h3 className="mt-4 text-lg font-bold text-[var(--primary)]">{s.title}</h3>
+                <p className="mt-2 text-sm text-[var(--text-light)]">{s.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Quiz CTA */}
+      <section className="py-16 sm:py-24">
+        <div className="mx-auto max-w-3xl px-4 text-center sm:px-6">
+          <h2 className="text-3xl font-bold text-[var(--primary)]">Not sure where to start?</h2>
+          <p className="mt-4 text-lg text-[var(--text-light)]">
+            Take our 60-second quiz and we&apos;ll recommend the right planner for your situation.
+          </p>
+          <Link href="/quiz" className="mt-8 inline-block rounded-lg bg-[var(--accent)] px-8 py-3 text-lg font-semibold text-white hover:opacity-90 transition-opacity">
+            Take the Quiz
+          </Link>
+        </div>
+      </section>
+
+      {/* FAQ Preview */}
+      <section className="bg-[var(--card)] py-16 sm:py-24">
+        <div className="mx-auto max-w-3xl px-4 sm:px-6">
+          <h2 className="text-center text-3xl font-bold text-[var(--primary)]">Quick Questions</h2>
+          <div className="mt-10 space-y-6">
+            {faqs.map((f) => (
+              <div key={f.q}>
+                <h3 className="font-semibold text-[var(--primary)]">{f.q}</h3>
+                <p className="mt-1 text-sm text-[var(--text-light)]">{f.a}</p>
+              </div>
+            ))}
+          </div>
+          <div className="mt-8 text-center">
+            <Link href="/faq" className="text-[var(--accent)] font-semibold hover:underline">See all FAQs &rarr;</Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Final CTA */}
+      <section className="bg-[var(--primary)] py-16 sm:py-24 text-white text-center">
+        <div className="mx-auto max-w-3xl px-4 sm:px-6">
+          <h2 className="text-3xl font-bold">Ready to get your money sorted?</h2>
+          <p className="mt-4 text-lg text-gray-300">
+            Stop guessing where your money goes. Start tracking it today.
+          </p>
+          <div className="mt-8 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
+            <Link href="/products" className="rounded-lg bg-[var(--accent)] px-8 py-3 text-lg font-semibold text-white hover:opacity-90 transition-opacity">
+              Shop Planners
+            </Link>
+            <Link href="/free" className="rounded-lg border border-white/30 px-8 py-3 text-lg font-semibold text-white hover:bg-white/10 transition-colors">
+              Try Free Planner
+            </Link>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
