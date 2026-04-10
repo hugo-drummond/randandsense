@@ -1,11 +1,18 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { Product } from "@/data/products";
 
 export default function ProductCard({ product }: { product: Product }) {
   return (
     <Link href={`/products/${product.slug}`} className="group flex flex-col rounded-2xl border border-[var(--card-border)] bg-[var(--card)] p-6 shadow-sm transition-shadow hover:shadow-lg">
-      <div className="mb-4 flex h-48 items-center justify-center rounded-xl bg-gradient-to-br from-[var(--primary)] to-[var(--secondary)]">
-        <span className="text-4xl">{product.type === "bundle" ? "\u{1F4E6}" : "\u{1F4CB}"}</span>
+      <div className="relative mb-4 h-48 overflow-hidden rounded-xl bg-[var(--bg)]">
+        <Image
+          src={product.image}
+          alt={product.name}
+          fill
+          className="object-contain"
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+        />
       </div>
       {product.type === "bundle" && (
         <span className="mb-2 w-fit rounded-full bg-[var(--accent)]/10 px-3 py-1 text-xs font-semibold text-[var(--accent)]">Bundle — Save more</span>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { products, getProduct } from "@/data/products";
@@ -75,8 +76,15 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             {/* LEFT — Images */}
             <div>
               {/* Main image */}
-              <div className="flex items-center justify-center rounded-2xl bg-gradient-to-br from-[var(--primary)] to-[var(--secondary)] p-16 aspect-[4/3]">
-                <span className="text-[120px]">{product.type === "bundle" ? "📦" : "📋"}</span>
+              <div className="relative rounded-2xl bg-[var(--bg)] aspect-[4/3] overflow-hidden">
+                <Image
+                  src={product.image}
+                  alt={product.name}
+                  fill
+                  className="object-contain"
+                  sizes="(max-width: 1024px) 100vw, 60vw"
+                  priority
+                />
               </div>
 
               {/* Thumbnail strip */}

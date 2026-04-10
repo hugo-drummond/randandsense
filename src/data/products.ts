@@ -24,7 +24,7 @@ export const products: Product[] = [
     shortDescription: "Track every rand for 30 days. Daily expense pages, savings goals, spending categories.",
     whatsInside: ["30 daily tracking pages", "Monthly overview & goals page", "Expense category breakdowns", "Savings progress tracker", "30-day review & reflection"],
     pages: 36,
-    image: "/images/budget-tracker.png",
+    image: "/images/30-day-budget-tracker.png",
     featured: true,
   },
   {
@@ -37,7 +37,7 @@ export const products: Product[] = [
     shortDescription: "Pay off debts one by one. Track payments and watch them disappear.",
     whatsInside: ["Debt inventory page", "Payment schedule planner", "Monthly payment tracker", "Progress bars & milestones", "Debt-free celebration page"],
     pages: 20,
-    image: "/images/debt-tracker.png",
+    image: "/images/debt-snowball-tracker.png",
     featured: true,
   },
   {
