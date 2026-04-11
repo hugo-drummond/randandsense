@@ -123,18 +123,25 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                   )}
                 </div>
 
-                {/* Buy button */}
-                <form action="/api/checkout" method="POST" className="mt-3">
-                  <input type="hidden" name="slug" value={product.slug} />
+                {/* Buy buttons */}
+                <div className="mt-3 space-y-2">
+                  <form action="/api/checkout" method="POST">
+                    <input type="hidden" name="slug" value={product.slug} />
+                    <button
+                      type="submit"
+                      className="w-full rounded-xl bg-[var(--accent)] px-6 py-3 text-base font-bold text-white shadow-lg transition-opacity hover:opacity-90"
+                    >
+                      Buy Now
+                    </button>
+                  </form>
                   <button
-                    type="submit"
-                    className="w-full rounded-xl bg-[var(--accent)] px-6 py-3 text-base font-bold text-white shadow-lg transition-opacity hover:opacity-90"
+                    className="w-full rounded-xl border-2 border-[var(--primary)] bg-white px-6 py-3 text-base font-bold text-[var(--primary)] transition-colors hover:bg-[var(--primary)] hover:text-white"
                   >
-                    Buy Now — {product.displayPrice}
+                    Add to Basket
                   </button>
-                </form>
+                </div>
                 <p className="mt-1.5 text-center text-xs text-[var(--text-light)]">
-                  Instant download · Secure payment via Paystack
+                  Instant download · Secure payment
                 </p>
 
                 {/* Cross-sell for singles */}
@@ -238,19 +245,16 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         </div>
       </div>
 
-      {/* Mobile sticky buy button */}
+      {/* Mobile sticky buy buttons */}
       <div className="fixed bottom-0 left-0 right-0 z-40 border-t border-[var(--card-border)] bg-white p-3 shadow-lg lg:hidden">
-        <div className="flex items-center justify-between gap-4">
-          <div>
-            <p className="text-sm font-bold text-[var(--primary)]">{product.name}</p>
-            <p className="text-lg font-bold text-[var(--accent)]">{product.displayPrice}</p>
-          </div>
-          <form action="/api/checkout" method="POST">
+        <div className="flex items-center gap-2">
+          <p className="shrink-0 text-lg font-bold text-[var(--accent)]">{product.displayPrice}</p>
+          <button className="flex-1 rounded-xl border-2 border-[var(--primary)] px-3 py-2.5 text-sm font-bold text-[var(--primary)]">
+            Add to Basket
+          </button>
+          <form action="/api/checkout" method="POST" className="flex-1">
             <input type="hidden" name="slug" value={product.slug} />
-            <button
-              type="submit"
-              className="rounded-xl bg-[var(--accent)] px-6 py-3 text-sm font-bold text-white shadow-lg"
-            >
+            <button type="submit" className="w-full rounded-xl bg-[var(--accent)] px-3 py-2.5 text-sm font-bold text-white shadow-lg">
               Buy Now
             </button>
           </form>
