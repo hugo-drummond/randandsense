@@ -22,8 +22,8 @@ export default function Home() {
             Digital budget planners and trackers built for South Africans. Works with GoodNotes, OneNote, Notability, or print at home. No apps. No subscriptions. Just you and your money.
           </p>
           <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
-            <Link href="/products" className="rounded-lg bg-[var(--accent)] px-8 py-3 text-lg font-semibold text-white hover:opacity-90 transition-opacity">
-              Shop Planners
+            <Link href="/quiz" className="rounded-lg bg-[var(--accent)] px-8 py-3 text-lg font-semibold text-white hover:opacity-90 transition-opacity">
+              Take the Quiz
             </Link>
             <Link href="/free" className="rounded-lg border border-white/30 px-8 py-3 text-lg font-semibold text-white hover:bg-white/10 transition-colors">
               Get Free Planner
@@ -121,8 +121,8 @@ export default function Home() {
             Stop guessing where your money goes. Start tracking it today.
           </p>
           <div className="mt-8 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
-            <Link href="/products" className="rounded-lg bg-[var(--accent)] px-8 py-3 text-lg font-semibold text-white hover:opacity-90 transition-opacity">
-              Shop Planners
+            <Link href="/quiz" className="rounded-lg bg-[var(--accent)] px-8 py-3 text-lg font-semibold text-white hover:opacity-90 transition-opacity">
+              Take the Quiz
             </Link>
             <Link href="/free" className="rounded-lg border border-white/30 px-8 py-3 text-lg font-semibold text-white hover:bg-white/10 transition-colors">
               Try Free Planner
