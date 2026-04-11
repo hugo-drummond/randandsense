@@ -10,8 +10,9 @@ export async function POST(req: NextRequest) {
   const formData = await req.formData();
   const origin = req.headers.get("origin") || "http://localhost:3003";
 
-  // Get customer email and product slugs
+  // Get customer email, marketing opt-in, and product slugs
   const email = formData.get("email") as string | null;
+  const marketing = formData.get("marketing") === "yes";
   const slug = formData.get("slug") as string | null;
   const slugs = formData.get("slugs") as string | null;
 
@@ -55,6 +56,7 @@ export async function POST(req: NextRequest) {
         product_slugs: items.map((i) => i.slug).join(","),
         product_names: description,
         customer_email: email || "",
+        marketing_optin: marketing ? "yes" : "no",
       },
       lineItems: items.map((i) => ({
         displayName: i.name,

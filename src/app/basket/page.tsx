@@ -86,6 +86,10 @@ export default function BasketPage() {
               placeholder="Your email (for download links)"
               className="w-full rounded-lg border border-[var(--card-border)] px-4 py-3 text-sm text-[var(--text)] placeholder:text-[var(--text-light)] focus:border-[var(--primary)] focus:outline-none"
             />
+            <label className="flex items-start gap-2 text-xs text-[var(--text-light)] cursor-pointer">
+              <input type="checkbox" name="marketing" value="yes" className="mt-0.5 rounded" />
+              <span>Send me budget tips and money-saving offers</span>
+            </label>
             <button
               type="submit"
               className="w-full rounded-xl bg-[var(--accent)] px-6 py-4 text-lg font-bold text-white shadow-lg transition-opacity hover:opacity-90"
