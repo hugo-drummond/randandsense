@@ -2304,6 +2304,114 @@ def generate_student_html():
       </div>
     </div>''')
 
+    # ── BEFORE YOU START: Know Your Money ──
+    pages.append(f'''
+    <div class="page text-page">
+      <h2 style="color:{C1};">Before You Start: Know Your Money</h2>
+      <div class="divider" style="background:{C2};"></div>
+      <p class="subtitle">Before you can budget, you need to know exactly how much comes in and when.</p>
+      <table class="expense-table">
+        <thead><tr style="background:{C1};color:white;">
+          <th style="width:35%">Income Source</th><th style="width:25%">When It Hits</th><th style="width:20%">Amount</th><th style="width:20%">Frequency</th>
+        </tr></thead>
+        <tbody>
+          <tr><td style="font-weight:600;">NSFAS Living Allowance</td><td style="color:{LIGHT};">Usually 1st-7th</td><td style="color:{LIGHT};">~R4,500/month</td><td style="color:{LIGHT};">Monthly (10 months)</td></tr>
+          <tr><td style="font-weight:600;">NSFAS Book Allowance</td><td style="color:{LIGHT};">Start of semester</td><td style="color:{LIGHT};">~R5,200/year</td><td style="color:{LIGHT};">Once per semester</td></tr>
+          <tr><td style="font-weight:600;">Bursary</td><td style="color:{LIGHT};">Varies</td><td style="color:{LIGHT};">Varies</td><td style="color:{LIGHT};">Monthly or per semester</td></tr>
+          <tr><td style="font-weight:600;">Parents / Family</td><td style="color:{LIGHT};">Varies</td><td></td><td></td></tr>
+          <tr><td style="font-weight:600;">Part-time job</td><td style="color:{LIGHT};">End of month</td><td></td><td></td></tr>
+        </tbody>
+      </table>
+      <div class="tip-box" style="border-left-color:{WANTS_CLR};">
+        <strong>NSFAS warning:</strong> Your allowance may arrive late — sometimes 2nd or 3rd week. Never budget assuming it will land on the 1st. Always have a 1-week buffer.
+      </div>
+    </div>''')
+
+    # ── WORKED EXAMPLE: Ayanda's NSFAS Budget ──
+    pages.append(f'''
+    <div class="page text-page">
+      <h2 style="color:{C1};">Example: Ayanda's 4,500 Rand NSFAS Budget</h2>
+      <div class="divider" style="background:{C2};"></div>
+      <p class="subtitle">Ayanda is a 2nd-year student at UJ. She lives off-campus. Here's how she makes 4,500 rand last the whole month.</p>
+      <table class="expense-table">
+        <thead><tr style="background:{C1};color:white;">
+          <th style="width:40%">Category</th><th style="width:20%">Monthly (R)</th><th style="width:20%">Weekly (R)</th><th style="width:20%">% of Total</th>
+        </tr></thead>
+        <tbody>
+          <tr><td style="color:{NEEDS_CLR};font-weight:600;">Rent (shared flat)</td><td style="color:{LIGHT};">R1,800</td><td style="color:{LIGHT};">—</td><td style="color:{LIGHT};">40%</td></tr>
+          <tr><td style="color:{NEEDS_CLR};font-weight:600;">Food / Meals</td><td style="color:{LIGHT};">R1,200</td><td style="color:{LIGHT};">R300</td><td style="color:{LIGHT};">27%</td></tr>
+          <tr><td style="color:{NEEDS_CLR};font-weight:600;">Transport (taxi)</td><td style="color:{LIGHT};">R500</td><td style="color:{LIGHT};">R125</td><td style="color:{LIGHT};">11%</td></tr>
+          <tr><td style="color:{NEEDS_CLR};font-weight:600;">Data bundle</td><td style="color:{LIGHT};">R200</td><td style="color:{LIGHT};">—</td><td style="color:{LIGHT};">4%</td></tr>
+          <tr><td style="color:{WANTS_CLR};font-weight:600;">Entertainment</td><td style="color:{LIGHT};">R300</td><td style="color:{LIGHT};">R75</td><td style="color:{LIGHT};">7%</td></tr>
+          <tr><td style="color:{SAVINGS_CLR};font-weight:600;">Emergency buffer</td><td style="color:{LIGHT};">R500</td><td style="color:{LIGHT};">—</td><td style="color:{LIGHT};">11%</td></tr>
+          <tr class="total-row" style="border-top-color:{C1};"><td><strong>Total</strong></td><td><strong>R4,500</strong></td><td></td><td><strong>100%</strong></td></tr>
+        </tbody>
+      </table>
+      <div class="tip-box" style="border-left-color:{C2};">
+        <strong>Ayanda's secret:</strong> She meal preps every Sunday. 5 lunches for under 200 rand. She eats at the dining hall when it's included in her res fees. She never buys food on campus unless it's an emergency.
+      </div>
+    </div>''')
+
+    # ── STUDENT SURVIVAL GUIDE ──
+    pages.append(f'''
+    <div class="page text-page">
+      <h2 style="color:{C1};">Student Survival Guide</h2>
+      <div class="divider" style="background:{C2};"></div>
+      <p class="subtitle">How to stretch every rand when you're a student in SA.</p>
+      <div class="two-col">
+        <div>
+          <h3 style="font-size:13px;color:{NEEDS_CLR};margin-bottom:6px;">Cheapest Data Bundles</h3>
+          <ul>
+            <li>Use campus WiFi whenever possible</li>
+            <li>Telkom 20GB for ~R149 (best value)</li>
+            <li>WhatsApp bundles for day-to-day</li>
+            <li>Download lectures on WiFi, watch offline</li>
+            <li>Turn off auto-play on YouTube/TikTok</li>
+          </ul>
+        </div>
+        <div>
+          <h3 style="font-size:13px;color:{NEEDS_CLR};margin-bottom:6px;">Meal Prep on 500 Rand/Week</h3>
+          <ul>
+            <li>Rice + chicken + frozen veg (bulk buy)</li>
+            <li>Eggs — cheapest protein (under 3 rand each)</li>
+            <li>Oats for breakfast (under 2 rand/serving)</li>
+            <li>Beans and lentils (tinned = fast)</li>
+            <li>Peanut butter sandwiches (emergency meals)</li>
+          </ul>
+        </div>
+      </div>
+      <h3 style="font-size:13px;color:{C1};margin-top:12px;">Free Entertainment</h3>
+      <p style="font-size:13px;color:{LIGHT};line-height:1.6;">Campus events (free). Library (free WiFi + quiet space). Hiking. Home workouts (YouTube). Board games. Study groups at someone's flat. Movie nights with friends (one person's Netflix, everyone chips in for popcorn).</p>
+      <div class="tip-box" style="border-left-color:{C2};">
+        <strong>Money rule:</strong> If you can't afford it twice, you can't afford it once. That 200 rand night out? Only go if you'd be fine losing 400 rand.
+      </div>
+    </div>''')
+
+    # ── THE WEEK 3 TRAP ──
+    pages.append(f'''
+    <div class="page text-page">
+      <h2 style="color:{C1};">The Week 3 Trap</h2>
+      <div class="divider" style="background:{C2};"></div>
+      <p class="subtitle">If you always run out of money by the 3rd week, you're not alone. Here's why it happens and how to fix it.</p>
+      <div class="instructions">
+        <div class="step"><span class="step-num" style="background:{WANTS_CLR};">Why</span><p><strong>Week 1: Money lands, you feel rich.</strong> You eat out, buy data, go to socials. You spend 40% of your budget in 7 days.</p></div>
+        <div class="step"><span class="step-num" style="background:{WANTS_CLR};">Why</span><p><strong>Week 2: Still okay.</strong> You slow down a bit but still overspend by 10-15%.</p></div>
+        <div class="step"><span class="step-num" style="background:{WANTS_CLR};">Why</span><p><strong>Week 3: The crash.</strong> You've spent 70-75% of your budget. You start borrowing, skipping meals, or eating only bread.</p></div>
+      </div>
+      <h3 style="color:{NEEDS_CLR};margin-top:16px;">The Fix: The 4-Envelope System</h3>
+      <div class="instructions">
+        <div class="step"><span class="step-num" style="background:{NEEDS_CLR};">1</span><p><strong>Pay rent and fixed costs immediately</strong> when money lands. Remove them from your budget.</p></div>
+        <div class="step"><span class="step-num" style="background:{NEEDS_CLR};">2</span><p><strong>Divide what's left by 4.</strong> That's your weekly budget. No exceptions.</p></div>
+        <div class="step"><span class="step-num" style="background:{NEEDS_CLR};">3</span><p><strong>Transfer each week's money separately</strong> or use a pocket/wallet system. When it's gone, it's gone.</p></div>
+        <div class="step"><span class="step-num" style="background:{NEEDS_CLR};">4</span><p><strong>If you overspend in Week 1,</strong> you eat simpler in Week 2. The budget doesn't grow.</p></div>
+      </div>
+      <div class="goal-grid" style="margin-top:12px;">
+        <div class="goal-item"><label>My monthly money after rent (R)</label><div class="write-line"></div></div>
+        <div class="goal-item"><label>Divided by 4 = weekly budget (R)</label><div class="write-line"></div></div>
+      </div>
+    </div>''')
+
+    # How to use
     pages.append(f'''
     <div class="page text-page">
       <h2 style="color:{C1};">How To Use This Tracker</h2>
@@ -2319,6 +2427,7 @@ def generate_student_html():
       </div>
     </div>''')
 
+    # My Monthly Allowance
     pages.append(f'''
     <div class="page text-page">
       <h2 style="color:{C1};">My Monthly Allowance</h2>
@@ -2352,10 +2461,10 @@ def generate_student_html():
         </div>'''
     pages.append(_dashboard_page(C1, "Dashboard", targets_html, "Monthly Budget Progress", 10, "10-Month Academic Streak — tick each month you track"))
 
-    # 10 monthly pages (Feb-Nov academic year) with term-end summaries
+    # 10 monthly pages (Feb-Nov academic year) with semester-end summaries
     academic_months = ["February", "March", "April", "May", "June", "July",
               "August", "September", "October", "November"]
-    term_ends = {4: 1, 7: 2}  # index -> term number (May = end of Term 1, Aug = end of Term 2)
+    semester_ends = {4: 1, 9: 2}  # index -> semester number (June = end of Sem 1, November = end of Sem 2)
 
     for i, month in enumerate(academic_months):
         pages.append(f'''
@@ -2384,34 +2493,66 @@ def generate_student_html():
       <div class="page-footer">{BRAND} &middot; Student Budget &middot; {month}</div>
     </div>''')
 
-        # Term-end summaries
-        if i in term_ends:
-            term = term_ends[i]
-            term_months = academic_months[max(0, i - 4):i + 1] if term == 1 else academic_months[3:i + 1]
-            term_rows = "".join(f'<tr><td>{m}</td><td></td><td></td><td></td></tr>' for m in term_months)
+        # Semester-end summaries
+        if i in semester_ends:
+            sem = semester_ends[i]
+            sem_months = academic_months[:i + 1] if sem == 1 else academic_months[5:i + 1]
+            sem_rows = "".join(f'<tr><td>{m}</td><td></td><td></td><td></td></tr>' for m in sem_months)
             pages.append(f'''
     <div class="page text-page">
-      <h2 style="color:{C1};">Term {term} Summary</h2>
+      <h2 style="color:{C1};">Semester {sem} Review</h2>
       <div class="divider" style="background:{C2};"></div>
       <table class="expense-table">
         <thead><tr style="background:{C1};color:white;">
           <th>Month</th><th>Budget (R)</th><th>Spent (R)</th><th>Left Over (R)</th>
         </tr></thead>
         <tbody>
-          {term_rows}
-          <tr class="total-row" style="border-top-color:{C1};"><td><strong>Term Total</strong></td><td></td><td></td><td></td></tr>
+          {sem_rows}
+          <tr class="total-row" style="border-top-color:{C1};"><td><strong>Semester Total</strong></td><td></td><td></td><td></td></tr>
         </tbody>
       </table>
-      <p class="prompt" style="color:{C1};">Did my money last each month this term?</p>
+      <p class="prompt" style="color:{C1};">Did my money last each month this semester?</p>
       <div class="write-line-tall"></div>
-      <p class="prompt" style="color:{C1};">Biggest expense category this term:</p>
+      <p class="prompt" style="color:{C1};">Which week did I usually run low?</p>
+      <div class="write-line-tall"></div>
+      <p class="prompt" style="color:{C1};">Biggest expense category this semester:</p>
       <div class="write-line-tall"></div>
 
       <div class="action-box">
         <p style="font-size:13px;">If I cut <span class="line-short"></span>, I save R<span class="line-short"></span> per month.</p>
-        <p style="font-size:13px;margin-top:8px;">Next term I will: <span class="line-short"></span></p>
+        <p style="font-size:13px;margin-top:8px;">Next semester I will: <span class="line-short"></span></p>
+        <p style="font-size:13px;margin-top:8px;">Did I avoid the Week 3 Trap? YES / NO / SOMETIMES</p>
       </div>
-      <div class="page-footer">{BRAND} &middot; Student Budget &middot; Term {term}</div>
+      <div class="page-footer">{BRAND} &middot; Student Budget &middot; Semester {sem}</div>
+    </div>''')
+
+    # ── VACATION BUDGET ──
+    pages.append(f'''
+    <div class="page text-page">
+      <h2 style="color:{C1};">Vacation Budget — When Income Stops</h2>
+      <div class="divider" style="background:{C2};"></div>
+      <p class="subtitle">NSFAS and bursaries don't pay during holidays. If you don't plan for this, you'll start next semester in debt.</p>
+      <table class="expense-table">
+        <thead><tr style="background:{C1};color:white;">
+          <th style="width:50%">Vacation Expense</th><th style="width:25%">Estimated Cost (R)</th><th style="width:25%">Where the Money Comes From</th>
+        </tr></thead>
+        <tbody>
+          <tr><td>Rent (if you keep your place)</td><td></td><td></td></tr>
+          <tr><td>Transport home</td><td></td><td></td></tr>
+          <tr><td>Food / meals</td><td></td><td></td></tr>
+          <tr><td>Data / airtime</td><td></td><td></td></tr>
+          <tr><td>Going out / entertainment</td><td></td><td></td></tr>
+          <tr><td>Gifts (if December)</td><td></td><td></td></tr>
+          <tr class="total-row" style="border-top-color:{C1};"><td><strong>Total Vacation Budget</strong></td><td></td><td></td></tr>
+        </tbody>
+      </table>
+      <div class="goal-grid" style="margin-top:12px;">
+        <div class="goal-item"><label>Vacation length (weeks)</label><div class="write-line"></div></div>
+        <div class="goal-item"><label>Weekly vacation budget (R)</label><div class="write-line"></div></div>
+      </div>
+      <div class="tip-box" style="border-left-color:{WANTS_CLR};">
+        <strong>Plan ahead:</strong> Save 200-500 rand per month during the semester for vacation. That's 1,000-2,500 rand to carry you through the break. Without this, you start next semester already behind.
+      </div>
     </div>''')
 
     # Improved end-of-year review
