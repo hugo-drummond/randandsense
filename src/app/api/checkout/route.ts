@@ -1,32 +1,75 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getProduct } from "@/data/products";
+import { getProduct, products } from "@/data/products";
 
 export async function POST(req: NextRequest) {
-  const secretKey = process.env.PAYSTACK_SECRET_KEY;
+  const secretKey = process.env.YOCO_SECRET_KEY;
   if (!secretKey) {
-    return NextResponse.json({ error: "Paystack not configured" }, { status: 500 });
+    return NextResponse.json({ error: "Yoco not configured" }, { status: 500 });
   }
+
   const formData = await req.formData();
-  const slug = formData.get("slug") as string;
-  const product = getProduct(slug);
-  if (!product) {
-    return NextResponse.json({ error: "Product not found" }, { status: 404 });
+  const origin = req.headers.get("origin") || "http://localhost:3003";
+
+  // Support single slug or multiple (from basket)
+  const slug = formData.get("slug") as string | null;
+  const slugs = formData.get("slugs") as string | null;
+
+  let items: { slug: string; name: string; price: number }[] = [];
+
+  if (slugs) {
+    // Basket checkout — multiple products
+    for (const s of slugs.split(",")) {
+      const p = getProduct(s.trim());
+      if (p) items.push({ slug: p.slug, name: p.name, price: p.price });
+    }
+  } else if (slug) {
+    // Single product Buy Now
+    const p = getProduct(slug);
+    if (p) items.push({ slug: p.slug, name: p.name, price: p.price });
   }
-  const origin = req.headers.get("origin") || "http://localhost:3000";
-  const resp = await fetch("https://api.paystack.co/transaction/initialize", {
+
+  if (items.length === 0) {
+    return NextResponse.json({ error: "No valid products" }, { status: 400 });
+  }
+
+  const totalAmount = items.reduce((sum, i) => sum + i.price, 0);
+  const description = items.length === 1
+    ? items[0].name
+    : `${items.length} items: ${items.map((i) => i.name).join(", ")}`;
+
+  // Yoco Checkout API — create checkout session
+  const resp = await fetch("https://payments.yoco.com/api/checkouts", {
     method: "POST",
-    headers: { Authorization: `Bearer ${secretKey}`, "Content-Type": "application/json" },
+    headers: {
+      Authorization: `Bearer ${secretKey}`,
+      "Content-Type": "application/json",
+    },
     body: JSON.stringify({
-      amount: product.price,
+      amount: totalAmount, // in cents
       currency: "ZAR",
-      callback_url: `${origin}/success?product=${slug}`,
-      metadata: { product_slug: slug, product_name: product.name },
-      channels: ["card", "bank_transfer", "eft"],
+      successUrl: `${origin}/success?slugs=${items.map((i) => i.slug).join(",")}`,
+      cancelUrl: `${origin}/basket`,
+      failureUrl: `${origin}/basket?error=payment_failed`,
+      metadata: {
+        product_slugs: items.map((i) => i.slug).join(","),
+        product_names: description,
+      },
+      lineItems: items.map((i) => ({
+        displayName: i.name,
+        quantity: 1,
+        pricingDetails: {
+          price: i.price,
+        },
+      })),
     }),
   });
+
   const data = await resp.json();
-  if (!data.status || !data.data?.authorization_url) {
-    return NextResponse.json({ error: "Payment initialization failed" }, { status: 500 });
+
+  if (!resp.ok || !data.redirectUrl) {
+    console.error("Yoco checkout error:", data);
+    return NextResponse.json({ error: "Payment initialization failed", details: data }, { status: 500 });
   }
-  return NextResponse.redirect(data.data.authorization_url, 303);
+
+  return NextResponse.redirect(data.redirectUrl, 303);
 }

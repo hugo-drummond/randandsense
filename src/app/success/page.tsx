@@ -7,8 +7,10 @@ import { Suspense } from "react";
 
 function SuccessContent() {
   const params = useSearchParams();
-  const slug = params.get("product");
+  const slug = params.get("product") || params.get("slugs")?.split(",")[0];
   const product = slug ? getProduct(slug) : null;
+  const allSlugs = params.get("slugs")?.split(",") || (slug ? [slug] : []);
+  const purchasedProducts = allSlugs.map(getProduct).filter(Boolean);
 
   return (
     <div className="mx-auto max-w-2xl px-4 py-16 sm:px-6 sm:py-24 text-center">
@@ -17,7 +19,15 @@ function SuccessContent() {
           &#10003;
         </div>
         <h1 className="mt-6 text-3xl font-bold text-[var(--primary)]">Payment Successful!</h1>
-        {product ? (
+        {purchasedProducts.length > 1 ? (
+          <div className="mt-4 text-lg text-[var(--text-light)]">
+            <p>Thank you for purchasing:</p>
+            <ul className="mt-2 space-y-1 font-semibold text-[var(--primary)]">
+              {purchasedProducts.map((p) => <li key={p!.slug}>{p!.name}</li>)}
+            </ul>
+            <p className="mt-2">Check your email for the download links.</p>
+          </div>
+        ) : product ? (
           <p className="mt-4 text-lg text-[var(--text-light)]">
             Thank you for purchasing the <strong>{product.name}</strong>. Check your email for the download link.
           </p>
