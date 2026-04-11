@@ -18,8 +18,7 @@ export default function Header() {
     <header className="sticky top-0 z-50 bg-[var(--primary)] text-white">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
         <Link href="/" className="flex items-center gap-2">
-          <Image src="/images/logo.png" alt="Rand and Sense" width={36} height={36} className="rounded" />
-          <span className="text-lg font-bold tracking-tight">Rand and Sense</span>
+          <Image src="/images/logo-sm.png" alt="Rand and Sense" width={120} height={65} className="brightness-0 invert" />
         </Link>
         <nav className="hidden items-center gap-6 md:flex">
           {nav.map((n) => (
