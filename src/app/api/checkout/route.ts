@@ -10,7 +10,8 @@ export async function POST(req: NextRequest) {
   const formData = await req.formData();
   const origin = req.headers.get("origin") || "http://localhost:3003";
 
-  // Support single slug or multiple (from basket)
+  // Get customer email and product slugs
+  const email = formData.get("email") as string | null;
   const slug = formData.get("slug") as string | null;
   const slugs = formData.get("slugs") as string | null;
 
@@ -47,12 +48,13 @@ export async function POST(req: NextRequest) {
     body: JSON.stringify({
       amount: totalAmount, // in cents
       currency: "ZAR",
-      successUrl: `${origin}/success?slugs=${items.map((i) => i.slug).join(",")}`,
+      successUrl: `${origin}/success?slugs=${items.map((i) => i.slug).join(",")}&email=${encodeURIComponent(email || "")}`,
       cancelUrl: `${origin}/basket`,
       failureUrl: `${origin}/basket?error=payment_failed`,
       metadata: {
         product_slugs: items.map((i) => i.slug).join(","),
         product_names: description,
+        customer_email: email || "",
       },
       lineItems: items.map((i) => ({
         displayName: i.name,

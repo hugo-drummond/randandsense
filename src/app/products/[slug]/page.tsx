@@ -128,6 +128,13 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                 <div className="mt-3 space-y-2">
                   <form action="/api/checkout" method="POST">
                     <input type="hidden" name="slug" value={product.slug} />
+                    <input
+                      type="email"
+                      name="email"
+                      required
+                      placeholder="Your email (for download link)"
+                      className="w-full rounded-lg border border-[var(--card-border)] px-4 py-2.5 text-sm text-[var(--text)] placeholder:text-[var(--text-light)] focus:border-[var(--primary)] focus:outline-none"
+                    />
                     <button
                       type="submit"
                       className="w-full rounded-xl bg-[var(--accent)] px-6 py-3 text-base font-bold text-white shadow-lg transition-opacity hover:opacity-90"

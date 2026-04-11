@@ -77,8 +77,15 @@ export default function BasketPage() {
             <span className="text-lg font-bold text-[var(--accent)]">R{Math.round(totalPrice / 100)}</span>
           </div>
 
-          <form action="/api/checkout" method="POST" className="mt-4">
+          <form action="/api/checkout" method="POST" className="mt-4 space-y-3">
             <input type="hidden" name="slugs" value={items.map((i) => i.slug).join(",")} />
+            <input
+              type="email"
+              name="email"
+              required
+              placeholder="Your email (for download links)"
+              className="w-full rounded-lg border border-[var(--card-border)] px-4 py-3 text-sm text-[var(--text)] placeholder:text-[var(--text-light)] focus:border-[var(--primary)] focus:outline-none"
+            />
             <button
               type="submit"
               className="w-full rounded-xl bg-[var(--accent)] px-6 py-4 text-lg font-bold text-white shadow-lg transition-opacity hover:opacity-90"
