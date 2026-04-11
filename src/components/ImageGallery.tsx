@@ -9,7 +9,7 @@ export default function ImageGallery({ images, alt }: { images: string[]; alt: s
   return (
     <div>
       {/* Main image */}
-      <div className="relative rounded-2xl bg-white border border-[var(--card-border)] overflow-hidden max-h-[70vh]" style={{ aspectRatio: "8.5/11" }}>
+      <div className="relative rounded-2xl bg-white border border-[var(--card-border)] overflow-hidden max-h-[45vh]" style={{ aspectRatio: "8.5/11" }}>
         <Image
           src={images[selected]}
           alt={`${alt} — page ${selected + 1}`}
