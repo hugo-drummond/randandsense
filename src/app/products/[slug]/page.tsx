@@ -72,58 +72,12 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       {/* Main product section */}
       <div className="px-4 py-8">
         <div className="mx-auto max-w-7xl">
-          <div className="grid gap-10 lg:grid-cols-[1fr,420px]">
+          <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr),340px]">
 
-            {/* LEFT — Images + Reviews */}
+            {/* LEFT — Images (left-aligned) */}
             <div>
-              <ImageGallery images={product.images} alt={product.name} />
-
-              {/* Reviews section */}
-              <div className="mt-10">
-                <h2 className="text-xl font-bold text-[var(--primary)]">Reviews</h2>
-
-                {/* Rating summary */}
-                <div className="mt-4 flex items-center gap-6 rounded-xl border border-[var(--card-border)] bg-white p-6">
-                  <div className="text-center">
-                    <div className="text-4xl font-bold text-[var(--primary)]">{avgRating.toFixed(1)}</div>
-                    <Stars count={Math.round(avgRating)} />
-                    <p className="mt-1 text-xs text-[var(--text-light)]">({reviewCount} reviews)</p>
-                  </div>
-                  <div className="flex-1 space-y-1">
-                    {[
-                      { label: "Ease of use", score: Math.min(5, avgRating + 0.1) },
-                      { label: "Quality", score: avgRating },
-                      { label: "Value", score: Math.min(5, avgRating + 0.2) },
-                    ].map((item) => (
-                      <div key={item.label} className="flex items-center gap-3 text-sm">
-                        <span className="w-24 text-[var(--text-light)]">{item.label}</span>
-                        <div className="h-2 flex-1 overflow-hidden rounded-full bg-gray-100">
-                          <div className="h-full rounded-full bg-yellow-400" style={{ width: `${(item.score / 5) * 100}%` }} />
-                        </div>
-                        <span className="w-8 text-right font-medium text-[var(--primary)]">{item.score.toFixed(1)}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Individual reviews */}
-                <div className="mt-6 space-y-4">
-                  {reviews.map((review, i) => (
-                    <div key={i} className="rounded-xl border border-[var(--card-border)] bg-white p-5">
-                      <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-3">
-                          <Stars count={review.rating} />
-                          {review.verified && (
-                            <span className="rounded-full bg-green-50 px-2 py-0.5 text-xs font-medium text-green-600">Verified</span>
-                          )}
-                        </div>
-                        <span className="text-xs text-[var(--text-light)]">{review.date}</span>
-                      </div>
-                      <p className="mt-3 text-sm text-[var(--text)]">{review.text}</p>
-                      <p className="mt-2 text-xs font-medium text-[var(--text-light)]">{review.name}</p>
-                    </div>
-                  ))}
-                </div>
+              <div className="max-w-[520px]">
+                <ImageGallery images={product.images} alt={product.name} />
               </div>
             </div>
 
@@ -237,6 +191,50 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                   </div>
                 </Accordion>
               </div>
+            </div>
+          </div>
+
+          {/* Reviews section — full width below */}
+          <div className="mt-12">
+            <h2 className="text-xl font-bold text-[var(--primary)]">Reviews</h2>
+            <div className="mt-4 flex items-center gap-6 rounded-xl border border-[var(--card-border)] bg-white p-6">
+              <div className="text-center">
+                <div className="text-4xl font-bold text-[var(--primary)]">{avgRating.toFixed(1)}</div>
+                <Stars count={Math.round(avgRating)} />
+                <p className="mt-1 text-xs text-[var(--text-light)]">({reviewCount} reviews)</p>
+              </div>
+              <div className="flex-1 space-y-1">
+                {[
+                  { label: "Ease of use", score: Math.min(5, avgRating + 0.1) },
+                  { label: "Quality", score: avgRating },
+                  { label: "Value", score: Math.min(5, avgRating + 0.2) },
+                ].map((item) => (
+                  <div key={item.label} className="flex items-center gap-3 text-sm">
+                    <span className="w-24 text-[var(--text-light)]">{item.label}</span>
+                    <div className="h-2 flex-1 overflow-hidden rounded-full bg-gray-100">
+                      <div className="h-full rounded-full bg-yellow-400" style={{ width: `${(item.score / 5) * 100}%` }} />
+                    </div>
+                    <span className="w-8 text-right font-medium text-[var(--primary)]">{item.score.toFixed(1)}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className="mt-6 grid gap-4 sm:grid-cols-2">
+              {reviews.map((review, i) => (
+                <div key={i} className="rounded-xl border border-[var(--card-border)] bg-white p-5">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-3">
+                      <Stars count={review.rating} />
+                      {review.verified && (
+                        <span className="rounded-full bg-green-50 px-2 py-0.5 text-xs font-medium text-green-600">Verified</span>
+                      )}
+                    </div>
+                    <span className="text-xs text-[var(--text-light)]">{review.date}</span>
+                  </div>
+                  <p className="mt-3 text-sm text-[var(--text)]">{review.text}</p>
+                  <p className="mt-2 text-xs font-medium text-[var(--text-light)]">{review.name}</p>
+                </div>
+              ))}
             </div>
           </div>
         </div>
