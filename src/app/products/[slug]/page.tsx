@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { products, getProduct } from "@/data/products";
 import ProductCard from "@/components/ProductCard";
+import ImageGallery from "@/components/ImageGallery";
 
 export function generateStaticParams() {
   return products.map((p) => ({ slug: p.slug }));
@@ -75,26 +75,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
             {/* LEFT — Images */}
             <div>
-              {/* Main image */}
-              <div className="relative rounded-2xl bg-[var(--bg)] aspect-[4/3] overflow-hidden">
-                <Image
-                  src={product.image}
-                  alt={product.name}
-                  fill
-                  className="object-contain"
-                  sizes="(max-width: 1024px) 100vw, 60vw"
-                  priority
-                />
-              </div>
-
-              {/* Thumbnail strip */}
-              <div className="mt-4 grid grid-cols-4 gap-3">
-                {product.whatsInside.slice(0, 4).map((_, i) => (
-                  <div key={i} className="flex items-center justify-center rounded-lg bg-gradient-to-br from-[var(--primary)]/80 to-[var(--secondary)]/80 p-4 aspect-square">
-                    <span className="text-2xl text-white/60">{i + 1}</span>
-                  </div>
-                ))}
-              </div>
+              <ImageGallery images={product.images} alt={product.name} />
 
               {/* Reviews section — below images like Etsy */}
               <div className="mt-10">

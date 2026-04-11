@@ -10,6 +10,7 @@ export interface Product {
   pages?: number;
   includes?: string;
   image: string;
+  images: string[];
   featured: boolean;
 }
 
@@ -24,7 +25,14 @@ export const products: Product[] = [
     shortDescription: "Track every rand for 30 days. Daily expense pages, savings goals, spending categories.",
     whatsInside: ["30 daily tracking pages", "Monthly overview & goals page", "Expense category breakdowns", "Savings progress tracker", "30-day review & reflection"],
     pages: 36,
-    image: "/images/30-day-budget-tracker.png",
+    image: "/images/bt-1-cover.png",
+    images: [
+      "/images/bt-1-cover.png",
+      "/images/bt-2-categories.png",
+      "/images/bt-3-day1.png",
+      "/images/bt-4-day2.png",
+      "/images/bt-5-review.png",
+    ],
     featured: true,
   },
   {
@@ -37,7 +45,14 @@ export const products: Product[] = [
     shortDescription: "Pay off debts one by one. Track payments and watch them disappear.",
     whatsInside: ["Debt inventory page", "Payment schedule planner", "Monthly payment tracker", "Progress bars & milestones", "Debt-free celebration page"],
     pages: 20,
-    image: "/images/debt-snowball-tracker.png",
+    image: "/images/dt-1-cover.png",
+    images: [
+      "/images/dt-1-cover.png",
+      "/images/dt-2-method.png",
+      "/images/dt-3-inventory.png",
+      "/images/dt-4-january.png",
+      "/images/dt-5-celebrate.png",
+    ],
     featured: true,
   },
   {
@@ -50,7 +65,13 @@ export const products: Product[] = [
     shortDescription: "12 monthly planners — a full year of budget tracking.",
     whatsInside: ["12 monthly planners (Jan–Dec)", "Daily expense tracking pages", "Monthly overview & goals", "Quarterly review pages", "Year-end financial review"],
     includes: "12 monthly planners (Jan-Dec)",
-    image: "/images/monthly-bundle.png",
+    image: "/images/bt-1-cover.png",
+    images: [
+      "/images/bt-1-cover.png",
+      "/images/bt-2-categories.png",
+      "/images/bt-3-day1.png",
+      "/images/bt-5-review.png",
+    ],
     featured: true,
   },
   {
@@ -63,7 +84,14 @@ export const products: Product[] = [
     shortDescription: "Budget tracker + Debt tracker + Savings goals + Expense log. The full system.",
     whatsInside: ["30-Day Budget Tracker (36 pages)", "Debt Snowball Tracker (20 pages)", "Savings Goals Planner (16 pages)", "Monthly Expense Log (24 pages)", "Financial goals worksheet"],
     includes: "Budget tracker + Debt tracker + Savings goals + Expense log",
-    image: "/images/complete-bundle.png",
+    image: "/images/bt-1-cover.png",
+    images: [
+      "/images/bt-1-cover.png",
+      "/images/dt-1-cover.png",
+      "/images/bt-3-day1.png",
+      "/images/dt-3-inventory.png",
+      "/images/bt-5-review.png",
+    ],
     featured: true,
   },
 ];
