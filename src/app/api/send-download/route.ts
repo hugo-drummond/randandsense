@@ -59,7 +59,7 @@ export async function POST(req: NextRequest) {
 
   try {
     const { data, error } = await resend.emails.send({
-      from: "Rands and Cents <onboarding@resend.dev>",
+      from: "Rands and Cents <hello@randandcents.co.za>",
       to: email,
       subject: `Your ${products.length > 1 ? "planners are" : "planner is"} ready to download!`,
       html,
