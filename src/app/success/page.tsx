@@ -3,7 +3,7 @@
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { getProduct } from "@/data/products";
-import { Suspense } from "react";
+import { Suspense, useEffect, useState } from "react";
 
 function SuccessContent() {
   const params = useSearchParams();
@@ -11,6 +11,25 @@ function SuccessContent() {
   const product = slug ? getProduct(slug) : null;
   const allSlugs = params.get("slugs")?.split(",") || (slug ? [slug] : []);
   const purchasedProducts = allSlugs.map(getProduct).filter(Boolean);
+  const email = params.get("email") || "";
+  const [emailSent, setEmailSent] = useState(false);
+  const [emailError, setEmailError] = useState(false);
+
+  // Send download email on mount
+  useEffect(() => {
+    if (!email || allSlugs.length === 0 || emailSent) return;
+    fetch("/api/send-download", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, slugs: allSlugs.join(",") }),
+    })
+      .then((r) => r.json())
+      .then((d) => {
+        if (d.success) setEmailSent(true);
+        else setEmailError(true);
+      })
+      .catch(() => setEmailError(true));
+  }, []);
 
   return (
     <div className="mx-auto max-w-2xl px-4 py-16 sm:px-6 sm:py-24 text-center">
@@ -19,34 +38,41 @@ function SuccessContent() {
           &#10003;
         </div>
         <h1 className="mt-6 text-3xl font-bold text-[var(--primary)]">Payment Successful!</h1>
-        {purchasedProducts.length > 1 ? (
-          <div className="mt-4 text-lg text-[var(--text-light)]">
-            <p>Thank you for purchasing:</p>
-            <ul className="mt-2 space-y-1 font-semibold text-[var(--primary)]">
-              {purchasedProducts.map((p) => <li key={p!.slug}>{p!.name}</li>)}
-            </ul>
-            <p className="mt-2">Check your email for the download links.</p>
-          </div>
-        ) : product ? (
-          <p className="mt-4 text-lg text-[var(--text-light)]">
-            Thank you for purchasing the <strong>{product.name}</strong>. Check your email for the download link.
-          </p>
-        ) : (
-          <p className="mt-4 text-lg text-[var(--text-light)]">
-            Thank you for your purchase! Check your email for the download link.
+
+        {email && (
+          <p className="mt-2 text-sm text-[var(--text-light)]">
+            {emailSent ? `Download link sent to ${email}` : emailError ? "Couldn't send email — use the download links below" : `Sending download link to ${email}...`}
           </p>
         )}
 
+        {/* Direct download links */}
+        <div className="mt-6 space-y-3">
+          {purchasedProducts.map((p) => (
+            <a
+              key={p!.slug}
+              href={`/downloads/${p!.slug}.pdf`}
+              download
+              className="flex items-center justify-between rounded-xl border border-[var(--card-border)] bg-white px-5 py-4 text-left transition-colors hover:bg-[var(--bg)]"
+            >
+              <div>
+                <p className="font-semibold text-[var(--primary)]">{p!.name}</p>
+                <p className="text-xs text-[var(--text-light)]">PDF · {p!.pages} pages</p>
+              </div>
+              <span className="rounded-lg bg-[var(--accent)] px-4 py-2 text-sm font-bold text-white">Download</span>
+            </a>
+          ))}
+        </div>
+
         <div className="mt-8 rounded-xl bg-[var(--bg)] p-6">
-          <h2 className="font-semibold text-[var(--primary)]">What happens next?</h2>
+          <h2 className="font-semibold text-[var(--primary)]">What to do next</h2>
           <ul className="mt-4 space-y-3 text-left text-sm text-[var(--text-light)]">
             <li className="flex items-start gap-3">
               <span className="mt-0.5 text-[var(--success)]">&#10003;</span>
-              Download link sent to your email (check spam if you don&apos;t see it)
+              Download your PDF{purchasedProducts.length > 1 ? "s" : ""} above
             </li>
             <li className="flex items-start gap-3">
               <span className="mt-0.5 text-[var(--success)]">&#10003;</span>
-              Open the PDF in GoodNotes, Notability, OneNote, or print it
+              Open in GoodNotes, Notability, OneNote, or print it
             </li>
             <li className="flex items-start gap-3">
               <span className="mt-0.5 text-[var(--success)]">&#10003;</span>
