@@ -198,6 +198,42 @@ def generate_budget_tracker_html():
       </div>
     </div>''')
 
+    # ── BEFORE YOU START ──
+    pages.append(f'''
+    <div class="page text-page bt-theme">
+      <h2>Before You Start</h2>
+      <div class="divider"></div>
+      <p class="subtitle">Most people underestimate their spending by 30-40%. This tracker fixes that.</p>
+      <p style="font-size:14px;line-height:1.6;margin-bottom:16px;">The goal is simple: write down <strong>every single rand</strong> you spend for 30 days. Not to judge yourself — just to see the truth. You can't fix what you can't see.</p>
+      <h3 style="margin-top:16px;">What Counts as an Expense?</h3>
+      <p style="font-size:13px;color:{LIGHT};margin-bottom:12px;">If money left your account or your wallet, it's an expense. That includes:</p>
+      <div class="two-col">
+        <div>
+          <h3 style="font-size:13px;color:{NEEDS_CLR};margin-bottom:6px;">Obvious ones</h3>
+          <ul>
+            <li>Rent / bond payment</li>
+            <li>Groceries at Checkers or PnP</li>
+            <li>Petrol / taxi / Uber</li>
+            <li>Electricity prepaid</li>
+            <li>Medical aid debit order</li>
+          </ul>
+        </div>
+        <div>
+          <h3 style="font-size:13px;color:{WANTS_CLR};margin-bottom:6px;">Easy to forget</h3>
+          <ul>
+            <li>Garage pie and Coke</li>
+            <li>Airtime top-up (R10 counts)</li>
+            <li>Uber to a friend's place</li>
+            <li>Woolies rotisserie chicken</li>
+            <li>Parking meter / car guard tip</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tip-box">
+        <strong>Rule of thumb:</strong> If you spent it, write it down. Even 5 rand. Especially 5 rand — those add up to thousands.
+      </div>
+    </div>''')
+
     # How to use
     pages.append(f'''
     <div class="page text-page bt-theme">
@@ -210,7 +246,75 @@ def generate_budget_tracker_html():
         <div class="step"><span class="step-num">4</span><p>After 30 days, review your patterns. You'll be surprised where your rands go.</p></div>
       </div>
       <div class="tip-box">
-        <strong>Pro Tip:</strong> People who track their spending save an average of R2,000 more per month than those who don't.
+        <strong>Pro Tip:</strong> People who track their spending save an average of 2,000 rand more per month than those who don't.
+      </div>
+    </div>''')
+
+    # ── WORKED EXAMPLE: Sipho's Day 3 ──
+    pages.append(f'''
+    <div class="page text-page bt-theme">
+      <h2>Example: Sipho's Day 3</h2>
+      <div class="divider"></div>
+      <p class="subtitle">Here's what a filled-in daily page looks like. Sipho earns 18,000 rand per month.</p>
+      <table class="expense-table">
+        <thead>
+          <tr>
+            <th class="needs-header" style="width:45%">What I Spent On</th>
+            <th style="width:18%">Amount (R)</th>
+            <th style="width:17%">Need / Want</th>
+            <th style="width:20%">Category</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td style="color:{LIGHT};">Petrol — drive to work</td><td style="color:{LIGHT};">R250</td><td style="color:{NEEDS_CLR};">Need</td><td style="color:{LIGHT};">Transport</td></tr>
+          <tr><td style="color:{LIGHT};">Checkers groceries</td><td style="color:{LIGHT};">R380</td><td style="color:{NEEDS_CLR};">Need</td><td style="color:{LIGHT};">Groceries</td></tr>
+          <tr><td style="color:{LIGHT};">Garage pie &amp; Coke</td><td style="color:{LIGHT};">R55</td><td style="color:{WANTS_CLR};">Want</td><td style="color:{LIGHT};">Food</td></tr>
+          <tr><td style="color:{LIGHT};">Airtime top-up</td><td style="color:{LIGHT};">R30</td><td style="color:{NEEDS_CLR};">Need</td><td style="color:{LIGHT};">Phone</td></tr>
+          <tr><td style="color:{LIGHT};">Uber Eats dinner</td><td style="color:{LIGHT};">R145</td><td style="color:{WANTS_CLR};">Want</td><td style="color:{LIGHT};">Takeaway</td></tr>
+          <tr><td style="color:{LIGHT};">Netflix subscription</td><td style="color:{LIGHT};">R159</td><td style="color:{WANTS_CLR};">Want</td><td style="color:{LIGHT};">Subscriptions</td></tr>
+          <tr class="total-row">
+            <td><strong>TOTAL</strong></td>
+            <td style="color:{LIGHT};"><strong>R1,019</strong></td>
+            <td colspan="2"></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="day-summary">
+        <div class="summary-item"><label style="color:{NEEDS_CLR};">Needs Total</label><p style="font-size:13px;color:{LIGHT};">R660</p></div>
+        <div class="summary-item"><label style="color:{WANTS_CLR};">Wants Total</label><p style="font-size:13px;color:{LIGHT};">R359</p></div>
+        <div class="summary-item"><label>Daily Total</label><p style="font-size:13px;color:{LIGHT};">R1,019</p></div>
+        <div class="summary-item"><label style="color:{SAVINGS_CLR};">Running Total</label><p style="font-size:13px;color:{LIGHT};">R2,847</p></div>
+      </div>
+      <div class="tip-box">
+        <strong>Notice:</strong> Sipho spent 359 rand on wants in one day. That's 10,770 rand in a month if it continues. Writing it down makes it real.
+      </div>
+    </div>''')
+
+    # ── NEED VS WANT QUICK REFERENCE ──
+    pages.append(f'''
+    <div class="page text-page bt-theme">
+      <h2>Need vs Want — Quick Reference</h2>
+      <div class="divider"></div>
+      <p class="subtitle">Still not sure? Use this table. If you can survive without it for 30 days, it's a Want.</p>
+      <table class="expense-table">
+        <thead><tr>
+          <th style="width:40%">Expense</th><th style="width:20%">Need or Want?</th><th style="width:40%">Why</th>
+        </tr></thead>
+        <tbody>
+          <tr><td>PnP groceries (basics)</td><td style="color:{NEEDS_CLR};font-weight:600;">Need</td><td>Food to survive the week</td></tr>
+          <tr><td>Woolies ready meals</td><td style="color:{WANTS_CLR};font-weight:600;">Want</td><td>Premium choice — PnP basics work</td></tr>
+          <tr><td>Taxi to work</td><td style="color:{NEEDS_CLR};font-weight:600;">Need</td><td>Required to earn income</td></tr>
+          <tr><td>Uber to a braai</td><td style="color:{WANTS_CLR};font-weight:600;">Want</td><td>Social, not essential</td></tr>
+          <tr><td>Electricity prepaid</td><td style="color:{NEEDS_CLR};font-weight:600;">Need</td><td>Lights, fridge, cooking</td></tr>
+          <tr><td>DStv Premium</td><td style="color:{WANTS_CLR};font-weight:600;">Want</td><td>Entertainment, not survival</td></tr>
+          <tr><td>10GB data bundle</td><td style="color:{NEEDS_CLR};font-weight:600;">Need</td><td>Work and communication</td></tr>
+          <tr><td>Takealot order</td><td style="color:{WANTS_CLR};font-weight:600;">Want</td><td>Online shopping = almost always a want</td></tr>
+          <tr><td>School fees</td><td style="color:{NEEDS_CLR};font-weight:600;">Need</td><td>Children's education</td></tr>
+          <tr><td>Friday night out</td><td style="color:{WANTS_CLR};font-weight:600;">Want</td><td>Fun, but not required</td></tr>
+        </tbody>
+      </table>
+      <div class="tip-box">
+        <strong>The honest test:</strong> Ask yourself — "Would I die, lose my job, or get evicted without this?" If no, it's a Want.
       </div>
     </div>''')
 
@@ -343,18 +447,92 @@ def generate_budget_tracker_html():
       <div class="page-footer">{BRAND} &middot; Day {day} of 30</div>
     </div>''')
 
-        # Weekly summary after Day 7, 14, 21, 28
+        # Weekly summary after Day 7, 14, 21, 28 — enhanced with forced decision box
         if day in (7, 14, 21, 28):
             week_num = day // 7
-            pages.append(_weekly_summary_page(week_num, day, BT_PRIMARY, "Budget Tracker"))
+            pages.append(f'''
+    <div class="page text-page bt-theme">
+      <h2>Week {week_num} Summary</h2>
+      <div class="divider"></div>
+      <table class="expense-table">
+        <thead><tr style="background:{BT_PRIMARY};color:white;">
+          <th>Metric</th><th>Budget / Target</th><th>Actual</th><th>Difference</th>
+        </tr></thead>
+        <tbody>
+          <tr><td>Needs Spending</td><td></td><td></td><td></td></tr>
+          <tr><td>Wants Spending</td><td></td><td></td><td></td></tr>
+          <tr><td>Total Spending</td><td></td><td></td><td></td></tr>
+          <tr><td>Savings</td><td></td><td></td><td></td></tr>
+          <tr class="total-row" style="border-top-color:{BT_PRIMARY};"><td><strong>Running Total (Day 1-{day})</strong></td><td></td><td></td><td></td></tr>
+        </tbody>
+      </table>
+      <div class="action-box">
+        <p style="font-weight:600;margin-bottom:6px;">Forced Decision</p>
+        <p style="font-size:13px;">One Want I will cut next week: <span class="line-short"></span></p>
+        <p style="font-size:13px;margin-top:6px;">That saves me: R<span class="line-short" style="width:80px;"></span></p>
+        <p style="font-size:13px;margin-top:6px;">Am I on track? (circle one): YES / NO / CLOSE</p>
+      </div>
+      <p class="prompt" style="color:{BT_PRIMARY};">What surprised me about my spending this week?</p>
+      <div class="write-line-tall"></div>
+      <div class="page-footer">{BRAND} &middot; Budget Tracker &middot; Week {week_num}</div>
+    </div>''')
 
-    # Improved 30-day review
-    summary_rows = '''
+    # Improved 30-day review with action box
+    pages.append(f'''
+    <div class="page text-page bt-theme">
+      <h2>30-Day Review</h2>
+      <div class="divider"></div>
+      <table class="expense-table">
+        <thead><tr style="background:{BT_PRIMARY};color:white;">
+          <th>Category</th><th>Budget / Target</th><th>Actual / Achieved</th><th>Difference</th>
+        </tr></thead>
+        <tbody>
           <tr><td>Needs Spending</td><td></td><td></td><td></td></tr>
           <tr><td>Wants Spending</td><td></td><td></td><td></td></tr>
           <tr><td>Savings</td><td></td><td></td><td></td></tr>
-          <tr class="total-row"><td><strong>Total</strong></td><td></td><td></td><td></td></tr>'''
-    pages.append(_improved_final_review(BT_PRIMARY, NEEDS_CLR, "30-Day Review", summary_rows, "Budget Tracker"))
+          <tr class="total-row"><td><strong>Total</strong></td><td></td><td></td><td></td></tr>
+        </tbody>
+      </table>
+
+      <h3 style="color:{BT_PRIMARY};margin-top:16px;">Top 3 Spending Categories</h3>
+      <div class="write-line"></div>
+      <div class="write-line"></div>
+      <div class="write-line"></div>
+
+      <div class="action-box">
+        <p style="font-weight:600;margin-bottom:8px;">Action Commitments</p>
+        <p style="font-size:13px;">If I cut <span class="line-short"></span>, I save R<span class="line-short"></span> per month.</p>
+        <p style="font-size:13px;margin-top:8px;">If I cut <span class="line-short"></span>, I save R<span class="line-short"></span> per month.</p>
+        <p style="font-size:13px;margin-top:8px;">If I cut <span class="line-short"></span>, I save R<span class="line-short"></span> per month.</p>
+        <p style="font-size:13px;margin-top:8px;">Total monthly saving from these 3 cuts: R<span class="line-short"></span></p>
+        <p style="font-size:13px;margin-top:8px;">That's R<span class="line-short" style="width:80px;"></span> per year.</p>
+        <p style="font-size:13px;margin-top:8px;">How in-control do I feel? 1-10: <span class="line-short" style="width:40px;"></span></p>
+      </div>
+      <div class="page-footer">{BRAND} &middot; Budget Tracker &middot; {BRAND_URL}</div>
+    </div>''')
+
+    # ── WHAT NOW? ──
+    pages.append(f'''
+    <div class="page text-page bt-theme">
+      <h2>What Now? Your Next Steps</h2>
+      <div class="divider"></div>
+      <p class="subtitle">You tracked for 30 days. That alone puts you ahead of most people. Here's what to do next.</p>
+      <div class="instructions">
+        <div class="step"><span class="step-num">1</span><p><strong>Look at your top 3 Want categories.</strong> Can you cut just one by 50%? That's real money back in your pocket.</p></div>
+        <div class="step"><span class="step-num">2</span><p><strong>Set a savings target.</strong> Even 500 rand per month is 6,000 rand per year. Start somewhere.</p></div>
+        <div class="step"><span class="step-num">3</span><p><strong>Track again next month.</strong> Awareness fades fast. The second month is easier because you already know your patterns.</p></div>
+        <div class="step"><span class="step-num">4</span><p><strong>Automate what you can.</strong> Set up a debit order to move savings on payday — before you can spend it.</p></div>
+        <div class="step"><span class="step-num">5</span><p><strong>Tell someone.</strong> Accountability makes it stick. Share your goals with a friend or partner.</p></div>
+      </div>
+      <div class="goal-grid" style="margin-top:16px;">
+        <div class="goal-item"><label>My monthly savings target going forward</label><div class="write-line"></div></div>
+        <div class="goal-item"><label>The one habit I'm keeping from this challenge</label><div class="write-line"></div></div>
+      </div>
+      <div class="tip-box">
+        <strong>Remember:</strong> You don't need to be perfect. You just need to know where your rands go. That's the whole game.
+      </div>
+      <div class="page-footer">{BRAND} &middot; {BRAND_URL}</div>
+    </div>''')
 
     return pages
 
@@ -379,6 +557,40 @@ def generate_debt_tracker_html():
       </div>
     </div>''')
 
+    # ── BEFORE YOU START: Know Your Debts ──
+    pages.append(f'''
+    <div class="page text-page">
+      <h2>Before You Start: Know Your Debts</h2>
+      <div class="divider"></div>
+      <p class="subtitle">You can't fight what you can't see. First step: find every single debt you owe.</p>
+      <p style="font-size:14px;line-height:1.6;margin-bottom:16px;">Most people have more debts than they think. Check all of these:</p>
+      <div class="two-col">
+        <div>
+          <h3 style="font-size:13px;color:{WANTS_CLR};margin-bottom:6px;">Common Debts</h3>
+          <ul>
+            <li>Credit cards (Nedbank, FNB, etc.)</li>
+            <li>Store cards (Edgars, Mr Price, Woolies)</li>
+            <li>Personal loans (bank or micro-lender)</li>
+            <li>Car finance / vehicle loan</li>
+            <li>Home loan / bond</li>
+          </ul>
+        </div>
+        <div>
+          <h3 style="font-size:13px;color:{WANTS_CLR};margin-bottom:6px;">Easy to Forget</h3>
+          <ul>
+            <li>Buy Now Pay Later (Payflex, Float)</li>
+            <li>Phone contract (outstanding device cost)</li>
+            <li>Money owed to family / friends</li>
+            <li>Gym contract you can't cancel</li>
+            <li>Layby balances</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tip-box">
+        <strong>How to find them all:</strong> Pull your credit report for free at <strong>mycreditcheck.co.za</strong>. It shows every account open in your name. Do it today.
+      </div>
+    </div>''')
+
     # How it works
     pages.append(f'''
     <div class="page text-page">
@@ -393,6 +605,79 @@ def generate_debt_tracker_html():
       </div>
       <div class="tip-box">
         <strong>Why it works:</strong> Quick wins build momentum. Paying off that first small debt gives you the motivation to keep going.
+      </div>
+    </div>''')
+
+    # ── WHICH DEBTS TO ATTACK FIRST ──
+    pages.append(f'''
+    <div class="page text-page">
+      <h2>Which Debts to Attack First</h2>
+      <div class="divider"></div>
+      <p class="subtitle">Two methods. Both work. Pick the one that fits you.</p>
+      <table class="expense-table">
+        <thead><tr>
+          <th style="width:25%">Method</th><th style="width:35%">How It Works</th><th style="width:40%">Best For</th>
+        </tr></thead>
+        <tbody>
+          <tr><td style="font-weight:600;color:{NEEDS_CLR};">Snowball</td><td>Smallest balance first, regardless of interest rate</td><td>People who need quick wins and motivation. Most people.</td></tr>
+          <tr><td style="font-weight:600;color:{WANTS_CLR};">Avalanche</td><td>Highest interest rate first, regardless of balance</td><td>People who are disciplined and want to save the most on interest.</td></tr>
+        </tbody>
+      </table>
+      <div class="tip-box" style="margin-top:16px;">
+        <strong>Our recommendation:</strong> Use the Snowball. Mathematically the Avalanche saves a bit more, but the Snowball keeps you going. The best plan is the one you stick to.
+      </div>
+      <h3 style="margin-top:16px;">My Method (circle one): SNOWBALL / AVALANCHE</h3>
+      <p class="prompt">Why I chose this method:</p>
+      <div class="write-line-tall"></div>
+    </div>''')
+
+    # ── SA DEBT REALITY CHECK ──
+    pages.append(f'''
+    <div class="page text-page">
+      <h2>SA Debt Reality Check</h2>
+      <div class="divider"></div>
+      <p class="subtitle">You're not alone. Here's where South Africa stands.</p>
+      <table class="expense-table">
+        <thead><tr>
+          <th style="width:60%">Stat</th><th style="width:40%">Reality</th>
+        </tr></thead>
+        <tbody>
+          <tr><td>Average SA household debt-to-income ratio</td><td style="font-weight:600;color:{WANTS_CLR};">63%</td></tr>
+          <tr><td>South Africans with impaired credit records</td><td style="font-weight:600;color:{WANTS_CLR};">Over 40%</td></tr>
+          <tr><td>Average store card interest rate</td><td style="font-weight:600;color:{WANTS_CLR};">21-24% per year</td></tr>
+          <tr><td>Average credit card interest rate</td><td style="font-weight:600;color:{WANTS_CLR};">18-22% per year</td></tr>
+          <tr><td>If you pay only the minimum on a 10,000 rand credit card at 21%</td><td style="font-weight:600;color:{WANTS_CLR};">Takes 7+ years to pay off</td></tr>
+        </tbody>
+      </table>
+      <div class="tip-box" style="border-left-color:{WANTS_CLR};">
+        <strong>The store card trap:</strong> They offer 10% off your first purchase — then charge 21% interest on everything after. That "discount" costs you thousands. Cut the card up when your balance hits zero.
+      </div>
+      <div class="tip-box" style="border-left-color:{WANTS_CLR};margin-top:12px;">
+        <strong>The minimum payment trap:</strong> Paying only the minimum on a credit card means 80-90% of your payment goes to interest. You barely touch the actual debt. Always pay more than the minimum.
+      </div>
+    </div>''')
+
+    # ── WORKED EXAMPLE: Naledi's Debt Snowball ──
+    pages.append(f'''
+    <div class="page text-page">
+      <h2>Example: Naledi's Debt Snowball</h2>
+      <div class="divider"></div>
+      <p class="subtitle">Naledi earns 20,000 rand per month. She has 4 debts totalling 67,000 rand. Here's her order:</p>
+      <table class="expense-table">
+        <thead><tr>
+          <th>Order</th><th>Debt</th><th>Balance</th><th>Min Payment</th><th>Interest</th>
+        </tr></thead>
+        <tbody>
+          <tr><td style="color:{NEEDS_CLR};font-weight:700;">1st</td><td style="color:{LIGHT};">Mr Price store card</td><td style="color:{LIGHT};">R2,000</td><td style="color:{LIGHT};">R150</td><td style="color:{LIGHT};">22%</td></tr>
+          <tr><td style="color:{NEEDS_CLR};font-weight:700;">2nd</td><td style="color:{LIGHT};">Vodacom phone contract</td><td style="color:{LIGHT};">R5,000</td><td style="color:{LIGHT};">R350</td><td style="color:{LIGHT};">0%</td></tr>
+          <tr><td style="color:{NEEDS_CLR};font-weight:700;">3rd</td><td style="color:{LIGHT};">FNB credit card</td><td style="color:{LIGHT};">R15,000</td><td style="color:{LIGHT};">R600</td><td style="color:{LIGHT};">20%</td></tr>
+          <tr><td style="color:{NEEDS_CLR};font-weight:700;">4th</td><td style="color:{LIGHT};">Personal loan</td><td style="color:{LIGHT};">R45,000</td><td style="color:{LIGHT};">R1,200</td><td style="color:{LIGHT};">16%</td></tr>
+          <tr class="total-row"><td></td><td><strong>Total</strong></td><td><strong>R67,000</strong></td><td><strong>R2,300</strong></td><td></td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:13px;line-height:1.6;margin-top:12px;color:{LIGHT};">Naledi puts 3,000 rand per month toward debt. She pays minimums on debts 2-4 (1,550 rand) and throws the remaining 1,450 rand at the Mr Price card. It's gone in 2 months. Then she attacks the phone contract with 1,600 rand per month. Gone in 3 months. The snowball gets bigger each time.</p>
+      <div class="tip-box">
+        <strong>Key insight:</strong> Naledi's total payment stays at 3,000 rand per month. But as each debt dies, the amount hitting the next debt grows. By debt #4, she's paying 3,000 rand per month on it — not just 1,200 rand.
       </div>
     </div>''')
 
@@ -506,7 +791,28 @@ def generate_debt_tracker_html():
         if (i + 1) % 3 == 0:
             q = (i + 1) // 3
             q_months = months[i - 2:i + 1]
-            pages.append(_quarterly_summary_page(q, q_months, PRIMARY, "Debt Snowball"))
+            pages.append(f'''
+    <div class="page text-page">
+      <h2>Q{q} Review</h2>
+      <div class="divider"></div>
+      <table class="expense-table">
+        <thead><tr>
+          <th>Month</th><th>Budget / Target</th><th>Actual</th><th>Difference</th>
+        </tr></thead>
+        <tbody>
+          {"".join(f'<tr><td>{m}</td><td></td><td></td><td></td></tr>' for m in q_months)}
+          <tr class="total-row"><td><strong>Quarter Total</strong></td><td></td><td></td><td></td></tr>
+        </tbody>
+      </table>
+      <div class="action-box">
+        <p style="font-weight:600;margin-bottom:6px;">Debts killed this quarter: <span class="line-short"></span></p>
+        <p style="font-size:13px;margin-top:6px;">Total debt remaining: R<span class="line-short"></span></p>
+        <p style="font-size:13px;margin-top:6px;">Months until debt-free (estimate): <span class="line-short" style="width:60px;"></span></p>
+      </div>
+      <p class="prompt">What will I do differently next quarter?</p>
+      <div class="write-line-tall"></div>
+      <div class="page-footer">{BRAND} &middot; Debt Snowball &middot; Q{q}</div>
+    </div>''')
 
     # Improved celebration page
     pages.append(f'''
@@ -520,9 +826,13 @@ def generate_debt_tracker_html():
         <div class="goal-item"><label>How Long It Took</label><div class="write-line"></div></div>
         <div class="goal-item"><label>How I Feel</label><div class="write-line"></div></div>
       </div>
-      <p class="prompt" style="margin-top:20px;">What will I do with the money I was putting toward debt?</p>
-      <div class="write-line-tall"></div>
-      <div class="write-line-tall"></div>
+
+      <h3 style="margin-top:16px;">What I'll Do With My Old Debt Payments</h3>
+      <p class="subtitle">You were already paying this money each month. Now it's yours. Don't waste it.</p>
+      <div class="goal-grid">
+        <div class="goal-item"><label>My old monthly debt payments total</label><div class="write-line"></div></div>
+        <div class="goal-item"><label>I'll now put this toward</label><div class="write-line"></div></div>
+      </div>
 
       <div class="action-box">
         <p style="font-weight:600;margin-bottom:8px;">My Debt-Free Commitments</p>
@@ -531,11 +841,32 @@ def generate_debt_tracker_html():
         <p style="font-size:13px;margin-top:8px;">I will NEVER go back into debt for: <span class="line-short"></span></p>
         <p style="font-size:13px;margin-top:8px;">How proud do I feel? 1-10: <span class="line-short" style="width:40px;"></span></p>
       </div>
+      <div class="page-footer">{BRAND} &middot; Congratulations &middot; {BRAND_URL}</div>
+    </div>''')
 
-      <div class="tip-box" style="border-left-color:{SUCCESS};margin-top:16px;">
-        <strong>Next step:</strong> Keep this momentum going. Track again next month. <strong>{BRAND_URL}</strong>
+    # ── LIFE AFTER DEBT ──
+    pages.append(f'''
+    <div class="page text-page">
+      <h2>Life After Debt</h2>
+      <div class="divider"></div>
+      <p class="subtitle">You're free. Now stay free. Here's what to do next.</p>
+      <div class="instructions">
+        <div class="step"><span class="step-num" style="background:{NEEDS_CLR};">1</span><p><strong>Build an emergency fund.</strong> Save 3-6 months of expenses. This stops you from ever needing debt again. Start with 1 month.</p></div>
+        <div class="step"><span class="step-num" style="background:{NEEDS_CLR};">2</span><p><strong>Start investing.</strong> Open a Tax-Free Savings Account (TFSA) — up to 36,000 rand per year, tax-free growth. Use EasyEquities, Satrix, or your bank.</p></div>
+        <div class="step"><span class="step-num" style="background:{NEEDS_CLR};">3</span><p><strong>Cut up the store cards.</strong> Close the accounts. You don't need them. They're designed to pull you back in.</p></div>
+        <div class="step"><span class="step-num" style="background:{NEEDS_CLR};">4</span><p><strong>Keep the habit.</strong> You learned to put money toward debt each month. Now put the same amount toward your future.</p></div>
+        <div class="step"><span class="step-num" style="background:{NEEDS_CLR};">5</span><p><strong>Don't reward yourself with new debt.</strong> "I deserve a new car" after paying off a car loan is the #1 way people end up right back here.</p></div>
       </div>
-      <div class="page-footer">{BRAND} &middot; Congratulations</div>
+      <div class="goal-grid" style="margin-top:16px;">
+        <div class="goal-item"><label>My emergency fund target</label><div class="write-line"></div></div>
+        <div class="goal-item"><label>My investing start date</label><div class="write-line"></div></div>
+        <div class="goal-item"><label>Store cards I will close</label><div class="write-line"></div></div>
+        <div class="goal-item"><label>My 1-year financial goal</label><div class="write-line"></div></div>
+      </div>
+      <div class="tip-box" style="border-left-color:{NEEDS_CLR};">
+        <strong>The golden rule:</strong> If you can't pay cash for it, you can't afford it. The only exception: a home loan.
+      </div>
+      <div class="page-footer">{BRAND} &middot; {BRAND_URL}</div>
     </div>''')
 
     return pages
@@ -561,6 +892,30 @@ def generate_savings_goal_html():
       </div>
     </div>''')
 
+    # ── BEFORE YOU START: Pick Your Goal ──
+    pages.append(f'''
+    <div class="page text-page">
+      <h2 style="color:{C1};">Before You Start: Pick Your Goal</h2>
+      <div class="divider" style="background:{C2};"></div>
+      <p class="subtitle">What are you saving for? Your goal determines your timeline and strategy.</p>
+      <table class="expense-table">
+        <thead><tr style="background:{C1};color:white;">
+          <th style="width:25%">Goal Type</th><th style="width:25%">Typical Amount</th><th style="width:25%">Timeline</th><th style="width:25%">Priority</th>
+        </tr></thead>
+        <tbody>
+          <tr><td style="font-weight:600;">Emergency fund</td><td>3-6 months expenses</td><td>6-18 months</td><td style="color:{WANTS_CLR};font-weight:600;">Do this first</td></tr>
+          <tr><td style="font-weight:600;">Holiday</td><td>R5,000-R30,000</td><td>3-12 months</td><td>After emergency fund</td></tr>
+          <tr><td style="font-weight:600;">Car deposit</td><td>R30,000-R80,000</td><td>12-24 months</td><td>After emergency fund</td></tr>
+          <tr><td style="font-weight:600;">House deposit</td><td>R50,000-R200,000</td><td>2-5 years</td><td>Long-term goal</td></tr>
+          <tr><td style="font-weight:600;">Wedding</td><td>R50,000-R150,000</td><td>12-24 months</td><td>Plan well ahead</td></tr>
+        </tbody>
+      </table>
+      <div class="tip-box" style="border-left-color:{WANTS_CLR};">
+        <strong>Rule #1:</strong> Always build an emergency fund first. Even 5,000 rand stops you from going into debt when life surprises you. Everything else comes second.
+      </div>
+    </div>''')
+
+    # How to use
     pages.append(f'''
     <div class="page text-page">
       <h2 style="color:{C1};">How To Use This Tracker</h2>
@@ -572,10 +927,80 @@ def generate_savings_goal_html():
         <div class="step"><span class="step-num" style="background:{C2};">4</span><p>Watch your balance grow. Celebrate milestones along the way.</p></div>
       </div>
       <div class="tip-box" style="border-left-color:{C2};">
-        <strong>Pro Tip:</strong> Pay yourself first. Transfer your savings amount on payday, not at the end of the month.
+        <strong>Pro Tip:</strong> Pay yourself first. Transfer your savings amount on payday, not at the end of the month. If you wait until month-end, there's never anything left.
       </div>
     </div>''')
 
+    # ── WORKED EXAMPLE: Thabo's Car Deposit ──
+    pages.append(f'''
+    <div class="page text-page">
+      <h2 style="color:{C1};">Example: Thabo Saves 50,000 Rand for a Car Deposit</h2>
+      <div class="divider" style="background:{C2};"></div>
+      <p class="subtitle">Thabo earns 22,000 rand per month. He wants a car deposit in 18 months.</p>
+      <table class="expense-table">
+        <thead><tr style="background:{C1};color:white;">
+          <th style="width:50%">The Maths</th><th style="width:50%">Thabo's Numbers</th>
+        </tr></thead>
+        <tbody>
+          <tr><td>Goal amount</td><td style="color:{LIGHT};">R50,000</td></tr>
+          <tr><td>Timeline</td><td style="color:{LIGHT};">18 months</td></tr>
+          <tr><td>Monthly savings needed (50,000 / 18)</td><td style="color:{LIGHT};font-weight:600;">R2,778 per month</td></tr>
+          <tr><td>Weekly savings needed (2,778 / 4)</td><td style="color:{LIGHT};font-weight:600;">R695 per week</td></tr>
+          <tr><td>That's % of his income</td><td style="color:{LIGHT};">12.6%</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:13px;line-height:1.6;margin-top:12px;color:{LIGHT};">Thabo sets up an automatic transfer of 2,778 rand on the 1st of every month — the day after payday. He put it in a TymeBank GoalSave account earning 9% interest. After 18 months he has more than 50,000 rand because of the interest earned.</p>
+      <div class="tip-box" style="border-left-color:{C2};">
+        <strong>The secret:</strong> Thabo doesn't wait until month-end to save "what's left." He transfers on payday and lives on what remains. Pay yourself first — always.
+      </div>
+    </div>''')
+
+    # ── THE PAY YOURSELF FIRST RULE ──
+    pages.append(f'''
+    <div class="page text-page">
+      <h2 style="color:{C1};">The Pay Yourself First Rule</h2>
+      <div class="divider" style="background:{C2};"></div>
+      <p class="subtitle">This one rule will change your finances more than any budget spreadsheet.</p>
+      <div class="instructions">
+        <div class="step"><span class="step-num" style="background:{C2};">1</span><p><strong>Know your payday.</strong> That's the most important date of the month.</p></div>
+        <div class="step"><span class="step-num" style="background:{C2};">2</span><p><strong>Set up an automatic transfer</strong> for the day after payday. Move your savings amount to a separate account before you touch anything.</p></div>
+        <div class="step"><span class="step-num" style="background:{C2};">3</span><p><strong>Live on what's left.</strong> Not the other way around. If you save last, you'll save nothing.</p></div>
+      </div>
+      <div class="goal-grid" style="margin-top:16px;">
+        <div class="goal-item"><label>My payday</label><div class="write-line"></div></div>
+        <div class="goal-item"><label>My auto-transfer date</label><div class="write-line"></div></div>
+        <div class="goal-item"><label>Amount I transfer (R)</label><div class="write-line"></div></div>
+        <div class="goal-item"><label>Transfer to (account)</label><div class="write-line"></div></div>
+      </div>
+      <div class="tip-box" style="border-left-color:{SAVINGS_CLR};">
+        <strong>If you earn variable income:</strong> Transfer a fixed minimum on payday. In good months, transfer extra manually. The fixed minimum builds the habit.
+      </div>
+    </div>''')
+
+    # ── WHERE TO KEEP YOUR SAVINGS ──
+    pages.append(f'''
+    <div class="page text-page">
+      <h2 style="color:{C1};">Where To Keep Your Savings</h2>
+      <div class="divider" style="background:{C2};"></div>
+      <p class="subtitle">Don't leave your savings in your main account. You'll spend it. Here are SA-specific options:</p>
+      <table class="expense-table">
+        <thead><tr style="background:{C1};color:white;">
+          <th style="width:28%">Option</th><th style="width:18%">Interest</th><th style="width:28%">Best For</th><th style="width:26%">Access</th>
+        </tr></thead>
+        <tbody>
+          <tr><td style="font-weight:600;">TymeBank GoalSave</td><td style="color:{NEEDS_CLR};">~9%</td><td>Short-term goals</td><td>Instant, but separate</td></tr>
+          <tr><td style="font-weight:600;">Capitec Savings</td><td style="color:{NEEDS_CLR};">~7%</td><td>Emergency fund</td><td>Instant</td></tr>
+          <tr><td style="font-weight:600;">Money Market Fund</td><td style="color:{NEEDS_CLR};">~8-9%</td><td>3-12 month goals</td><td>1-3 business days</td></tr>
+          <tr><td style="font-weight:600;">Tax-Free Savings (TFSA)</td><td style="color:{NEEDS_CLR};">~10-12%</td><td>Long-term (5+ years)</td><td>Can withdraw, but wastes your annual limit</td></tr>
+          <tr><td style="font-weight:600;">Notice deposit (32 day)</td><td style="color:{NEEDS_CLR};">~8%</td><td>Known future expense</td><td>32 days notice</td></tr>
+        </tbody>
+      </table>
+      <div class="tip-box" style="border-left-color:{C2};">
+        <strong>Key rule:</strong> The harder it is to access, the less likely you are to spend it. For goals over 6 months away, make it slightly inconvenient to withdraw.
+      </div>
+    </div>''')
+
+    # My Savings Goals
     pages.append(f'''
     <div class="page text-page">
       <h2 style="color:{C1};">My Savings Goals</h2>
@@ -587,6 +1012,8 @@ def generate_savings_goal_html():
         <div class="goal-item"><label>Monthly Savings Needed</label><div class="write-line"></div></div>
         <div class="goal-item"><label>Weekly Savings Needed</label><div class="write-line"></div></div>
         <div class="goal-item"><label>Starting Balance</label><div class="write-line"></div></div>
+        <div class="goal-item"><label>Where I'm Saving It</label><div class="write-line"></div></div>
+        <div class="goal-item"><label>Auto-Transfer Date</label><div class="write-line"></div></div>
       </div>
       <h3 style="color:{C1};">Why This Goal Matters To Me</h3>
       <div class="write-line-tall"></div>
@@ -631,11 +1058,36 @@ def generate_savings_goal_html():
       <div class="page-footer">{BRAND} &middot; Savings Goal &middot; {month}</div>
     </div>''')
 
-        # Quarterly summary
+        # Quarterly summary with "Am I on track?" forced answer
         if (i + 1) % 3 == 0:
             q = (i + 1) // 3
             q_months = months[i - 2:i + 1]
-            pages.append(_quarterly_summary_page(q, q_months, C1, "Savings Goal"))
+            pct = q * 25
+            pages.append(f'''
+    <div class="page text-page">
+      <h2 style="color:{C1};">Q{q} Review</h2>
+      <div class="divider" style="background:{C2};"></div>
+      <table class="expense-table">
+        <thead><tr style="background:{C1};color:white;">
+          <th>Month</th><th>Target (R)</th><th>Actual (R)</th><th>Difference</th>
+        </tr></thead>
+        <tbody>
+          {"".join(f'<tr><td>{m}</td><td></td><td></td><td></td></tr>' for m in q_months)}
+          <tr class="total-row" style="border-top-color:{C1};"><td><strong>Quarter Total</strong></td><td></td><td></td><td></td></tr>
+        </tbody>
+      </table>
+      <div class="goal-grid" style="margin-top:12px;">
+        <div class="goal-item"><label>Total saved so far (R)</label><div class="write-line"></div></div>
+        <div class="goal-item"><label>% of goal reached</label><div class="write-line"></div></div>
+      </div>
+      <div class="action-box">
+        <p style="font-weight:600;margin-bottom:6px;">Am I on track? (circle one): YES / NO / CLOSE</p>
+        <p style="font-size:13px;margin-top:6px;">If behind, I need to save an extra R<span class="line-short" style="width:80px;"></span> per month to catch up.</p>
+        <p style="font-size:13px;margin-top:6px;">One thing I can cut to find that money: <span class="line-short"></span></p>
+        <p style="font-size:13px;margin-top:6px;">By Q{q} I should be at roughly {pct}% — am I close?</p>
+      </div>
+      <div class="page-footer">{BRAND} &middot; Savings Goal &middot; Q{q}</div>
+    </div>''')
 
     # Improved goal-reached page
     pages.append(f'''
@@ -647,20 +1099,40 @@ def generate_savings_goal_html():
         <div class="goal-item"><label>Date I Reached My Goal</label><div class="write-line"></div></div>
         <div class="goal-item"><label>Total Amount Saved</label><div class="write-line"></div></div>
         <div class="goal-item"><label>How Long It Took</label><div class="write-line"></div></div>
-        <div class="goal-item"><label>What I'm Saving For Next</label><div class="write-line"></div></div>
+        <div class="goal-item"><label>Interest Earned Along the Way</label><div class="write-line"></div></div>
       </div>
 
       <div class="action-box">
         <p style="font-weight:600;margin-bottom:8px;">My Savings Commitments</p>
         <p style="font-size:13px;">My saving habit is now R<span class="line-short"></span> per month.</p>
-        <p style="font-size:13px;margin-top:8px;">Next savings goal: <span class="line-short"></span></p>
         <p style="font-size:13px;margin-top:8px;">If I keep this up for a year, I'll have R<span class="line-short"></span></p>
         <p style="font-size:13px;margin-top:8px;">How proud do I feel? 1-10: <span class="line-short" style="width:40px;"></span></p>
       </div>
+      <div class="page-footer">{BRAND} &middot; Congratulations &middot; {BRAND_URL}</div>
+    </div>''')
 
-      <div class="tip-box" style="border-left-color:{C2};margin-top:16px;">
-        <strong>Keep going!</strong> Set your next savings goal. The habit is built — now keep it. <strong>{BRAND_URL}</strong>
+    # ── WHAT'S NEXT? ──
+    pages.append(f'''
+    <div class="page text-page">
+      <h2 style="color:{C1};">What's Next? Set Your Next Goal</h2>
+      <div class="divider" style="background:{C2};"></div>
+      <p class="subtitle">You proved you can save. The habit is built. Now aim higher.</p>
+      <div class="instructions">
+        <div class="step"><span class="step-num" style="background:{C2};">1</span><p><strong>Don't stop saving.</strong> Your auto-transfer is already set up. Keep it running and redirect to a new goal.</p></div>
+        <div class="step"><span class="step-num" style="background:{C2};">2</span><p><strong>Increase by 10%.</strong> If you saved 2,000 rand per month, try 2,200 rand. Small increases compound massively.</p></div>
+        <div class="step"><span class="step-num" style="background:{C2};">3</span><p><strong>Consider investing.</strong> If your next goal is 3+ years away, a TFSA with an index fund will grow faster than a savings account.</p></div>
+        <div class="step"><span class="step-num" style="background:{C2};">4</span><p><strong>Write it down now.</strong> Goals you write down are 42% more likely to happen than goals you keep in your head.</p></div>
       </div>
+      <div class="goal-grid" style="margin-top:16px;">
+        <div class="goal-item"><label>My next goal</label><div class="write-line"></div></div>
+        <div class="goal-item"><label>Target amount (R)</label><div class="write-line"></div></div>
+        <div class="goal-item"><label>Target date</label><div class="write-line"></div></div>
+        <div class="goal-item"><label>Monthly savings needed (R)</label><div class="write-line"></div></div>
+      </div>
+      <div class="tip-box" style="border-left-color:{C2};">
+        <strong>Remember:</strong> You already did the hardest part — starting. Everything from here is momentum.
+      </div>
+      <div class="page-footer">{BRAND} &middot; {BRAND_URL}</div>
     </div>''')
 
     return pages
@@ -686,6 +1158,29 @@ def generate_expense_log_html():
       </div>
     </div>''')
 
+    # ── BEFORE YOU START ──
+    pages.append(f'''
+    <div class="page text-page">
+      <h2 style="color:{C1};">Before You Start</h2>
+      <div class="divider" style="background:{C2};"></div>
+      <p class="subtitle">An expense log is different from a budget tracker. Here's how:</p>
+      <table class="expense-table">
+        <thead><tr style="background:{C1};color:white;">
+          <th style="width:30%"></th><th style="width:35%">Budget Tracker</th><th style="width:35%">Expense Log</th>
+        </tr></thead>
+        <tbody>
+          <tr><td style="font-weight:600;">Purpose</td><td>Daily tracking for 30 days</td><td>Monthly totals for the whole year</td></tr>
+          <tr><td style="font-weight:600;">Detail level</td><td>Every single transaction</td><td>Summarised by category per month</td></tr>
+          <tr><td style="font-weight:600;">Best for</td><td>Building awareness</td><td>Spotting patterns over 12 months</td></tr>
+          <tr><td style="font-weight:600;">Time needed</td><td>5 minutes per day</td><td>30 minutes per month</td></tr>
+        </tbody>
+      </table>
+      <div class="tip-box" style="border-left-color:{C2};">
+        <strong>Use this log if:</strong> You want a bird's eye view of your year. You'll see seasonal patterns, creeping expenses, and where your money actually goes across 12 months.
+      </div>
+    </div>''')
+
+    # How to use
     pages.append(f'''
     <div class="page text-page">
       <h2 style="color:{C1};">How To Use This Log</h2>
@@ -701,20 +1196,80 @@ def generate_expense_log_html():
       </div>
     </div>''')
 
-    # Needs vs Wants reference
+    # ── WORKED EXAMPLE: Zandi's March Expenses ──
     pages.append(f'''
     <div class="page text-page">
-      <h2 style="color:{C1};">Needs vs Wants</h2>
+      <h2 style="color:{C1};">Example: Zandi's March Expenses</h2>
       <div class="divider" style="background:{C2};"></div>
+      <p class="subtitle">Zandi earns 28,000 rand per month. Here's her March expense log:</p>
+      <table class="expense-table">
+        <thead><tr style="background:{C1};color:white;">
+          <th style="width:12%">Date</th><th style="width:40%">Description</th><th style="width:20%">Category</th><th style="width:15%">Amount (R)</th><th style="width:13%">Running Total</th>
+        </tr></thead>
+        <tbody>
+          <tr><td style="color:{LIGHT};">1 Mar</td><td style="color:{LIGHT};">Rent</td><td style="color:{NEEDS_CLR};">Needs</td><td style="color:{LIGHT};">R8,500</td><td style="color:{LIGHT};">R8,500</td></tr>
+          <tr><td style="color:{LIGHT};">1 Mar</td><td style="color:{LIGHT};">Car insurance debit order</td><td style="color:{NEEDS_CLR};">Needs</td><td style="color:{LIGHT};">R850</td><td style="color:{LIGHT};">R9,350</td></tr>
+          <tr><td style="color:{LIGHT};">3 Mar</td><td style="color:{LIGHT};">Checkers groceries</td><td style="color:{NEEDS_CLR};">Needs</td><td style="color:{LIGHT};">R1,800</td><td style="color:{LIGHT};">R11,150</td></tr>
+          <tr><td style="color:{LIGHT};">5 Mar</td><td style="color:{LIGHT};">Uber Eats x2</td><td style="color:{WANTS_CLR};">Wants</td><td style="color:{LIGHT};">R290</td><td style="color:{LIGHT};">R11,440</td></tr>
+          <tr><td style="color:{LIGHT};">8 Mar</td><td style="color:{LIGHT};">Petrol</td><td style="color:{NEEDS_CLR};">Needs</td><td style="color:{LIGHT};">R650</td><td style="color:{LIGHT};">R12,090</td></tr>
+          <tr><td style="color:{LIGHT};">12 Mar</td><td style="color:{LIGHT};">Netflix + Spotify</td><td style="color:{WANTS_CLR};">Wants</td><td style="color:{LIGHT};">R309</td><td style="color:{LIGHT};">R12,399</td></tr>
+          <tr><td style="color:{LIGHT};">15 Mar</td><td style="color:{LIGHT};">Birthday gift</td><td style="color:{WANTS_CLR};">Wants</td><td style="color:{LIGHT};">R500</td><td style="color:{LIGHT};">R12,899</td></tr>
+          <tr><td style="color:{LIGHT};">...</td><td style="color:{LIGHT};">... (continues for the month)</td><td></td><td></td><td></td></tr>
+          <tr class="total-row" style="border-top-color:{C1};"><td colspan="3"><strong>MARCH TOTAL</strong></td><td style="color:{LIGHT};"><strong>R24,200</strong></td><td></td></tr>
+        </tbody>
+      </table>
+      <div class="day-summary">
+        <div class="summary-item"><label style="color:{NEEDS_CLR};">Needs Total</label><p style="font-size:12px;color:{LIGHT};">R16,800</p></div>
+        <div class="summary-item"><label style="color:{WANTS_CLR};">Wants Total</label><p style="font-size:12px;color:{LIGHT};">R4,900</p></div>
+        <div class="summary-item"><label style="color:{SAVINGS_CLR};">Savings Total</label><p style="font-size:12px;color:{LIGHT};">R2,500</p></div>
+      </div>
+    </div>''')
+
+    # ── SA HIDDEN EXPENSES GUIDE ──
+    pages.append(f'''
+    <div class="page text-page">
+      <h2 style="color:{C1};">SA Hidden Expenses — Don't Forget These</h2>
+      <div class="divider" style="background:{C2};"></div>
+      <p class="subtitle">These expenses are easy to forget because they don't happen every month. But they add up fast.</p>
+      <table class="expense-table">
+        <thead><tr style="background:{C1};color:white;">
+          <th style="width:35%">Hidden Expense</th><th style="width:25%">Typical Cost</th><th style="width:40%">When It Hits</th>
+        </tr></thead>
+        <tbody>
+          <tr><td style="font-weight:600;">Bank fees</td><td>R100-R300/month</td><td>Every month — check your statement</td></tr>
+          <tr><td style="font-weight:600;">Insurance excess</td><td>R1,000-R5,000</td><td>When you claim — always unexpected</td></tr>
+          <tr><td style="font-weight:600;">Annual subscriptions</td><td>R500-R2,000</td><td>Once a year — easy to forget</td></tr>
+          <tr><td style="font-weight:600;">School fees &amp; extras</td><td>R500-R5,000</td><td>Term start, plus random extras</td></tr>
+          <tr><td style="font-weight:600;">Car service &amp; tyres</td><td>R3,000-R8,000</td><td>Every 6-12 months</td></tr>
+          <tr><td style="font-weight:600;">Medical co-payments</td><td>R200-R2,000</td><td>Any doctor/dentist visit</td></tr>
+          <tr><td style="font-weight:600;">Licence renewals</td><td>R250-R500</td><td>Annual — car and driver's</td></tr>
+          <tr><td style="font-weight:600;">December spending spike</td><td>R3,000-R15,000</td><td>Gifts, travel, socialising</td></tr>
+        </tbody>
+      </table>
+      <div class="tip-box" style="border-left-color:{WANTS_CLR};">
+        <strong>Pro tip:</strong> Add up all your annual hidden costs, divide by 12, and save that amount monthly. No more surprises.
+      </div>
+    </div>''')
+
+    # ── CATEGORY CHEAT SHEET ──
+    pages.append(f'''
+    <div class="page text-page">
+      <h2 style="color:{C1};">Category Cheat Sheet</h2>
+      <div class="divider" style="background:{C2};"></div>
+      <p class="subtitle">Not sure where to log something? Use this reference.</p>
       <div class="two-col">
         <div>
           <h3 class="needs-header" style="padding:6px 10px;border-radius:4px;font-size:14px;margin-bottom:8px;">NEEDS</h3>
-          <ul><li>Rent / Bond</li><li>Groceries</li><li>Transport</li><li>Electricity / Water</li><li>Insurance</li><li>Medical Aid</li><li>Phone / Data</li><li>Debt Repayments</li></ul>
+          <ul><li>Rent / Bond</li><li>Groceries (PnP, Checkers basics)</li><li>Transport (petrol, taxi, Uber to work)</li><li>Electricity / Water / Rates</li><li>Insurance (car, home, life)</li><li>Medical Aid</li><li>Phone / Data (basic plan)</li><li>Debt Repayments (min)</li><li>School Fees</li><li>Bank Fees</li></ul>
         </div>
         <div>
           <h3 class="wants-header" style="padding:6px 10px;border-radius:4px;font-size:14px;margin-bottom:8px;">WANTS</h3>
-          <ul><li>Takeaway / Restaurants</li><li>Entertainment</li><li>Clothing</li><li>Subscriptions</li><li>Hobbies</li><li>Shopping</li><li>Coffee / Snacks</li><li>Uber / Bolt</li></ul>
+          <ul><li>Takeaway (Uber Eats, Nando's)</li><li>Entertainment (movies, events)</li><li>Clothing &amp; Shopping</li><li>Subscriptions (Netflix, Showmax)</li><li>Woolies premium groceries</li><li>Coffee &amp; Snacks</li><li>Uber / Bolt (social trips)</li><li>Gifts &amp; Donations</li><li>Hobbies &amp; Sport</li><li>Alcohol &amp; Going Out</li></ul>
         </div>
+      </div>
+      <div class="savings-box" style="background:{SAVINGS_CLR};color:white;">
+        <h3 style="color:white;">SAVINGS</h3>
+        <p style="color:rgba(255,255,255,0.85);">Emergency fund &middot; TFSA &middot; Investments &middot; Extra debt payments &middot; Sinking funds</p>
       </div>
     </div>''')
 
@@ -773,13 +1328,71 @@ def generate_expense_log_html():
       </table>
     </div>''')
 
-    # Improved year review
-    summary_rows = '''
+    # Improved year review with Top 5 ranking
+    pages.append(f'''
+    <div class="page text-page">
+      <h2 style="color:{C1};">Year in Review</h2>
+      <div class="divider" style="background:{C2};"></div>
+      <table class="expense-table">
+        <thead><tr style="background:{C1};color:white;">
+          <th>Category</th><th>Budget / Target</th><th>Actual / Achieved</th><th>Difference</th>
+        </tr></thead>
+        <tbody>
           <tr><td>Total Needs</td><td></td><td></td><td></td></tr>
           <tr><td>Total Wants</td><td></td><td></td><td></td></tr>
           <tr><td>Total Savings</td><td></td><td></td><td></td></tr>
-          <tr class="total-row"><td><strong>Year Total</strong></td><td></td><td></td><td></td></tr>'''
-    pages.append(_improved_final_review(C1, C2, "Year in Review", summary_rows, "Expense Log"))
+          <tr class="total-row"><td><strong>Year Total</strong></td><td></td><td></td><td></td></tr>
+        </tbody>
+      </table>
+
+      <h3 style="color:{C1};margin-top:16px;">Top 5 Spending Categories — Ranked</h3>
+      <p class="subtitle">Look at your 12 months of data. What did you spend the most on?</p>
+      <table class="expense-table">
+        <thead><tr style="background:{C1};color:white;">
+          <th style="width:10%">#</th><th style="width:45%">Category</th><th style="width:25%">Annual Total (R)</th><th style="width:20%">% of Total</th>
+        </tr></thead>
+        <tbody>
+          <tr><td>1</td><td></td><td></td><td></td></tr>
+          <tr><td>2</td><td></td><td></td><td></td></tr>
+          <tr><td>3</td><td></td><td></td><td></td></tr>
+          <tr><td>4</td><td></td><td></td><td></td></tr>
+          <tr><td>5</td><td></td><td></td><td></td></tr>
+        </tbody>
+      </table>
+
+      <div class="action-box">
+        <p style="font-weight:600;margin-bottom:8px;">Action Commitments</p>
+        <p style="font-size:13px;">If I cut <span class="line-short"></span>, I save R<span class="line-short"></span> per month.</p>
+        <p style="font-size:13px;margin-top:8px;">Next month I will: <span class="line-short"></span></p>
+        <p style="font-size:13px;margin-top:8px;">How in-control do I feel? 1-10: <span class="line-short" style="width:40px;"></span></p>
+      </div>
+      <div class="page-footer">{BRAND} &middot; Expense Log &middot; {BRAND_URL}</div>
+    </div>''')
+
+    # ── PATTERNS I FOUND ──
+    pages.append(f'''
+    <div class="page text-page">
+      <h2 style="color:{C1};">Patterns I Found</h2>
+      <div class="divider" style="background:{C2};"></div>
+      <p class="subtitle">After 12 months of data, you can see what your bank statement never told you. Answer honestly.</p>
+      <p class="prompt" style="color:{C1};">My most expensive month was <span class="line-short"></span>. Why?</p>
+      <div class="write-line-tall"></div>
+      <p class="prompt" style="color:{C1};">My cheapest month was <span class="line-short"></span>. What was different?</p>
+      <div class="write-line-tall"></div>
+      <p class="prompt" style="color:{C1};">My biggest recurring Want expense is <span class="line-short"></span> at R<span class="line-short" style="width:80px;"></span> per month.</p>
+      <p class="prompt" style="color:{C1};">Expenses that crept up over the year:</p>
+      <div class="write-line-tall"></div>
+      <p class="prompt" style="color:{C1};">Expenses I didn't expect at the start of the year:</p>
+      <div class="write-line-tall"></div>
+      <p class="prompt" style="color:{C1};">One pattern I want to break next year:</p>
+      <div class="write-line-tall"></div>
+      <p class="prompt" style="color:{C1};">One pattern I want to keep:</p>
+      <div class="write-line-tall"></div>
+      <div class="tip-box" style="border-left-color:{C2};">
+        <strong>The goal of logging:</strong> You don't need a perfect budget. You need to see the truth. Patterns are more powerful than plans.
+      </div>
+      <div class="page-footer">{BRAND} &middot; {BRAND_URL}</div>
+    </div>''')
 
     return pages
 
@@ -1132,6 +1745,7 @@ def generate_no_spend_html():
       </div>
     </div>''')
 
+    # ── THE RULES — enhanced with "what counts as essential?" ──
     pages.append(f'''
     <div class="page text-page">
       <h2 style="color:{C1};">The Rules</h2>
@@ -1143,11 +1757,104 @@ def generate_no_spend_html():
         <div class="step"><span class="step-num" style="background:{C1};">4</span><p><strong>Free entertainment</strong> — walks, library, YouTube, braai at home.</p></div>
         <div class="step"><span class="step-num" style="background:{C1};">5</span><p><strong>Track every urge</strong> — write down what you wanted to buy and how much it cost.</p></div>
       </div>
+      <h3 style="color:{C1};margin-top:16px;">What Counts as Essential?</h3>
+      <table class="expense-table">
+        <thead><tr style="background:{C1};color:white;">
+          <th style="width:40%">Essential (OK to spend)</th><th style="width:40%">NOT Essential (don't spend)</th>
+        </tr></thead>
+        <tbody>
+          <tr><td style="color:{NEEDS_CLR};">Rent / bond / utilities</td><td style="color:{WANTS_CLR};">Takeaway / Uber Eats</td></tr>
+          <tr><td style="color:{NEEDS_CLR};">Basic groceries</td><td style="color:{WANTS_CLR};">Woolies sushi</td></tr>
+          <tr><td style="color:{NEEDS_CLR};">Transport to work</td><td style="color:{WANTS_CLR};">Uber to a friend's place</td></tr>
+          <tr><td style="color:{NEEDS_CLR};">Medicine / doctor</td><td style="color:{WANTS_CLR};">Coffee from a cafe</td></tr>
+          <tr><td style="color:{NEEDS_CLR};">Debt minimum payments</td><td style="color:{WANTS_CLR};">Clothing / shoes</td></tr>
+          <tr><td style="color:{NEEDS_CLR};">Pet food</td><td style="color:{WANTS_CLR};">Alcohol / going out</td></tr>
+        </tbody>
+      </table>
       <div class="tip-box" style="border-left-color:{C2};">
-        <strong>Average savings:</strong> R3,000-R8,000 in 30 days. Some people save even more.
+        <strong>Average savings:</strong> 3,000 to 8,000 rand in 30 days. Some people save even more.
       </div>
     </div>''')
 
+    # ── SURVIVAL KIT ──
+    pages.append(f'''
+    <div class="page text-page">
+      <h2 style="color:{C1};">Survival Kit — Free Alternatives</h2>
+      <div class="divider" style="background:{C2};"></div>
+      <p class="subtitle">You don't need to spend money to enjoy life. Here's your no-spend survival guide.</p>
+      <div class="two-col">
+        <div>
+          <h3 style="font-size:13px;color:{C2};margin-bottom:6px;">Free Entertainment</h3>
+          <ul>
+            <li>Braai at home with friends (BYOB)</li>
+            <li>Hiking — SA has world-class trails</li>
+            <li>Public library — free books, WiFi</li>
+            <li>YouTube / free streaming</li>
+            <li>Board games / card games</li>
+            <li>Exercise — run, walk, home workout</li>
+            <li>Visit free museums (first Sat = free)</li>
+          </ul>
+        </div>
+        <div>
+          <h3 style="font-size:13px;color:{C2};margin-bottom:6px;">Cheap Meal Ideas</h3>
+          <ul>
+            <li>Batch cook rice + chicken + veg</li>
+            <li>Beans, lentils, eggs (protein cheap)</li>
+            <li>Sunday meal prep (5 lunches)</li>
+            <li>Frozen veg instead of fresh (cheaper)</li>
+            <li>Oats for breakfast (under 3 rand)</li>
+            <li>Flask coffee instead of cafe</li>
+            <li>Pack lunch every single day</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tip-box" style="border-left-color:{C2};">
+        <strong>Mindset shift:</strong> This challenge isn't about suffering. It's about discovering that you already have enough. Most spending is habit, not need.
+      </div>
+    </div>''')
+
+    # ── THE URGE LOG EXPLAINED ──
+    pages.append(f'''
+    <div class="page text-page">
+      <h2 style="color:{C1};">The Urge Log — Why It Matters</h2>
+      <div class="divider" style="background:{C2};"></div>
+      <p class="subtitle">Every day you'll write down what you wanted to buy but didn't. This is the most powerful part of the challenge.</p>
+      <div class="instructions">
+        <div class="step"><span class="step-num" style="background:{C1};">1</span><p><strong>Write it down immediately.</strong> The moment you feel the urge to buy something, log it. What was it? How much?</p></div>
+        <div class="step"><span class="step-num" style="background:{C1};">2</span><p><strong>Wait 24 hours.</strong> Most urges disappear within a day. That's proof it wasn't a need.</p></div>
+        <div class="step"><span class="step-num" style="background:{C1};">3</span><p><strong>Add up the total.</strong> At the end of 30 days, your urge log total = the money you would have wasted. That number will shock you.</p></div>
+      </div>
+      <div class="tip-box" style="border-left-color:{C1};">
+        <strong>The psychology:</strong> Spending triggers a dopamine hit — same as social media. When you resist the urge, the craving passes in 10-15 minutes. Each time you resist, the next time gets easier. You're literally rewiring your brain.
+      </div>
+    </div>''')
+
+    # ── WORKED EXAMPLE: Lerato's No-Spend Month ──
+    pages.append(f'''
+    <div class="page text-page">
+      <h2 style="color:{C1};">Example: Lerato's No-Spend Month</h2>
+      <div class="divider" style="background:{C2};"></div>
+      <p class="subtitle">Lerato earns 16,000 rand per month. Here's what happened when she stopped spending on wants.</p>
+      <table class="expense-table">
+        <thead><tr style="background:{C1};color:white;">
+          <th style="width:50%">What She Resisted</th><th style="width:25%">Cost (R)</th><th style="width:25%">How Often</th>
+        </tr></thead>
+        <tbody>
+          <tr><td style="color:{LIGHT};">Uber Eats orders</td><td style="color:{LIGHT};">R1,200</td><td style="color:{LIGHT};">~8 times</td></tr>
+          <tr><td style="color:{LIGHT};">Coffee from Seattle</td><td style="color:{LIGHT};">R600</td><td style="color:{LIGHT};">~15 times</td></tr>
+          <tr><td style="color:{LIGHT};">Takealot impulse buys</td><td style="color:{LIGHT};">R850</td><td style="color:{LIGHT};">3 times</td></tr>
+          <tr><td style="color:{LIGHT};">Friday night out</td><td style="color:{LIGHT};">R1,500</td><td style="color:{LIGHT};">3 Fridays</td></tr>
+          <tr><td style="color:{LIGHT};">Clothing (Mr Price sale)</td><td style="color:{LIGHT};">R700</td><td style="color:{LIGHT};">1 time</td></tr>
+          <tr class="total-row" style="border-top-color:{C1};"><td><strong>Total Saved</strong></td><td><strong>R4,850</strong></td><td></td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:13px;line-height:1.6;margin-top:12px;color:{LIGHT};">Lerato's hardest day was Day 11 — a friend's birthday dinner she had to skip. But she called her friend instead and explained the challenge. Her friend was so impressed she started one too. By Day 30, Lerato had 4,850 rand she didn't know she had.</p>
+      <div class="tip-box" style="border-left-color:{C2};">
+        <strong>Lerato's biggest lesson:</strong> "I didn't miss anything I didn't buy. Not one thing. That's the part that shocked me."
+      </div>
+    </div>''')
+
+    # Starting Point
     pages.append(f'''
     <div class="page text-page">
       <h2 style="color:{C1};">My Starting Point</h2>
@@ -1204,7 +1911,7 @@ def generate_no_spend_html():
       <div class="page-footer">{BRAND} &middot; No-Spend Challenge &middot; Day {day}</div>
     </div>''')
 
-        # Weekly summary after Day 7, 14, 21, 28
+        # Weekly summary after Day 7, 14, 21, 28 — enhanced
         if day in (7, 14, 21, 28):
             week_num = day // 7
             pages.append(f'''
@@ -1223,8 +1930,13 @@ def generate_no_spend_html():
           <tr class="total-row" style="border-top-color:{C2};"><td><strong>Running Total Saved (Day 1-{day})</strong></td><td></td><td></td></tr>
         </tbody>
       </table>
+      <div class="action-box">
+        <p style="font-weight:600;margin-bottom:6px;">Week {week_num} Reflection</p>
+        <p style="font-size:13px;">Hardest urge this week: <span class="line-short"></span></p>
+        <p style="font-size:13px;margin-top:6px;">Money saved vs my target: R<span class="line-short" style="width:80px;"></span> vs R<span class="line-short" style="width:80px;"></span></p>
+        <p style="font-size:13px;margin-top:6px;">Am I on track? (circle one): YES / NO / CLOSE</p>
+      </div>
       <p class="prompt" style="color:{C1};">Hardest moment this week — and how I handled it:</p>
-      <div class="write-line-tall"></div>
       <div class="write-line-tall"></div>
       <div class="page-footer">{BRAND} &middot; No-Spend Challenge &middot; Week {week_num}</div>
     </div>''')
@@ -1239,21 +1951,27 @@ def generate_no_spend_html():
         <div class="goal-item"><label style="color:{C2};">Total Money Saved</label><div class="write-line"></div></div>
         <div class="goal-item"><label>Days Without Spending</label><div class="write-line"></div></div>
         <div class="goal-item"><label>Hardest Day</label><div class="write-line"></div></div>
-        <div class="goal-item"><label>Biggest Lesson</label><div class="write-line"></div></div>
+        <div class="goal-item"><label>Total Urges Resisted</label><div class="write-line"></div></div>
       </div>
 
+      <h3 style="color:{C1};margin-top:16px;">Habits I'm Keeping Permanently</h3>
+      <p class="subtitle">These are the changes that stick. Circle or write the ones you'll continue.</p>
       <div class="action-box">
+        <p style="font-size:13px;">Meal prepping on Sundays: YES / NO</p>
+        <p style="font-size:13px;margin-top:6px;">Making coffee at home: YES / NO</p>
+        <p style="font-size:13px;margin-top:6px;">No more impulse Takealot orders: YES / NO</p>
+        <p style="font-size:13px;margin-top:6px;">24-hour rule before buying anything over 200 rand: YES / NO</p>
+        <p style="font-size:13px;margin-top:6px;">Packing lunch for work: YES / NO</p>
+        <p style="font-size:13px;margin-top:6px;">Other habit I'm keeping: <span class="line-short"></span></p>
+      </div>
+
+      <div class="action-box" style="margin-top:12px;">
         <p style="font-weight:600;margin-bottom:8px;">Post-Challenge Commitments</p>
-        <p style="font-size:13px;">Spending habit I'm keeping: <span class="line-short"></span></p>
-        <p style="font-size:13px;margin-top:8px;">If I cut <span class="line-short"></span>, I save R<span class="line-short"></span> per month.</p>
-        <p style="font-size:13px;margin-top:8px;">Next month I will: <span class="line-short"></span></p>
+        <p style="font-size:13px;">If I keep these habits, I save R<span class="line-short"></span> per month.</p>
+        <p style="font-size:13px;margin-top:8px;">That's R<span class="line-short" style="width:80px;"></span> per year.</p>
         <p style="font-size:13px;margin-top:8px;">How in-control do I feel? 1-10: <span class="line-short" style="width:40px;"></span></p>
       </div>
-
-      <div class="tip-box" style="border-left-color:{C2};margin-top:16px;">
-        <strong>Keep the momentum!</strong> Get the Budget Tracker to stay on top of your spending. <strong>{BRAND_URL}</strong>
-      </div>
-      <div class="page-footer">{BRAND} &middot; No-Spend Challenge &middot; Results</div>
+      <div class="page-footer">{BRAND} &middot; No-Spend Challenge &middot; {BRAND_URL}</div>
     </div>''')
 
     return pages
