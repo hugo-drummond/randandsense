@@ -33,7 +33,7 @@ export async function POST(req: NextRequest) {
           <li>Check your totals at the end — you'll be surprised</li>
         </ol>
 
-        <p style="color:#2C2C2C;font-size:14px;margin:16px 0 0;">If anything doesn't work or you have questions, just send us a WhatsApp on <strong>061 529 5698</strong> — we're here to help.</p>
+        <p style="color:#2C2C2C;font-size:14px;margin:16px 0 0;">If anything doesn't work or you have questions, just <a href="https://wa.me/27615295698" style="color:#25D366;font-weight:600;text-decoration:none;">WhatsApp us</a> — we're here to help.</p>
       </div>
 
       <div style="margin-top:24px;padding:16px;background:#fff;border:1px solid #e5e7eb;border-radius:12px;text-align:center;">

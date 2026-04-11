@@ -51,7 +51,7 @@ export async function POST(req: NextRequest) {
       </div>
 
       <div style="text-align:center;margin-top:24px;">
-        <p style="color:#6b7280;font-size:12px;">Questions? WhatsApp us at 061 529 5698</p>
+        <p style="color:#6b7280;font-size:12px;">Questions? <a href="https://wa.me/27615295698" style="color:#25D366;text-decoration:none;">WhatsApp us</a></p>
         <p style="color:#6b7280;font-size:12px;">randandcents.co.za</p>
       </div>
     </div>
