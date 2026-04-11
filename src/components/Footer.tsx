@@ -24,7 +24,7 @@ export default function Footer() {
             <ul className="mt-2 space-y-2 text-sm">
               <li><a href="https://www.instagram.com/randsandcent/" target="_blank" rel="noopener noreferrer" className="hover:text-white">Instagram</a></li>
               <li><a href="https://www.facebook.com/profile.php?id=61573251336063" target="_blank" rel="noopener noreferrer" className="hover:text-white">Facebook</a></li>
-              <li><a href="https://www.tiktok.com/@randandcents" target="_blank" rel="noopener noreferrer" className="hover:text-white">TikTok</a></li>
+              <li><a href="https://www.tiktok.com/@randandsense" target="_blank" rel="noopener noreferrer" className="hover:text-white">TikTok</a></li>
             </ul>
             <p className="mt-4 text-sm">WhatsApp: <a href="https://wa.me/27615295698" className="hover:text-white">061 529 5698</a></p>
           </div>
