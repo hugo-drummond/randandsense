@@ -9,7 +9,9 @@ const faqs = [
 ];
 
 export default function Home() {
-  const featured = products.filter((p) => p.featured);
+  // Show 4 curated products on homepage
+  const heroSlugs = ["30-day-budget-tracker", "debt-snowball-tracker", "50-30-20-planner", "ultimate-finance-bundle"];
+  const featured = heroSlugs.map(s => products.find(p => p.slug === s)).filter(Boolean) as typeof products;
   return (
     <>
       {/* Hero */}
@@ -19,16 +21,16 @@ export default function Home() {
             Get your <span className="text-[var(--accent)]">rands</span> in order
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg text-[var(--text-light)]">
-            Digital budget planners and trackers built for South Africans. Works with GoodNotes, OneNote, Notability, or print at home. No apps. No subscriptions. Just you and your money.
+            Budget planners and trackers in Rands. Print at home or use on your tablet. No apps. No subscriptions. Just you and your money.
           </p>
-          <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
-            <Link href="/quiz" className="rounded-lg bg-[var(--accent)] px-8 py-3 text-lg font-semibold text-white hover:opacity-90 transition-opacity">
-              Take the Quiz
-            </Link>
-            <Link href="/free" className="rounded-lg border-2 border-[var(--primary)] px-8 py-3 text-lg font-semibold text-[var(--primary)] hover:bg-[var(--primary)] hover:text-white transition-colors">
-              Get Free Planner
+          <div className="mt-8">
+            <Link href="/quiz" className="inline-block rounded-lg bg-[var(--accent)] px-10 py-4 text-lg font-semibold text-white hover:opacity-90 transition-opacity shadow-lg">
+              Find Your Planner — 2 Min Quiz
             </Link>
           </div>
+          <p className="mt-4 text-sm text-[var(--text-light)]">
+            or <Link href="/free" className="font-semibold text-[var(--accent)] hover:underline">get the free 7-day planner</Link>
+          </p>
         </div>
       </section>
 
@@ -36,11 +38,10 @@ export default function Home() {
       <section className="border-b border-[var(--card-border)] bg-[var(--card)] py-8">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <p className="text-center text-sm font-medium text-[var(--text-light)]">
-            Works with &nbsp;
+            <span className="font-semibold text-[var(--primary)]">Print at Home</span> &middot;{" "}
             <span className="font-semibold text-[var(--primary)]">GoodNotes</span> &middot;{" "}
             <span className="font-semibold text-[var(--primary)]">Notability</span> &middot;{" "}
-            <span className="font-semibold text-[var(--primary)]">OneNote</span> &middot;{" "}
-            <span className="font-semibold text-[var(--primary)]">Print at Home</span>
+            <span className="font-semibold text-[var(--primary)]">OneNote</span>
           </p>
         </div>
       </section>

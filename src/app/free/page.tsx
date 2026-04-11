@@ -7,10 +7,19 @@ export default function FreePlannerPage() {
   const [email, setEmail] = useState("");
   const [submitted, setSubmitted] = useState(false);
 
-  function handleSubmit(e: React.FormEvent) {
+  const [sending, setSending] = useState(false);
+
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    // TODO: Connect to email service (e.g. ConvertKit, Mailchimp)
-    console.log("Free planner requested:", email);
+    setSending(true);
+    try {
+      await fetch("/api/free-planner", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email }),
+      });
+    } catch {}
+    setSending(false);
     setSubmitted(true);
   }
 
