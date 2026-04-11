@@ -21,7 +21,11 @@ export default function ProductCard({ product, index = 0 }: { product: Product; 
       <p className="mt-2 flex-1 text-sm text-[var(--text-light)]">{product.shortDescription}</p>
       <div className="mt-4 flex items-center justify-between">
         <span className="text-2xl font-bold text-[var(--primary)]">{product.displayPrice}</span>
-        <span className="rounded-lg bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-white group-hover:opacity-90">View</span>
+        {product.comingSoon ? (
+          <span className="rounded-lg bg-gray-200 px-4 py-2 text-sm font-semibold text-gray-500">Coming Soon</span>
+        ) : (
+          <span className="rounded-lg bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-white group-hover:opacity-90">View</span>
+        )}
       </div>
     </Link>
   );

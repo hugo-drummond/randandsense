@@ -12,6 +12,7 @@ export interface Product {
   image: string;
   images: string[];
   featured: boolean;
+  comingSoon?: boolean;
 }
 
 export const products: Product[] = [
@@ -28,6 +29,7 @@ export const products: Product[] = [
     image: "/images/cover-budget-tracker.png",
     images: ["/images/cover-budget-tracker.png", "/images/bt-2-categories.png", "/images/bt-3-day1.png", "/images/bt-4-day2.png", "/images/bt-5-review.png"],
     featured: true,
+    comingSoon: true,
   },
   {
     slug: "debt-snowball-tracker",
@@ -42,6 +44,7 @@ export const products: Product[] = [
     image: "/images/cover-debt-snowball.png",
     images: ["/images/cover-debt-snowball.png", "/images/dt-2-method.png", "/images/dt-3-inventory.png", "/images/dt-4-january.png", "/images/dt-5-celebrate.png"],
     featured: true,
+    comingSoon: true,
   },
   {
     slug: "savings-goal-tracker",
@@ -56,6 +59,7 @@ export const products: Product[] = [
     image: "/images/savings-goal-tracker-1.png",
     images: ["/images/savings-goal-tracker-1.png", "/images/savings-goal-tracker-2.png", "/images/savings-goal-tracker-3.png"],
     featured: true,
+    comingSoon: true,
   },
   {
     slug: "expense-log",
@@ -70,6 +74,7 @@ export const products: Product[] = [
     image: "/images/expense-log-1.png",
     images: ["/images/expense-log-1.png", "/images/expense-log-2.png", "/images/expense-log-3.png"],
     featured: true,
+    comingSoon: true,
   },
   {
     slug: "50-30-20-planner",
@@ -84,6 +89,7 @@ export const products: Product[] = [
     image: "/images/50-30-20-planner-1.png",
     images: ["/images/50-30-20-planner-1.png", "/images/50-30-20-planner-2.png", "/images/50-30-20-planner-3.png"],
     featured: true,
+    comingSoon: true,
   },
   {
     slug: "no-spend-challenge",
@@ -98,6 +104,7 @@ export const products: Product[] = [
     image: "/images/no-spend-challenge-1.png",
     images: ["/images/no-spend-challenge-1.png", "/images/no-spend-challenge-2.png", "/images/no-spend-challenge-3.png"],
     featured: true,
+    comingSoon: true,
   },
   {
     slug: "couples-budget-planner",
@@ -112,6 +119,7 @@ export const products: Product[] = [
     image: "/images/couples-budget-planner-1.png",
     images: ["/images/couples-budget-planner-1.png", "/images/couples-budget-planner-2.png", "/images/couples-budget-planner-3.png"],
     featured: true,
+    comingSoon: true,
   },
   {
     slug: "student-budget-tracker",
@@ -126,6 +134,7 @@ export const products: Product[] = [
     image: "/images/student-budget-tracker-1.png",
     images: ["/images/student-budget-tracker-1.png", "/images/student-budget-tracker-2.png", "/images/student-budget-tracker-3.png"],
     featured: true,
+    comingSoon: true,
   },
   {
     slug: "monthly-budget-bundle",
@@ -140,6 +149,7 @@ export const products: Product[] = [
     image: "/images/cover-monthly-bundle.png",
     images: ["/images/cover-monthly-bundle.png"],
     featured: true,
+    comingSoon: true,
   },
   {
     slug: "debt-free-bundle",
@@ -154,6 +164,7 @@ export const products: Product[] = [
     image: "/images/cover-debt-free-bundle.png",
     images: ["/images/cover-debt-free-bundle.png"],
     featured: true,
+    comingSoon: true,
   },
   {
     slug: "complete-finance-bundle",
@@ -168,6 +179,7 @@ export const products: Product[] = [
     image: "/images/cover-complete-bundle.png",
     images: ["/images/cover-complete-bundle.png"],
     featured: true,
+    comingSoon: true,
   },
   {
     slug: "ultimate-finance-bundle",
@@ -182,6 +194,7 @@ export const products: Product[] = [
     image: "/images/cover-ultimate-bundle.png",
     images: ["/images/cover-ultimate-bundle.png"],
     featured: true,
+    comingSoon: true,
   },
 ];
 

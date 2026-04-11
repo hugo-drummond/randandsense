@@ -2000,6 +2000,121 @@ def generate_couples_html():
       </div>
     </div>''')
 
+    # ── BEFORE YOU START: The Money Talk ──
+    pages.append(f'''
+    <div class="page text-page">
+      <h2 style="color:{C1};">Before You Start: The Money Talk</h2>
+      <div class="divider" style="background:{C2};"></div>
+      <p class="subtitle">Money is the #1 thing couples fight about. This planner removes the fighting by creating a system you both agree on.</p>
+      <p style="font-size:14px;line-height:1.6;margin-bottom:16px;">Before you fill in a single page, sit down together and agree on these ground rules:</p>
+      <div class="instructions">
+        <div class="step"><span class="step-num" style="background:{C1};">1</span><p><strong>No blame.</strong> What happened before today doesn't matter. You're starting fresh together.</p></div>
+        <div class="step"><span class="step-num" style="background:{C1};">2</span><p><strong>Full honesty.</strong> Both partners put all income and all debt on the table. No hidden accounts, no secret credit cards.</p></div>
+        <div class="step"><span class="step-num" style="background:{C1};">3</span><p><strong>Personal money is not negotiable.</strong> Both people get personal spending money — no questions, no judgement.</p></div>
+        <div class="step"><span class="step-num" style="background:{C1};">4</span><p><strong>Monthly money dates.</strong> 30 minutes, once a month. Not during a fight. Schedule it like a dinner date.</p></div>
+      </div>
+      <div class="tip-box" style="border-left-color:{C2};">
+        <strong>Conversation starter:</strong> "I want us to be a team with money. This planner is the tool. Can we fill it in together this weekend?"
+      </div>
+    </div>''')
+
+    # ── JOINT VS SEPARATE GUIDE ──
+    pages.append(f'''
+    <div class="page text-page">
+      <h2 style="color:{C1};">Joint vs Separate: Pick Your Model</h2>
+      <div class="divider" style="background:{C2};"></div>
+      <p class="subtitle">There's no right answer. Pick the one that fits your relationship.</p>
+      <table class="expense-table">
+        <thead><tr style="background:{C1};color:white;">
+          <th style="width:20%">Model</th><th style="width:35%">How It Works</th><th style="width:22%">Pros</th><th style="width:23%">Cons</th>
+        </tr></thead>
+        <tbody>
+          <tr><td style="font-weight:600;color:{SHARED_CLR};">All Joint</td><td>All income into one account. All expenses paid from there.</td><td>Simple. Full transparency.</td><td>No financial independence.</td></tr>
+          <tr><td style="font-weight:600;color:{INDIV_CLR};">All Separate</td><td>Each person pays their share. Personal accounts only.</td><td>Full independence.</td><td>Hard to track. Can feel like flatmates.</td></tr>
+          <tr><td style="font-weight:600;color:{C1};">Hybrid (Best)</td><td>Joint account for shared expenses + savings. Personal accounts for fun money.</td><td>Teamwork + freedom. Best of both.</td><td>Needs a monthly conversation.</td></tr>
+        </tbody>
+      </table>
+      <div class="goal-grid" style="margin-top:16px;">
+        <div class="goal-item"><label>Our chosen model</label><div class="write-line"></div></div>
+        <div class="goal-item"><label>Why we chose this</label><div class="write-line"></div></div>
+      </div>
+      <div class="tip-box" style="border-left-color:{C2};">
+        <strong>Our recommendation:</strong> The Hybrid model works for most SA couples. Joint account for rent, groceries, bills, and savings. Personal accounts for everything else.
+      </div>
+    </div>''')
+
+    # ── WORKED EXAMPLE: Thandi & James ──
+    pages.append(f'''
+    <div class="page text-page">
+      <h2 style="color:{C1};">Example: Thandi &amp; James — 45,000 Rand Combined</h2>
+      <div class="divider" style="background:{C2};"></div>
+      <p class="subtitle">Thandi earns 28,000 rand and James earns 17,000 rand. They use the Hybrid model.</p>
+      <table class="expense-table">
+        <thead><tr style="background:{SHARED_CLR};color:white;">
+          <th colspan="2">Joint Account — Shared Expenses</th>
+        </tr></thead>
+        <tbody>
+          <tr><td style="color:{LIGHT};">Rent</td><td style="color:{LIGHT};">R10,000</td></tr>
+          <tr><td style="color:{LIGHT};">Groceries</td><td style="color:{LIGHT};">R4,500</td></tr>
+          <tr><td style="color:{LIGHT};">Electricity &amp; water</td><td style="color:{LIGHT};">R1,500</td></tr>
+          <tr><td style="color:{LIGHT};">Car insurance (1 car)</td><td style="color:{LIGHT};">R900</td></tr>
+          <tr><td style="color:{LIGHT};">Petrol</td><td style="color:{LIGHT};">R2,000</td></tr>
+          <tr><td style="color:{LIGHT};">Netflix + WiFi</td><td style="color:{LIGHT};">R800</td></tr>
+          <tr><td style="color:{LIGHT};">Joint savings</td><td style="color:{LIGHT};">R5,000</td></tr>
+          <tr class="total-row"><td><strong>Total Shared</strong></td><td><strong>R24,700</strong></td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:13px;margin-top:10px;color:{LIGHT};">Thandi contributes 62% (15,314 rand) and James contributes 38% (9,386 rand) — proportional to their income. Remaining money is personal: Thandi has 12,686 rand and James has 7,614 rand for personal expenses.</p>
+      <div class="tip-box" style="border-left-color:{C2};">
+        <strong>The proportional split:</strong> If one partner earns more, a 50/50 split isn't fair. Split shared expenses proportionally — each person contributes the same % of their income.
+      </div>
+    </div>''')
+
+    # ── FAIR SPLIT CALCULATOR ──
+    pages.append(f'''
+    <div class="page text-page">
+      <h2 style="color:{C1};">Fair Split Calculator</h2>
+      <div class="divider" style="background:{C2};"></div>
+      <p class="subtitle">If your incomes are different, use proportional contribution. Here's how to calculate it.</p>
+      <table class="expense-table">
+        <thead><tr style="background:{C1};color:white;">
+          <th style="width:50%">Step</th><th style="width:25%">Partner 1</th><th style="width:25%">Partner 2</th>
+        </tr></thead>
+        <tbody>
+          <tr><td>Monthly income (after tax)</td><td></td><td></td></tr>
+          <tr><td>Combined income (add both)</td><td colspan="2" style="text-align:center;"></td></tr>
+          <tr><td>Your % of combined (income / combined x 100)</td><td></td><td></td></tr>
+          <tr><td>Total shared expenses</td><td colspan="2" style="text-align:center;"></td></tr>
+          <tr class="total-row"><td><strong>Your share (% x total shared)</strong></td><td></td><td></td></tr>
+        </tbody>
+      </table>
+      <div class="goal-grid" style="margin-top:16px;">
+        <div class="goal-item"><label>Partner 1 contributes (R)</label><div class="write-line"></div></div>
+        <div class="goal-item"><label>Partner 2 contributes (R)</label><div class="write-line"></div></div>
+        <div class="goal-item"><label>Partner 1 personal money (R)</label><div class="write-line"></div></div>
+        <div class="goal-item"><label>Partner 2 personal money (R)</label><div class="write-line"></div></div>
+      </div>
+    </div>''')
+
+    # ── MONEY DATE AGENDA ──
+    pages.append(f'''
+    <div class="page text-page">
+      <h2 style="color:{C1};">Money Date Agenda — 5 Questions</h2>
+      <div class="divider" style="background:{C2};"></div>
+      <p class="subtitle">Use these 5 questions every money date. Takes 30 minutes. Prevents 30 fights.</p>
+      <div class="instructions">
+        <div class="step"><span class="step-num" style="background:{C2};">1</span><p><strong>"How are we doing vs budget?"</strong> Look at last month's numbers together. No blame, just facts.</p></div>
+        <div class="step"><span class="step-num" style="background:{C2};">2</span><p><strong>"Any big expenses coming up?"</strong> Car service, birthday, school fees, holiday. Plan now, not later.</p></div>
+        <div class="step"><span class="step-num" style="background:{C2};">3</span><p><strong>"How's our savings goal?"</strong> Check the thermometer. Celebrate if you're on track. Adjust if you're not.</p></div>
+        <div class="step"><span class="step-num" style="background:{C2};">4</span><p><strong>"Is there anything about money that's stressing you?"</strong> This is the most important question. Give space to answer honestly.</p></div>
+        <div class="step"><span class="step-num" style="background:{C2};">5</span><p><strong>"What's one thing we can do better next month?"</strong> Just one. Small improvements compound.</p></div>
+      </div>
+      <div class="tip-box" style="border-left-color:{C2};">
+        <strong>Timing matters:</strong> Don't do the money date during a fight. Don't do it late at night. Weekend morning with coffee = best time.
+      </div>
+    </div>''')
+
+    # How to Budget as a Couple
     pages.append(f'''
     <div class="page text-page">
       <h2 style="color:{C1};">How to Budget as a Couple</h2>
@@ -2015,6 +2130,7 @@ def generate_couples_html():
       </div>
     </div>''')
 
+    # Financial Snapshot
     pages.append(f'''
     <div class="page text-page">
       <h2 style="color:{C1};">Our Financial Snapshot</h2>
@@ -2039,6 +2155,7 @@ def generate_couples_html():
       </div>
     </div>''')
 
+    # Shared Goals
     pages.append(f'''
     <div class="page text-page">
       <h2 style="color:{C1};">Our Shared Goals</h2>
@@ -2134,6 +2251,35 @@ def generate_couples_html():
           <tr><td style="color:{SAVINGS_CLR};font-weight:600;">Joint Savings</td><td></td><td></td><td></td></tr>
           <tr class="total-row"><td><strong>Year Total</strong></td><td></td><td></td><td></td></tr>'''
     pages.append(_improved_final_review(C1, C2, "Annual Financial Review", summary_rows, "Couples Budget"))
+
+    # ── OUR FINANCIAL VISION ──
+    pages.append(f'''
+    <div class="page text-page">
+      <h2 style="color:{C1};">Our Financial Vision</h2>
+      <div class="divider" style="background:{C2};"></div>
+      <p class="subtitle">Where do we want to be? Write this together. Come back and read it when things get hard.</p>
+      <h3 style="color:{C1};">1-Year Goals (by next year)</h3>
+      <div class="goal-grid">
+        <div class="goal-item"><label>Emergency fund target</label><div class="write-line"></div></div>
+        <div class="goal-item"><label>Debt we want gone</label><div class="write-line"></div></div>
+        <div class="goal-item"><label>Something we want to save for</label><div class="write-line"></div></div>
+        <div class="goal-item"><label>Monthly savings habit (R)</label><div class="write-line"></div></div>
+      </div>
+      <h3 style="color:{C1};">5-Year Goals</h3>
+      <div class="goal-grid">
+        <div class="goal-item"><label>Where we want to live</label><div class="write-line"></div></div>
+        <div class="goal-item"><label>Net worth target</label><div class="write-line"></div></div>
+        <div class="goal-item"><label>Big purchase or life goal</label><div class="write-line"></div></div>
+        <div class="goal-item"><label>Debt status (zero / almost / working on it)</label><div class="write-line"></div></div>
+      </div>
+      <p class="prompt" style="color:{C1};">What does financial freedom look like for us as a couple?</p>
+      <div class="write-line-tall"></div>
+      <div class="write-line-tall"></div>
+      <div class="tip-box" style="border-left-color:{C2};">
+        <strong>The power of shared vision:</strong> Couples who have written financial goals together are 3x more likely to achieve them. This page is your compass.
+      </div>
+      <div class="page-footer">{BRAND} &middot; {BRAND_URL}</div>
+    </div>''')
 
     return pages
 

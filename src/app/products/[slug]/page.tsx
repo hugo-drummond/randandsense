@@ -125,17 +125,30 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                   )}
                 </div>
 
-                {/* Buy buttons */}
-                <div className="mt-3 space-y-2">
-                  <CheckoutModal slug={product.slug} displayPrice={product.displayPrice} />
-                  <AddToBasketButton slug={product.slug} />
-                </div>
-                <p className="mt-1.5 text-center text-xs text-[var(--text-light)]">
-                  Instant download · Secure payment
-                </p>
+                {/* Buy buttons or Coming Soon */}
+                {product.comingSoon ? (
+                  <div className="mt-3 space-y-3">
+                    <div className="w-full rounded-xl bg-gray-200 px-6 py-3 text-center text-base font-bold text-gray-500">
+                      Coming Soon
+                    </div>
+                    <p className="text-center text-sm text-[var(--text-light)]">
+                      This planner is being perfected. Get the <Link href="/free" className="font-semibold text-[var(--accent)] hover:underline">free planner</Link> while you wait.
+                    </p>
+                  </div>
+                ) : (
+                  <>
+                    <div className="mt-3 space-y-2">
+                      <CheckoutModal slug={product.slug} displayPrice={product.displayPrice} />
+                      <AddToBasketButton slug={product.slug} />
+                    </div>
+                    <p className="mt-1.5 text-center text-xs text-[var(--text-light)]">
+                      Instant download · Secure payment
+                    </p>
+                  </>
+                )}
 
                 {/* Cross-sell for singles */}
-                {product.type === "single" && (
+                {!product.comingSoon && product.type === "single" && (
                   <div className="mt-2 rounded-lg border border-dashed border-[var(--accent)]/30 bg-[var(--accent)]/5 p-2 text-center">
                     <p className="text-xs text-[var(--text-light)]">
                       Want everything?{" "}
@@ -235,19 +248,28 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         </div>
       </div>
 
-      {/* Mobile sticky buy buttons */}
-      <div className="fixed bottom-0 left-0 right-0 z-40 border-t border-[var(--card-border)] bg-white p-3 shadow-lg lg:hidden">
-        <div className="flex items-center gap-2">
-          <p className="shrink-0 text-lg font-bold text-[var(--accent)]">{product.displayPrice}</p>
-          <AddToBasketButton slug={product.slug} className="flex-1 rounded-xl border-2 border-[var(--primary)] bg-white px-3 py-2.5 text-sm font-bold text-[var(--primary)]" />
-          <form action="/api/checkout" method="POST" className="flex-1">
-            <input type="hidden" name="slug" value={product.slug} />
-            <button type="submit" className="w-full rounded-xl bg-[var(--accent)] px-3 py-2.5 text-sm font-bold text-white shadow-lg">
-              Buy Now
-            </button>
-          </form>
+      {/* Mobile sticky bar */}
+      {product.comingSoon ? (
+        <div className="fixed bottom-0 left-0 right-0 z-40 border-t border-[var(--card-border)] bg-white p-3 shadow-lg lg:hidden">
+          <div className="flex items-center justify-between gap-3">
+            <p className="text-sm font-bold text-[var(--primary)]">{product.name}</p>
+            <span className="rounded-xl bg-gray-200 px-6 py-2.5 text-sm font-bold text-gray-500">Coming Soon</span>
+          </div>
         </div>
-      </div>
+      ) : (
+        <div className="fixed bottom-0 left-0 right-0 z-40 border-t border-[var(--card-border)] bg-white p-3 shadow-lg lg:hidden">
+          <div className="flex items-center gap-2">
+            <p className="shrink-0 text-lg font-bold text-[var(--accent)]">{product.displayPrice}</p>
+            <AddToBasketButton slug={product.slug} className="flex-1 rounded-xl border-2 border-[var(--primary)] bg-white px-3 py-2.5 text-sm font-bold text-[var(--primary)]" />
+            <form action="/api/checkout" method="POST" className="flex-1">
+              <input type="hidden" name="slug" value={product.slug} />
+              <button type="submit" className="w-full rounded-xl bg-[var(--accent)] px-3 py-2.5 text-sm font-bold text-white shadow-lg">
+                Buy Now
+              </button>
+            </form>
+          </div>
+        </div>
+      )}
 
       {/* You may also like — max 4 related */}
       <div className="border-t border-[var(--card-border)] bg-white px-4 py-12 pb-24 lg:pb-12">
