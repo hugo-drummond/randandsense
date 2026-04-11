@@ -72,17 +72,15 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       {/* Main product section */}
       <div className="px-4 py-8">
         <div className="mx-auto max-w-7xl">
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 380px", gap: "40px" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "24px" }}>
 
-            {/* LEFT — Images (left-aligned) */}
+            {/* LEFT — Images */}
             <div>
-              <div style={{ maxWidth: "500px" }}>
-                <ImageGallery images={product.images} alt={product.name} />
-              </div>
+              <ImageGallery images={product.images} alt={product.name} />
             </div>
 
-            {/* RIGHT — Sticky details sidebar */}
-            <div style={{ position: "sticky", top: "80px", alignSelf: "start" }}>
+            {/* RIGHT — Details sidebar, same height as image */}
+            <div style={{ alignSelf: "start" }}>
               <div className="rounded-2xl border border-[var(--card-border)] bg-white p-6">
                 {/* Badge */}
                 {product.type === "bundle" && savings > 0 && (
