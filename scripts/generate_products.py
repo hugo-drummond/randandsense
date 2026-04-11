@@ -1,13 +1,17 @@
 #!/usr/bin/env python3
 """
-Generate all 4 Rand and Sense PDF products.
-Uses Playwright HTML→PDF for professional quality output.
+Generate all 8 Rands and Cents PDF products.
+Uses Playwright HTML->PDF for professional quality output.
 
 Products:
-  1. 30-Day Budget Tracker (36 pages)
-  2. Debt Snowball Tracker (20 pages)
-  3. Monthly Budget Planner Bundle (12 x monthly planners)
-  4. Complete Finance Bundle (all of the above + savings + expense log)
+  1. 30-Day Budget Tracker
+  2. Debt Snowball Tracker
+  3. Savings Goal Tracker
+  4. Monthly Expense Log
+  5. 50/30/20 Budget Planner
+  6. 30-Day No-Spend Challenge
+  7. Couples Budget Planner
+  8. Student Budget Tracker
 """
 
 import os
@@ -21,7 +25,17 @@ BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUTPUT_DIR = os.path.join(BASE_DIR, "public", "downloads")
 TEMPLATES_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)))
 
-# Brand colors — Debt Snowball (dark purple)
+# ── Brand constants ──
+BRAND = "Rands and Cents"
+BRAND_SLUG = "randandcents"
+BRAND_URL = "randandcents.co.za"
+
+# ── Colour system ──
+NEEDS_CLR = "#0d9488"      # teal green — needs / positive
+WANTS_CLR = "#ea580c"      # warm orange — wants / negative
+SAVINGS_CLR = "#0d4f4f"    # dark teal — savings / progress
+
+# Legacy base palette
 PRIMARY = "#1a1a2e"
 SECONDARY = "#16213e"
 ACCENT = "#e94560"
@@ -35,20 +49,155 @@ BT_PRIMARY = "#0d4f4f"
 BT_SECONDARY = "#1a6b6b"
 BT_ACCENT = "#0d4f4f"
 
+# ── Theme colors for products ──
+SG_PRIMARY = "#1a5276"
+SG_ACCENT = "#2ecc71"
+EL_PRIMARY = "#7d3c98"
+EL_ACCENT = "#f39c12"
+FT_PRIMARY = "#117a65"
+FT_ACCENT = "#e74c3c"
+NS_PRIMARY = "#c0392b"
+NS_ACCENT = "#27ae60"
+CP_PRIMARY = "#8e44ad"
+CP_ACCENT = "#e84393"
+ST_PRIMARY = "#2980b9"
+ST_ACCENT = "#f1c40f"
+
+
+# ═══════════════════════════════════════════════════════════════
+#  HELPER: reusable page fragments
+# ═══════════════════════════════════════════════════════════════
+
+def _dashboard_page(color, title, targets_html, thermometer_label, streak_count, streak_label, why_line=True):
+    """Generic dashboard / progress page inserted after goals."""
+    streak_boxes = "".join(
+        f'<div class="streak-box">{i}</div>' for i in range(1, streak_count + 1)
+    )
+    why_section = '''
+      <h3 style="margin-top:18px;">Why I'm Doing This</h3>
+      <div class="write-line-tall"></div>
+    ''' if why_line else ''
+    return f'''
+    <div class="page text-page">
+      <h2 style="color:{color};">Dashboard</h2>
+      <div class="divider" style="background:{color};"></div>
+      <div class="dashboard-box" style="border-color:{color};">
+        <h3 style="color:{color};margin-bottom:12px;">My Targets</h3>
+        {targets_html}
+      </div>
+      <div class="dashboard-box" style="border-color:{color};margin-top:16px;">
+        <h3 style="color:{color};margin-bottom:8px;">{thermometer_label}</h3>
+        <div class="thermometer"><div class="thermometer-fill" style="width:0%;background:{color};"></div></div>
+        <p style="font-size:11px;color:{LIGHT};margin-top:4px;">Shade in your progress as you go.</p>
+      </div>
+      <div class="dashboard-box" style="border-color:{color};margin-top:16px;">
+        <h3 style="color:{color};margin-bottom:8px;">{streak_label}</h3>
+        <div class="streak-row">{streak_boxes}</div>
+      </div>
+      {why_section}
+    </div>'''
+
+
+def _weekly_summary_page(week_num, end_day, color, product_label):
+    """Weekly summary page for daily trackers (budget, no-spend)."""
+    return f'''
+    <div class="page text-page">
+      <h2 style="color:{color};">Week {week_num} Summary</h2>
+      <div class="divider" style="background:{color};"></div>
+      <table class="expense-table">
+        <thead><tr style="background:{color};color:white;">
+          <th>Metric</th><th>Budget / Target</th><th>Actual</th><th>Difference</th>
+        </tr></thead>
+        <tbody>
+          <tr><td>Needs Spending</td><td></td><td></td><td></td></tr>
+          <tr><td>Wants Spending</td><td></td><td></td><td></td></tr>
+          <tr><td>Total Spending</td><td></td><td></td><td></td></tr>
+          <tr><td>Savings</td><td></td><td></td><td></td></tr>
+          <tr class="total-row" style="border-top-color:{color};"><td><strong>Running Total (Day 1-{end_day})</strong></td><td></td><td></td><td></td></tr>
+        </tbody>
+      </table>
+      <p class="prompt" style="color:{color};">Am I on track? What do I need to adjust next week?</p>
+      <div class="write-line-tall"></div>
+      <div class="write-line-tall"></div>
+      <div class="page-footer">{BRAND} &middot; {product_label} &middot; Week {week_num}</div>
+    </div>'''
+
+
+def _quarterly_summary_page(quarter, months_list, color, product_label):
+    """Quarterly summary for monthly trackers."""
+    month_rows = "".join(f'<tr><td>{m}</td><td></td><td></td><td></td></tr>' for m in months_list)
+    return f'''
+    <div class="page text-page">
+      <h2 style="color:{color};">Q{quarter} Summary</h2>
+      <div class="divider" style="background:{color};"></div>
+      <table class="expense-table">
+        <thead><tr style="background:{color};color:white;">
+          <th>Month</th><th>Budget / Target</th><th>Actual</th><th>Difference</th>
+        </tr></thead>
+        <tbody>
+          {month_rows}
+          <tr class="total-row" style="border-top-color:{color};"><td><strong>Quarter Total</strong></td><td></td><td></td><td></td></tr>
+        </tbody>
+      </table>
+      <p class="prompt" style="color:{color};">Progress vs targets — am I on track?</p>
+      <div class="write-line-tall"></div>
+      <p class="prompt" style="color:{color};">What will I do differently next quarter?</p>
+      <div class="write-line-tall"></div>
+      <div class="page-footer">{BRAND} &middot; {product_label} &middot; Q{quarter}</div>
+    </div>'''
+
+
+def _improved_final_review(color, accent, title, summary_rows_html, product_label):
+    """Structured final review / action page."""
+    return f'''
+    <div class="page text-page">
+      <h2 style="color:{color};">{title}</h2>
+      <div class="divider" style="background:{accent};"></div>
+      <table class="expense-table">
+        <thead><tr style="background:{color};color:white;">
+          <th>Category</th><th>Budget / Target</th><th>Actual / Achieved</th><th>Difference</th>
+        </tr></thead>
+        <tbody>
+          {summary_rows_html}
+        </tbody>
+      </table>
+
+      <h3 style="color:{color};margin-top:16px;">Top 3 Spending Categories</h3>
+      <div class="write-line"></div>
+      <div class="write-line"></div>
+      <div class="write-line"></div>
+
+      <div class="action-box">
+        <p style="font-weight:600;margin-bottom:8px;">Action Commitments</p>
+        <p style="font-size:13px;">If I cut <span class="line-short"></span>, I save R<span class="line-short"></span> per month.</p>
+        <p style="font-size:13px;margin-top:8px;">Next month I will: <span class="line-short"></span></p>
+        <p style="font-size:13px;margin-top:8px;">How in-control do I feel? 1-10: <span class="line-short" style="width:40px;"></span></p>
+      </div>
+
+      <div class="tip-box" style="border-left-color:{accent};margin-top:16px;">
+        <strong>Get the Complete Bundle</strong> — all 8 trackers in one system. <strong>{BRAND_URL}</strong>
+      </div>
+      <div class="page-footer">{BRAND} &middot; {product_label}</div>
+    </div>'''
+
+
+# ═══════════════════════════════════════════════════════════════
+#  PRODUCT 1: 30-Day Budget Tracker
+# ═══════════════════════════════════════════════════════════════
 
 def generate_budget_tracker_html():
-    """30-Day Budget Tracker — 36 pages."""
+    """30-Day Budget Tracker."""
     pages = []
 
-    # Cover — teal theme
+    # Cover
     pages.append(f'''
     <div class="page cover bt-cover">
       <div class="cover-inner">
         <div class="cover-badge bt-badge">30 DAYS</div>
         <h1>Budget<br>Tracker</h1>
         <p class="cover-sub">Track every rand. See where your money goes.</p>
-        <div class="cover-brand">randandsense</div>
-        <div class="cover-compat">GoodNotes · OneNote · Notability · Print</div>
+        <div class="cover-brand">{BRAND_URL}</div>
+        <div class="cover-compat">GoodNotes &middot; OneNote &middot; Notability &middot; Print</div>
       </div>
     </div>''')
 
@@ -79,15 +228,15 @@ def generate_budget_tracker_html():
           <div class="write-line"></div>
         </div>
         <div class="goal-item">
-          <label>Savings Target</label>
+          <label>Savings Target (20%)</label>
           <div class="write-line"></div>
         </div>
         <div class="goal-item">
-          <label>Max Spending (Needs)</label>
+          <label>Max Spending — Needs (50%)</label>
           <div class="write-line"></div>
         </div>
         <div class="goal-item">
-          <label>Max Spending (Wants)</label>
+          <label>Max Spending — Wants (30%)</label>
           <div class="write-line"></div>
         </div>
       </div>
@@ -100,6 +249,16 @@ def generate_budget_tracker_html():
       </div>
     </div>''')
 
+    # Dashboard page
+    targets_html = f'''
+        <div class="goal-grid">
+          <div class="goal-item"><label>50% Needs Target (R)</label><div class="write-line"></div></div>
+          <div class="goal-item"><label>30% Wants Target (R)</label><div class="write-line"></div></div>
+          <div class="goal-item"><label>20% Savings Target (R)</label><div class="write-line"></div></div>
+          <div class="goal-item"><label>Daily Spend Limit (R)</label><div class="write-line"></div></div>
+        </div>'''
+    pages.append(_dashboard_page(BT_PRIMARY, "Dashboard", targets_html, "Savings Progress", 30, "30-Day Streak — tick each day you track"))
+
     # Category reference
     pages.append(f'''
     <div class="page text-page bt-theme">
@@ -107,7 +266,7 @@ def generate_budget_tracker_html():
       <div class="divider"></div>
       <div class="two-col">
         <div>
-          <h3 class="cat-needs">NEEDS (50%)</h3>
+          <h3 class="needs-header" style="padding:6px 10px;border-radius:4px;font-size:14px;margin-bottom:8px;">NEEDS (50%)</h3>
           <ul>
             <li>Rent / Bond</li>
             <li>Groceries</li>
@@ -120,7 +279,7 @@ def generate_budget_tracker_html():
           </ul>
         </div>
         <div>
-          <h3 class="cat-wants">WANTS (30%)</h3>
+          <h3 class="wants-header" style="padding:6px 10px;border-radius:4px;font-size:14px;margin-bottom:8px;">WANTS (30%)</h3>
           <ul>
             <li>Takeaway / Restaurants</li>
             <li>Entertainment</li>
@@ -133,13 +292,13 @@ def generate_budget_tracker_html():
           </ul>
         </div>
       </div>
-      <div class="savings-box">
-        <h3>SAVINGS (20%)</h3>
-        <p>Emergency fund · Retirement · Investments · Sinking funds</p>
+      <div class="savings-box" style="background:{SAVINGS_CLR};color:white;">
+        <h3 style="color:white;">SAVINGS (20%)</h3>
+        <p style="color:rgba(255,255,255,0.85);">Emergency fund &middot; Retirement &middot; Investments &middot; Sinking funds</p>
       </div>
     </div>''')
 
-    # 30 day pages
+    # 30 day pages with weekly summaries after Day 7, 14, 21, 28
     for day in range(1, 31):
         pages.append(f'''
     <div class="page tracker-page bt-theme">
@@ -150,14 +309,14 @@ def generate_budget_tracker_html():
       <table class="expense-table">
         <thead>
           <tr>
-            <th style="width:40%">What I Spent On</th>
-            <th style="width:20%">Amount (R)</th>
-            <th style="width:20%">Need / Want</th>
+            <th class="needs-header" style="width:45%">What I Spent On</th>
+            <th style="width:18%">Amount (R)</th>
+            <th style="width:17%">Need / Want</th>
             <th style="width:20%">Category</th>
           </tr>
         </thead>
         <tbody>
-          {"".join('<tr><td></td><td></td><td></td><td></td></tr>' for _ in range(20))}
+          {"".join('<tr><td></td><td></td><td></td><td></td></tr>' for _ in range(12))}
           <tr class="total-row">
             <td><strong>TOTAL</strong></td>
             <td></td>
@@ -167,53 +326,48 @@ def generate_budget_tracker_html():
       </table>
       <div class="day-summary">
         <div class="summary-item">
-          <label>Needs Total</label>
+          <label style="color:{NEEDS_CLR};">Needs Total</label>
           <div class="write-line-sm"></div>
         </div>
         <div class="summary-item">
-          <label>Wants Total</label>
+          <label style="color:{WANTS_CLR};">Wants Total</label>
           <div class="write-line-sm"></div>
         </div>
         <div class="summary-item">
           <label>Daily Total</label>
           <div class="write-line-sm"></div>
         </div>
+        <div class="summary-item">
+          <label style="color:{SAVINGS_CLR};">Running Total</label>
+          <div class="write-line-sm"></div>
+        </div>
       </div>
       <div class="notes-line"><label>Notes:</label><div class="write-line"></div></div>
-      <div class="page-footer">Rand and Sense · Day {day} of 30</div>
+      <div class="page-footer">{BRAND} &middot; Day {day} of 30</div>
     </div>''')
 
-    # 30-day review
-    pages.append(f'''
-    <div class="page text-page bt-theme">
-      <h2>30-Day Review</h2>
-      <div class="divider"></div>
-      <div class="review-grid">
-        <div class="review-item"><label>Total Income</label><div class="write-line"></div></div>
-        <div class="review-item"><label>Total Spent (Needs)</label><div class="write-line"></div></div>
-        <div class="review-item"><label>Total Spent (Wants)</label><div class="write-line"></div></div>
-        <div class="review-item"><label>Total Saved</label><div class="write-line"></div></div>
-      </div>
-      <h3>Reflections</h3>
-      <p class="prompt">What surprised me most about my spending?</p>
-      <div class="write-line-tall"></div>
-      <div class="write-line-tall"></div>
-      <p class="prompt">What's the biggest "want" I can cut next month?</p>
-      <div class="write-line-tall"></div>
-      <div class="write-line-tall"></div>
-      <p class="prompt">How much more could I save if I changed one habit?</p>
-      <div class="write-line-tall"></div>
-      <div class="write-line-tall"></div>
-      <div class="tip-box">
-        <strong>Next step:</strong> Grab the Complete Finance Bundle to track debt, savings goals, and expenses all in one system. randandsense.vercel.app
-      </div>
-    </div>''')
+        # Weekly summary after Day 7, 14, 21, 28
+        if day in (7, 14, 21, 28):
+            week_num = day // 7
+            pages.append(_weekly_summary_page(week_num, day, BT_PRIMARY, "Budget Tracker"))
+
+    # Improved 30-day review
+    summary_rows = '''
+          <tr><td>Needs Spending</td><td></td><td></td><td></td></tr>
+          <tr><td>Wants Spending</td><td></td><td></td><td></td></tr>
+          <tr><td>Savings</td><td></td><td></td><td></td></tr>
+          <tr class="total-row"><td><strong>Total</strong></td><td></td><td></td><td></td></tr>'''
+    pages.append(_improved_final_review(BT_PRIMARY, NEEDS_CLR, "30-Day Review", summary_rows, "Budget Tracker"))
 
     return pages
 
 
+# ═══════════════════════════════════════════════════════════════
+#  PRODUCT 2: Debt Snowball Tracker
+# ═══════════════════════════════════════════════════════════════
+
 def generate_debt_tracker_html():
-    """Debt Snowball Tracker — 20 pages."""
+    """Debt Snowball Tracker."""
     pages = []
 
     # Cover
@@ -223,8 +377,8 @@ def generate_debt_tracker_html():
         <div class="cover-badge">DEBT FREE</div>
         <h1>Debt<br>Snowball<br>Tracker</h1>
         <p class="cover-sub">Pay off your debts one by one. Watch them disappear.</p>
-        <div class="cover-brand">randandsense</div>
-        <div class="cover-compat">GoodNotes · OneNote · Notability · Print</div>
+        <div class="cover-brand">{BRAND_URL}</div>
+        <div class="cover-compat">GoodNotes &middot; OneNote &middot; Notability &middot; Print</div>
       </div>
     </div>''')
 
@@ -276,6 +430,16 @@ def generate_debt_tracker_html():
       </div>
     </div>''')
 
+    # Dashboard
+    targets_html = f'''
+        <div class="goal-grid">
+          <div class="goal-item"><label>Total Starting Debt (R)</label><div class="write-line"></div></div>
+          <div class="goal-item"><label>Target Debt-Free Date</label><div class="write-line"></div></div>
+          <div class="goal-item"><label>Monthly Payment Budget (R)</label><div class="write-line"></div></div>
+          <div class="goal-item"><label>Number of Debts</label><div class="write-line"></div></div>
+        </div>'''
+    pages.append(_dashboard_page(PRIMARY, "Dashboard", targets_html, "Debt Payoff Progress", 12, "12-Month Streak — tick each month you pay extra"))
+
     # Payment schedule
     pages.append(f'''
     <div class="page text-page">
@@ -302,10 +466,10 @@ def generate_debt_tracker_html():
       </div>
     </div>''')
 
-    # 12 monthly tracking pages
+    # 12 monthly tracking pages with quarterly check-ins
     months = ["January", "February", "March", "April", "May", "June",
               "July", "August", "September", "October", "November", "December"]
-    for month in months:
+    for i, month in enumerate(months):
         pages.append(f'''
     <div class="page tracker-page">
       <div class="day-header">
@@ -314,11 +478,11 @@ def generate_debt_tracker_html():
       <table class="expense-table">
         <thead>
           <tr>
-            <th>Debt</th>
-            <th>Starting Balance</th>
-            <th>Paid This Month</th>
-            <th>Ending Balance</th>
-            <th>Status</th>
+            <th style="width:25%">Debt</th>
+            <th style="width:18%">Starting Balance</th>
+            <th style="width:18%">Paid This Month</th>
+            <th style="width:18%">Ending Balance</th>
+            <th class="needs-header" style="width:21%">Status</th>
           </tr>
         </thead>
         <tbody>
@@ -334,18 +498,24 @@ def generate_debt_tracker_html():
       </table>
       <div class="day-summary">
         <div class="summary-item"><label>Total Remaining</label><div class="write-line-sm"></div></div>
-        <div class="summary-item"><label>Debts Paid Off</label><div class="write-line-sm"></div></div>
+        <div class="summary-item"><label style="color:{NEEDS_CLR};">Debts Paid Off</label><div class="write-line-sm"></div></div>
         <div class="summary-item"><label>Debt Reduced By</label><div class="write-line-sm"></div></div>
       </div>
       <div class="notes-line"><label>Wins this month:</label><div class="write-line"></div></div>
-      <div class="page-footer">Rand and Sense · Debt Snowball · {month}</div>
+      <div class="page-footer">{BRAND} &middot; Debt Snowball &middot; {month}</div>
     </div>''')
 
-    # Debt-free celebration
+        # Quarterly check-in after month 3, 6, 9, 12
+        if (i + 1) % 3 == 0:
+            q = (i + 1) // 3
+            q_months = months[i - 2:i + 1]
+            pages.append(_quarterly_summary_page(q, q_months, PRIMARY, "Debt Snowball"))
+
+    # Improved celebration page
     pages.append(f'''
     <div class="page text-page celebration">
-      <h2>DEBT FREE!</h2>
-      <div class="divider accent"></div>
+      <h2 style="color:{NEEDS_CLR};">DEBT FREE!</h2>
+      <div class="divider accent" style="background:{NEEDS_CLR};"></div>
       <p class="big-text">You did it. Every rand of debt — gone.</p>
       <div class="goal-grid">
         <div class="goal-item"><label>Date I Became Debt Free</label><div class="write-line"></div></div>
@@ -353,33 +523,33 @@ def generate_debt_tracker_html():
         <div class="goal-item"><label>How Long It Took</label><div class="write-line"></div></div>
         <div class="goal-item"><label>How I Feel</label><div class="write-line"></div></div>
       </div>
-      <p class="prompt" style="margin-top:30px;">What will I do with the money I was putting toward debt?</p>
+      <p class="prompt" style="margin-top:20px;">What will I do with the money I was putting toward debt?</p>
       <div class="write-line-tall"></div>
       <div class="write-line-tall"></div>
-      <div class="write-line-tall"></div>
-      <div class="page-footer">Rand and Sense · Congratulations</div>
+
+      <div class="action-box">
+        <p style="font-weight:600;margin-bottom:8px;">My Debt-Free Commitments</p>
+        <p style="font-size:13px;">I will save R<span class="line-short"></span> per month (my old debt payments).</p>
+        <p style="font-size:13px;margin-top:8px;">My next financial goal: <span class="line-short"></span></p>
+        <p style="font-size:13px;margin-top:8px;">I will NEVER go back into debt for: <span class="line-short"></span></p>
+        <p style="font-size:13px;margin-top:8px;">How proud do I feel? 1-10: <span class="line-short" style="width:40px;"></span></p>
+      </div>
+
+      <div class="tip-box" style="border-left-color:{SUCCESS};margin-top:16px;">
+        <strong>Next step:</strong> Start building wealth with the Savings Goal Tracker. <strong>{BRAND_URL}</strong>
+      </div>
+      <div class="page-footer">{BRAND} &middot; Congratulations</div>
     </div>''')
 
     return pages
 
 
-# ── Theme colors for new products ──
-SG_PRIMARY = "#1a5276"   # Savings Goal — navy blue
-SG_ACCENT = "#2ecc71"    # green growth
-EL_PRIMARY = "#7d3c98"   # Expense Log — purple
-EL_ACCENT = "#f39c12"    # amber
-FT_PRIMARY = "#117a65"   # 50/30/20 — forest green
-FT_ACCENT = "#e74c3c"    # red accent
-NS_PRIMARY = "#c0392b"   # No-Spend — bold red
-NS_ACCENT = "#27ae60"    # saving green
-CP_PRIMARY = "#8e44ad"   # Couples — purple
-CP_ACCENT = "#e84393"    # pink
-ST_PRIMARY = "#2980b9"   # Student — sky blue
-ST_ACCENT = "#f1c40f"    # yellow
-
+# ═══════════════════════════════════════════════════════════════
+#  PRODUCT 3: Savings Goal Tracker
+# ═══════════════════════════════════════════════════════════════
 
 def generate_savings_goal_html():
-    """Savings Goal Tracker — 16 pages."""
+    """Savings Goal Tracker."""
     pages = []
     C1, C2 = SG_PRIMARY, SG_ACCENT
 
@@ -389,8 +559,8 @@ def generate_savings_goal_html():
         <div class="cover-badge" style="background:{C2};">SAVE</div>
         <h1>Savings<br>Goal<br>Tracker</h1>
         <p class="cover-sub">Set a target. Track your progress. Watch it grow.</p>
-        <div class="cover-brand">randandsense</div>
-        <div class="cover-compat">GoodNotes · OneNote · Notability · Print</div>
+        <div class="cover-brand">{BRAND_URL}</div>
+        <div class="cover-compat">GoodNotes &middot; OneNote &middot; Notability &middot; Print</div>
       </div>
     </div>''')
 
@@ -427,10 +597,20 @@ def generate_savings_goal_html():
       <div class="write-line-tall"></div>
     </div>''')
 
-    # 12 monthly tracking pages
+    # Dashboard
+    targets_html = f'''
+        <div class="goal-grid">
+          <div class="goal-item"><label>Target Amount (R)</label><div class="write-line"></div></div>
+          <div class="goal-item"><label>Monthly Savings Needed (R)</label><div class="write-line"></div></div>
+          <div class="goal-item"><label>Target Date</label><div class="write-line"></div></div>
+          <div class="goal-item"><label>Starting Balance (R)</label><div class="write-line"></div></div>
+        </div>'''
+    pages.append(_dashboard_page(C1, "Dashboard", targets_html, "Savings Thermometer", 12, "12-Month Savings Streak — tick each month you save"))
+
+    # 12 monthly tracking pages with quarterly summaries
     months = ["January", "February", "March", "April", "May", "June",
               "July", "August", "September", "October", "November", "December"]
-    for month in months:
+    for i, month in enumerate(months):
         pages.append(f'''
     <div class="page tracker-page">
       <div class="day-header"><h2 style="color:{C1};">{month}</h2></div>
@@ -447,14 +627,20 @@ def generate_savings_goal_html():
         </tbody>
       </table>
       <div class="day-summary">
-        <div class="summary-item"><label>Month Total Saved</label><div class="write-line-sm"></div></div>
-        <div class="summary-item"><label>Total Balance</label><div class="write-line-sm"></div></div>
+        <div class="summary-item"><label style="color:{NEEDS_CLR};">Month Total Saved</label><div class="write-line-sm"></div></div>
+        <div class="summary-item"><label style="color:{SAVINGS_CLR};">Total Balance</label><div class="write-line-sm"></div></div>
         <div class="summary-item"><label>Remaining to Goal</label><div class="write-line-sm"></div></div>
       </div>
-      <div class="page-footer">Rand and Sense · Savings Goal · {month}</div>
+      <div class="page-footer">{BRAND} &middot; Savings Goal &middot; {month}</div>
     </div>''')
 
-    # Goal achieved
+        # Quarterly summary
+        if (i + 1) % 3 == 0:
+            q = (i + 1) // 3
+            q_months = months[i - 2:i + 1]
+            pages.append(_quarterly_summary_page(q, q_months, C1, "Savings Goal"))
+
+    # Improved goal-reached page
     pages.append(f'''
     <div class="page text-page celebration">
       <h2 style="color:{C2};">GOAL REACHED!</h2>
@@ -466,13 +652,29 @@ def generate_savings_goal_html():
         <div class="goal-item"><label>How Long It Took</label><div class="write-line"></div></div>
         <div class="goal-item"><label>What I'm Saving For Next</label><div class="write-line"></div></div>
       </div>
+
+      <div class="action-box">
+        <p style="font-weight:600;margin-bottom:8px;">My Savings Commitments</p>
+        <p style="font-size:13px;">My saving habit is now R<span class="line-short"></span> per month.</p>
+        <p style="font-size:13px;margin-top:8px;">Next savings goal: <span class="line-short"></span></p>
+        <p style="font-size:13px;margin-top:8px;">If I keep this up for a year, I'll have R<span class="line-short"></span></p>
+        <p style="font-size:13px;margin-top:8px;">How proud do I feel? 1-10: <span class="line-short" style="width:40px;"></span></p>
+      </div>
+
+      <div class="tip-box" style="border-left-color:{C2};margin-top:16px;">
+        <strong>Keep going!</strong> Set your next goal with the Complete Bundle. <strong>{BRAND_URL}</strong>
+      </div>
     </div>''')
 
     return pages
 
 
+# ═══════════════════════════════════════════════════════════════
+#  PRODUCT 4: Monthly Expense Log
+# ═══════════════════════════════════════════════════════════════
+
 def generate_expense_log_html():
-    """Monthly Expense Log — 24 pages."""
+    """Monthly Expense Log."""
     pages = []
     C1, C2 = EL_PRIMARY, EL_ACCENT
 
@@ -482,8 +684,8 @@ def generate_expense_log_html():
         <div class="cover-badge" style="background:{C2};">MONTHLY</div>
         <h1>Expense<br>Log</h1>
         <p class="cover-sub">Write it down. See the totals. Take control.</p>
-        <div class="cover-brand">randandsense</div>
-        <div class="cover-compat">GoodNotes · OneNote · Notability · Print</div>
+        <div class="cover-brand">{BRAND_URL}</div>
+        <div class="cover-compat">GoodNotes &middot; OneNote &middot; Notability &middot; Print</div>
       </div>
     </div>''')
 
@@ -509,44 +711,60 @@ def generate_expense_log_html():
       <div class="divider" style="background:{C2};"></div>
       <div class="two-col">
         <div>
-          <h3 style="color:{C1};">NEEDS</h3>
+          <h3 class="needs-header" style="padding:6px 10px;border-radius:4px;font-size:14px;margin-bottom:8px;">NEEDS</h3>
           <ul><li>Rent / Bond</li><li>Groceries</li><li>Transport</li><li>Electricity / Water</li><li>Insurance</li><li>Medical Aid</li><li>Phone / Data</li><li>Debt Repayments</li></ul>
         </div>
         <div>
-          <h3 style="color:{C2};">WANTS</h3>
+          <h3 class="wants-header" style="padding:6px 10px;border-radius:4px;font-size:14px;margin-bottom:8px;">WANTS</h3>
           <ul><li>Takeaway / Restaurants</li><li>Entertainment</li><li>Clothing</li><li>Subscriptions</li><li>Hobbies</li><li>Shopping</li><li>Coffee / Snacks</li><li>Uber / Bolt</li></ul>
         </div>
       </div>
     </div>''')
 
-    # 12 monthly expense pages (2 pages per month — expenses + summary = 24 content pages + 3 intro = too many, let's do 1 per month)
+    # Dashboard
+    targets_html = f'''
+        <div class="goal-grid">
+          <div class="goal-item"><label style="color:{NEEDS_CLR};">Monthly Needs Budget (R)</label><div class="write-line"></div></div>
+          <div class="goal-item"><label style="color:{WANTS_CLR};">Monthly Wants Budget (R)</label><div class="write-line"></div></div>
+          <div class="goal-item"><label style="color:{SAVINGS_CLR};">Monthly Savings Target (R)</label><div class="write-line"></div></div>
+          <div class="goal-item"><label>Total Monthly Income (R)</label><div class="write-line"></div></div>
+        </div>'''
+    pages.append(_dashboard_page(C1, "Dashboard", targets_html, "Annual Spending Progress", 12, "12-Month Tracking Streak — tick each month you log"))
+
+    # 12 monthly expense pages with quarterly summaries
     months = ["January", "February", "March", "April", "May", "June",
               "July", "August", "September", "October", "November", "December"]
-    for month in months:
+    for i, month in enumerate(months):
         pages.append(f'''
     <div class="page tracker-page">
       <div class="day-header"><h2 style="color:{C1};">{month} Expenses</h2></div>
       <table class="expense-table">
         <thead><tr style="background:{C1};color:white;">
-          <th>Date</th><th>Description</th><th>Category</th><th>Amount (R)</th>
+          <th style="width:12%">Date</th><th style="width:40%">Description</th><th style="width:20%">Category</th><th style="width:15%">Amount (R)</th><th style="width:13%">Running Total</th>
         </tr></thead>
         <tbody>
-          {"".join('<tr><td></td><td></td><td></td><td></td></tr>' for _ in range(15))}
-          <tr class="total-row" style="border-top-color:{C1};"><td colspan="3"><strong>TOTAL</strong></td><td></td></tr>
+          {"".join('<tr><td></td><td></td><td></td><td></td><td></td></tr>' for _ in range(12))}
+          <tr class="total-row" style="border-top-color:{C1};"><td colspan="3"><strong>TOTAL</strong></td><td></td><td></td></tr>
         </tbody>
       </table>
       <div class="day-summary">
-        <div class="summary-item"><label>Needs Total</label><div class="write-line-sm"></div></div>
-        <div class="summary-item"><label>Wants Total</label><div class="write-line-sm"></div></div>
-        <div class="summary-item"><label>Savings Total</label><div class="write-line-sm"></div></div>
+        <div class="summary-item"><label style="color:{NEEDS_CLR};">Needs Total</label><div class="write-line-sm"></div></div>
+        <div class="summary-item"><label style="color:{WANTS_CLR};">Wants Total</label><div class="write-line-sm"></div></div>
+        <div class="summary-item"><label style="color:{SAVINGS_CLR};">Savings Total</label><div class="write-line-sm"></div></div>
       </div>
-      <div class="page-footer">Rand and Sense · Expense Log · {month}</div>
+      <div class="page-footer">{BRAND} &middot; Expense Log &middot; {month}</div>
     </div>''')
 
-    # Monthly summary
+        # Quarterly summary
+        if (i + 1) % 3 == 0:
+            q = (i + 1) // 3
+            q_months = months[i - 2:i + 1]
+            pages.append(_quarterly_summary_page(q, q_months, C1, "Expense Log"))
+
+    # Monthly summary table
     pages.append(f'''
     <div class="page tracker-page">
-      <div class="day-header"><h2 style="color:{C1};">Monthly Summary</h2></div>
+      <div class="day-header"><h2 style="color:{C1};">Annual Summary</h2></div>
       <table class="expense-table">
         <thead><tr style="background:{C1};color:white;">
           <th>Month</th><th>Needs (R)</th><th>Wants (R)</th><th>Savings (R)</th><th>Total (R)</th>
@@ -558,27 +776,23 @@ def generate_expense_log_html():
       </table>
     </div>''')
 
-    # Year review
-    pages.append(f'''
-    <div class="page text-page">
-      <h2 style="color:{C1};">Year in Review</h2>
-      <div class="divider" style="background:{C2};"></div>
-      <div class="review-grid">
-        <div class="review-item"><label>Total Income</label><div class="write-line"></div></div>
-        <div class="review-item"><label>Total Expenses</label><div class="write-line"></div></div>
-        <div class="review-item"><label>Total Saved</label><div class="write-line"></div></div>
-        <div class="review-item"><label>Biggest Expense Category</label><div class="write-line"></div></div>
-      </div>
-      <p class="prompt">What surprised me about my spending this year?</p>
-      <div class="write-line-tall"></div>
-      <div class="write-line-tall"></div>
-    </div>''')
+    # Improved year review
+    summary_rows = '''
+          <tr><td>Total Needs</td><td></td><td></td><td></td></tr>
+          <tr><td>Total Wants</td><td></td><td></td><td></td></tr>
+          <tr><td>Total Savings</td><td></td><td></td><td></td></tr>
+          <tr class="total-row"><td><strong>Year Total</strong></td><td></td><td></td><td></td></tr>'''
+    pages.append(_improved_final_review(C1, C2, "Year in Review", summary_rows, "Expense Log"))
 
     return pages
 
 
+# ═══════════════════════════════════════════════════════════════
+#  PRODUCT 5: 50/30/20 Budget Planner
+# ═══════════════════════════════════════════════════════════════
+
 def generate_fifty_thirty_twenty_html():
-    """50/30/20 Budget Planner — 28 pages."""
+    """50/30/20 Budget Planner."""
     pages = []
     C1, C2 = FT_PRIMARY, FT_ACCENT
 
@@ -588,8 +802,8 @@ def generate_fifty_thirty_twenty_html():
         <div class="cover-badge" style="background:{C2};">50/30/20</div>
         <h1>Budget<br>Planner</h1>
         <p class="cover-sub">Needs. Wants. Savings. Sorted.</p>
-        <div class="cover-brand">randandsense</div>
-        <div class="cover-compat">GoodNotes · OneNote · Notability · Print</div>
+        <div class="cover-brand">{BRAND_URL}</div>
+        <div class="cover-compat">GoodNotes &middot; OneNote &middot; Notability &middot; Print</div>
       </div>
     </div>''')
 
@@ -598,9 +812,9 @@ def generate_fifty_thirty_twenty_html():
       <h2 style="color:{C1};">The 50/30/20 Rule</h2>
       <div class="divider" style="background:{C2};"></div>
       <div class="instructions">
-        <div class="step"><span class="step-num" style="background:{C1};">50%</span><p><strong>Needs</strong> — Rent, groceries, transport, electricity, insurance, medical aid, minimum debt payments.</p></div>
-        <div class="step"><span class="step-num" style="background:{C2};">30%</span><p><strong>Wants</strong> — Takeaway, entertainment, clothing, subscriptions, hobbies, anything you could live without.</p></div>
-        <div class="step"><span class="step-num" style="background:#f39c12;">20%</span><p><strong>Savings</strong> — Emergency fund, retirement, investments, extra debt payments, sinking funds.</p></div>
+        <div class="step"><span class="step-num" style="background:{NEEDS_CLR};">50%</span><p><strong>Needs</strong> — Rent, groceries, transport, electricity, insurance, medical aid, minimum debt payments.</p></div>
+        <div class="step"><span class="step-num" style="background:{WANTS_CLR};">30%</span><p><strong>Wants</strong> — Takeaway, entertainment, clothing, subscriptions, hobbies, anything you could live without.</p></div>
+        <div class="step"><span class="step-num" style="background:{SAVINGS_CLR};">20%</span><p><strong>Savings</strong> — Emergency fund, retirement, investments, extra debt payments, sinking funds.</p></div>
       </div>
       <div class="tip-box" style="border-left-color:{C1};">
         <strong>Example:</strong> Earning R15,000/month? R7,500 to needs, R4,500 to wants, R3,000 to savings. Simple.
@@ -613,17 +827,27 @@ def generate_fifty_thirty_twenty_html():
       <div class="divider" style="background:{C2};"></div>
       <div class="goal-grid">
         <div class="goal-item"><label>Monthly Income (After Tax)</label><div class="write-line"></div></div>
-        <div class="goal-item"><label>50% Needs Budget</label><div class="write-line"></div></div>
-        <div class="goal-item"><label>30% Wants Budget</label><div class="write-line"></div></div>
-        <div class="goal-item"><label>20% Savings Budget</label><div class="write-line"></div></div>
+        <div class="goal-item"><label style="color:{NEEDS_CLR};">50% Needs Budget</label><div class="write-line"></div></div>
+        <div class="goal-item"><label style="color:{WANTS_CLR};">30% Wants Budget</label><div class="write-line"></div></div>
+        <div class="goal-item"><label style="color:{SAVINGS_CLR};">20% Savings Budget</label><div class="write-line"></div></div>
       </div>
-      <h3 style="color:{C1};margin-top:20px;">My Needs (List everything)</h3>
+      <h3 style="color:{NEEDS_CLR};margin-top:20px;">My Needs (List everything)</h3>
       <div class="write-line"></div><div class="write-line"></div><div class="write-line"></div><div class="write-line"></div>
-      <h3 style="color:{C2};margin-top:20px;">My Wants (Be honest)</h3>
+      <h3 style="color:{WANTS_CLR};margin-top:20px;">My Wants (Be honest)</h3>
       <div class="write-line"></div><div class="write-line"></div><div class="write-line"></div><div class="write-line"></div>
     </div>''')
 
-    # 12 monthly pages + quarterly review
+    # Dashboard
+    targets_html = f'''
+        <div class="goal-grid">
+          <div class="goal-item"><label style="color:{NEEDS_CLR};">50% Needs Target (R)</label><div class="write-line"></div></div>
+          <div class="goal-item"><label style="color:{WANTS_CLR};">30% Wants Target (R)</label><div class="write-line"></div></div>
+          <div class="goal-item"><label style="color:{SAVINGS_CLR};">20% Savings Target (R)</label><div class="write-line"></div></div>
+          <div class="goal-item"><label>Monthly Income (R)</label><div class="write-line"></div></div>
+        </div>'''
+    pages.append(_dashboard_page(C1, "Dashboard", targets_html, "Savings Progress (20% Target)", 12, "12-Month Budget Streak — tick each month on track"))
+
+    # 12 monthly pages + enhanced quarterly reviews
     months = ["January", "February", "March", "April", "May", "June",
               "July", "August", "September", "October", "November", "December"]
     for i, month in enumerate(months):
@@ -632,55 +856,80 @@ def generate_fifty_thirty_twenty_html():
       <div class="day-header"><h2 style="color:{C1};">{month}</h2></div>
       <table class="expense-table">
         <thead><tr style="background:{C1};color:white;">
-          <th>Category</th><th>Budget (R)</th><th>Actual (R)</th><th>Difference</th>
+          <th style="width:40%">Category</th><th style="width:20%">Budget (R)</th><th style="width:20%">Actual (R)</th><th style="width:20%">Difference</th>
         </tr></thead>
         <tbody>
-          <tr><td colspan="4" style="background:{C1};color:white;font-weight:700;text-align:center;">NEEDS (50%)</td></tr>
+          <tr><td colspan="4" class="needs-header" style="font-weight:700;text-align:center;">NEEDS (50%)</td></tr>
           <tr><td>Rent / Bond</td><td></td><td></td><td></td></tr>
           <tr><td>Groceries</td><td></td><td></td><td></td></tr>
           <tr><td>Transport</td><td></td><td></td><td></td></tr>
           <tr><td>Electricity / Water</td><td></td><td></td><td></td></tr>
           <tr><td>Insurance</td><td></td><td></td><td></td></tr>
           <tr><td>Other Needs</td><td></td><td></td><td></td></tr>
-          <tr class="total-row" style="border-top-color:{C1};"><td><strong>Needs Total</strong></td><td></td><td></td><td></td></tr>
-          <tr><td colspan="4" style="background:{C2};color:white;font-weight:700;text-align:center;">WANTS (30%)</td></tr>
+          <tr class="total-row" style="border-top-color:{NEEDS_CLR};"><td><strong>Needs Total</strong></td><td></td><td></td><td></td></tr>
+          <tr><td colspan="4" class="wants-header" style="font-weight:700;text-align:center;">WANTS (30%)</td></tr>
           <tr><td>Takeaway / Eating Out</td><td></td><td></td><td></td></tr>
           <tr><td>Entertainment</td><td></td><td></td><td></td></tr>
           <tr><td>Subscriptions</td><td></td><td></td><td></td></tr>
           <tr><td>Other Wants</td><td></td><td></td><td></td></tr>
-          <tr class="total-row" style="border-top-color:{C2};"><td><strong>Wants Total</strong></td><td></td><td></td><td></td></tr>
-          <tr><td colspan="4" style="background:#f39c12;color:white;font-weight:700;text-align:center;">SAVINGS (20%)</td></tr>
+          <tr class="total-row" style="border-top-color:{WANTS_CLR};"><td><strong>Wants Total</strong></td><td></td><td></td><td></td></tr>
+          <tr><td colspan="4" class="savings-header" style="font-weight:700;text-align:center;">SAVINGS (20%)</td></tr>
           <tr><td>Emergency Fund</td><td></td><td></td><td></td></tr>
           <tr><td>Other Savings</td><td></td><td></td><td></td></tr>
-          <tr class="total-row" style="border-top-color:#f39c12;"><td><strong>Savings Total</strong></td><td></td><td></td><td></td></tr>
+          <tr class="total-row" style="border-top-color:{SAVINGS_CLR};"><td><strong>Savings Total</strong></td><td></td><td></td><td></td></tr>
         </tbody>
       </table>
-      <div class="page-footer">Rand and Sense · 50/30/20 · {month}</div>
+      <div class="page-footer">{BRAND} &middot; 50/30/20 &middot; {month}</div>
     </div>''')
 
-        # Quarterly review every 3 months
+        # Enhanced quarterly review every 3 months
         if (i + 1) % 3 == 0:
             q = (i + 1) // 3
             pages.append(f'''
     <div class="page text-page">
       <h2 style="color:{C1};">Q{q} Review</h2>
       <div class="divider" style="background:{C2};"></div>
-      <div class="review-grid">
-        <div class="review-item"><label>Avg Monthly Needs %</label><div class="write-line"></div></div>
-        <div class="review-item"><label>Avg Monthly Wants %</label><div class="write-line"></div></div>
-        <div class="review-item"><label>Avg Monthly Savings %</label><div class="write-line"></div></div>
+      <table class="expense-table">
+        <thead><tr style="background:{C1};color:white;">
+          <th>Bucket</th><th>Target %</th><th>Actual %</th><th>Avg Monthly (R)</th>
+        </tr></thead>
+        <tbody>
+          <tr><td style="color:{NEEDS_CLR};font-weight:600;">Needs</td><td>50%</td><td></td><td></td></tr>
+          <tr><td style="color:{WANTS_CLR};font-weight:600;">Wants</td><td>30%</td><td></td><td></td></tr>
+          <tr><td style="color:{SAVINGS_CLR};font-weight:600;">Savings</td><td>20%</td><td></td><td></td></tr>
+        </tbody>
+      </table>
+      <div class="review-grid" style="margin-top:16px;">
         <div class="review-item"><label>Total Saved This Quarter</label><div class="write-line"></div></div>
+        <div class="review-item"><label>Biggest Overspend Category</label><div class="write-line"></div></div>
       </div>
       <p class="prompt">Am I on track with 50/30/20? What needs adjusting?</p>
       <div class="write-line-tall"></div>
-      <div class="write-line-tall"></div>
+
+      <div class="action-box">
+        <p style="font-size:13px;">If I cut <span class="line-short"></span>, I save R<span class="line-short"></span> per month.</p>
+        <p style="font-size:13px;margin-top:8px;">Next quarter I will: <span class="line-short"></span></p>
+      </div>
+      <div class="page-footer">{BRAND} &middot; 50/30/20 &middot; Q{q}</div>
     </div>''')
+
+    # Improved year review
+    summary_rows = f'''
+          <tr><td style="color:{NEEDS_CLR};font-weight:600;">Total Needs</td><td></td><td></td><td></td></tr>
+          <tr><td style="color:{WANTS_CLR};font-weight:600;">Total Wants</td><td></td><td></td><td></td></tr>
+          <tr><td style="color:{SAVINGS_CLR};font-weight:600;">Total Savings</td><td></td><td></td><td></td></tr>
+          <tr class="total-row"><td><strong>Year Total</strong></td><td></td><td></td><td></td></tr>'''
+    pages.append(_improved_final_review(C1, C2, "Annual 50/30/20 Review", summary_rows, "50/30/20 Planner"))
 
     return pages
 
 
+# ═══════════════════════════════════════════════════════════════
+#  PRODUCT 6: 30-Day No-Spend Challenge
+# ═══════════════════════════════════════════════════════════════
+
 def generate_no_spend_html():
-    """30-Day No-Spend Challenge — 34 pages."""
+    """30-Day No-Spend Challenge."""
     pages = []
     C1, C2 = NS_PRIMARY, NS_ACCENT
 
@@ -690,8 +939,8 @@ def generate_no_spend_html():
         <div class="cover-badge" style="background:{C2};">30 DAYS</div>
         <h1>No-Spend<br>Challenge</h1>
         <p class="cover-sub">Zero non-essential spending. Maximum savings.</p>
-        <div class="cover-brand">randandsense</div>
-        <div class="cover-compat">GoodNotes · OneNote · Notability · Print</div>
+        <div class="cover-brand">{BRAND_URL}</div>
+        <div class="cover-compat">GoodNotes &middot; OneNote &middot; Notability &middot; Print</div>
       </div>
     </div>''')
 
@@ -726,7 +975,17 @@ def generate_no_spend_html():
       <div class="write-line-tall"></div>
     </div>''')
 
-    # 30 daily check-in pages
+    # Dashboard
+    targets_html = f'''
+        <div class="goal-grid">
+          <div class="goal-item"><label style="color:{C2};">Savings Goal (R)</label><div class="write-line"></div></div>
+          <div class="goal-item"><label>Starting Bank Balance (R)</label><div class="write-line"></div></div>
+          <div class="goal-item"><label style="color:{C1};">Max Daily Essential Spend (R)</label><div class="write-line"></div></div>
+          <div class="goal-item"><label>Reward When Done</label><div class="write-line"></div></div>
+        </div>'''
+    pages.append(_dashboard_page(C2, "Dashboard", targets_html, "Savings Thermometer", 30, "30-Day No-Spend Streak — tick each no-spend day"))
+
+    # 30 daily check-in pages with weekly summaries
     for day in range(1, 31):
         pages.append(f'''
     <div class="page tracker-page">
@@ -736,12 +995,12 @@ def generate_no_spend_html():
       </div>
       <div class="goal-grid">
         <div class="goal-item"><label>Did I spend on non-essentials?</label><div class="write-line"></div></div>
-        <div class="goal-item"><label>Money saved today (R)</label><div class="write-line"></div></div>
+        <div class="goal-item"><label style="color:{C2};">Money saved today (R)</label><div class="write-line"></div></div>
       </div>
       <p class="prompt" style="color:{C1};">Urges I resisted today:</p>
       <table class="expense-table">
         <thead><tr style="background:{C1};color:white;">
-          <th>What I Wanted</th><th>Cost (R)</th><th>Did I Buy It?</th>
+          <th style="width:50%">What I Wanted</th><th style="width:25%">Cost (R)</th><th style="width:25%">Did I Buy It?</th>
         </tr></thead>
         <tbody>
           <tr><td></td><td></td><td></td></tr>
@@ -750,33 +1009,79 @@ def generate_no_spend_html():
         </tbody>
       </table>
       <div class="day-summary">
-        <div class="summary-item"><label>Running Total Saved</label><div class="write-line-sm"></div></div>
+        <div class="summary-item"><label style="color:{C2};">Running Total Saved</label><div class="write-line-sm"></div></div>
         <div class="summary-item"><label>Days Completed</label><div class="write-line-sm"></div></div>
+        <div class="summary-item"><label style="color:{C1};">Essential Spend Today</label><div class="write-line-sm"></div></div>
       </div>
-      <div class="page-footer">Rand and Sense · No-Spend Challenge · Day {day}</div>
+      <div class="page-footer">{BRAND} &middot; No-Spend Challenge &middot; Day {day}</div>
     </div>''')
 
-    # Results page
+        # Weekly summary after Day 7, 14, 21, 28
+        if day in (7, 14, 21, 28):
+            week_num = day // 7
+            pages.append(f'''
+    <div class="page text-page">
+      <h2 style="color:{C2};">Week {week_num} Summary</h2>
+      <div class="divider" style="background:{C2};"></div>
+      <table class="expense-table">
+        <thead><tr style="background:{C2};color:white;">
+          <th>Metric</th><th>Target</th><th>Actual</th>
+        </tr></thead>
+        <tbody>
+          <tr><td style="color:{C2};font-weight:600;">Days Without Non-Essential Spend</td><td>7</td><td></td></tr>
+          <tr><td style="color:{C2};font-weight:600;">Total Saved This Week (R)</td><td></td><td></td></tr>
+          <tr><td>Essential Spending Total (R)</td><td></td><td></td></tr>
+          <tr><td>Urges Resisted</td><td></td><td></td></tr>
+          <tr class="total-row" style="border-top-color:{C2};"><td><strong>Running Total Saved (Day 1-{day})</strong></td><td></td><td></td></tr>
+        </tbody>
+      </table>
+      <p class="prompt" style="color:{C1};">Hardest moment this week — and how I handled it:</p>
+      <div class="write-line-tall"></div>
+      <div class="write-line-tall"></div>
+      <div class="page-footer">{BRAND} &middot; No-Spend Challenge &middot; Week {week_num}</div>
+    </div>''')
+
+    # Improved results page
     pages.append(f'''
     <div class="page text-page celebration">
       <h2 style="color:{C2};">CHALLENGE COMPLETE!</h2>
       <div class="divider accent" style="background:{C2};"></div>
       <p class="big-text" style="color:{C1};">30 days. You proved you don't need to spend to be happy.</p>
       <div class="goal-grid">
-        <div class="goal-item"><label>Total Money Saved</label><div class="write-line"></div></div>
+        <div class="goal-item"><label style="color:{C2};">Total Money Saved</label><div class="write-line"></div></div>
         <div class="goal-item"><label>Days Without Spending</label><div class="write-line"></div></div>
         <div class="goal-item"><label>Hardest Day</label><div class="write-line"></div></div>
         <div class="goal-item"><label>Biggest Lesson</label><div class="write-line"></div></div>
       </div>
+
+      <div class="action-box">
+        <p style="font-weight:600;margin-bottom:8px;">Post-Challenge Commitments</p>
+        <p style="font-size:13px;">Spending habit I'm keeping: <span class="line-short"></span></p>
+        <p style="font-size:13px;margin-top:8px;">If I cut <span class="line-short"></span>, I save R<span class="line-short"></span> per month.</p>
+        <p style="font-size:13px;margin-top:8px;">Next month I will: <span class="line-short"></span></p>
+        <p style="font-size:13px;margin-top:8px;">How in-control do I feel? 1-10: <span class="line-short" style="width:40px;"></span></p>
+      </div>
+
+      <div class="tip-box" style="border-left-color:{C2};margin-top:16px;">
+        <strong>Keep the momentum!</strong> Get the Budget Tracker to stay on top of your spending. <strong>{BRAND_URL}</strong>
+      </div>
+      <div class="page-footer">{BRAND} &middot; No-Spend Challenge &middot; Results</div>
     </div>''')
 
     return pages
 
 
+# ═══════════════════════════════════════════════════════════════
+#  PRODUCT 7: Couples Budget Planner
+# ═══════════════════════════════════════════════════════════════
+
 def generate_couples_html():
-    """Couples Budget Planner — 32 pages."""
+    """Couples Budget Planner."""
     pages = []
     C1, C2 = CP_PRIMARY, CP_ACCENT
+
+    SHARED_CLR = NEEDS_CLR    # shared expenses = teal
+    INDIV_CLR = WANTS_CLR     # individual = orange
 
     pages.append(f'''
     <div class="page cover" style="background:linear-gradient(135deg,{C1} 0%,#6c3483 100%);">
@@ -784,8 +1089,8 @@ def generate_couples_html():
         <div class="cover-badge" style="background:{C2};">TOGETHER</div>
         <h1>Couples<br>Budget<br>Planner</h1>
         <p class="cover-sub">Budget together. Less arguments. More savings.</p>
-        <div class="cover-brand">randandsense</div>
-        <div class="cover-compat">GoodNotes · OneNote · Notability · Print</div>
+        <div class="cover-brand">{BRAND_URL}</div>
+        <div class="cover-compat">GoodNotes &middot; OneNote &middot; Notability &middot; Print</div>
       </div>
     </div>''')
 
@@ -847,16 +1152,26 @@ def generate_couples_html():
       </div>
     </div>''')
 
-    # 12 monthly tracking + monthly money date check-ins
+    # Dashboard
+    targets_html = f'''
+        <div class="goal-grid">
+          <div class="goal-item"><label>Combined Monthly Income (R)</label><div class="write-line"></div></div>
+          <div class="goal-item"><label style="color:{SHARED_CLR};">Shared Expenses Budget (R)</label><div class="write-line"></div></div>
+          <div class="goal-item"><label style="color:{INDIV_CLR};">Total Personal Allowances (R)</label><div class="write-line"></div></div>
+          <div class="goal-item"><label style="color:{SAVINGS_CLR};">Joint Savings Target (R)</label><div class="write-line"></div></div>
+        </div>'''
+    pages.append(_dashboard_page(C1, "Dashboard", targets_html, "Joint Savings Progress", 12, "12-Month Budget Streak — tick each month you budget together"))
+
+    # 12 monthly tracking + bi-monthly money date check-ins (enhanced)
     months = ["January", "February", "March", "April", "May", "June",
               "July", "August", "September", "October", "November", "December"]
-    for month in months:
+    for i, month in enumerate(months):
         pages.append(f'''
     <div class="page tracker-page">
       <div class="day-header"><h2 style="color:{C1};">{month}</h2></div>
       <table class="expense-table">
         <thead><tr style="background:{C1};color:white;">
-          <th>Expense</th><th>Shared (R)</th><th>Partner 1 (R)</th><th>Partner 2 (R)</th>
+          <th style="width:30%">Expense</th><th style="width:23%;background:{SHARED_CLR};">Shared (R)</th><th style="width:23%">Partner 1 (R)</th><th style="width:24%">Partner 2 (R)</th>
         </tr></thead>
         <tbody>
           <tr><td>Rent / Bond</td><td></td><td></td><td></td></tr>
@@ -872,18 +1187,28 @@ def generate_couples_html():
       </table>
       <div class="day-summary">
         <div class="summary-item"><label>Total Spent</label><div class="write-line-sm"></div></div>
-        <div class="summary-item"><label>Saved Together</label><div class="write-line-sm"></div></div>
+        <div class="summary-item"><label style="color:{SAVINGS_CLR};">Saved Together</label><div class="write-line-sm"></div></div>
         <div class="summary-item"><label>On Track?</label><div class="write-line-sm"></div></div>
       </div>
-      <div class="page-footer">Rand and Sense · Couples Budget · {month}</div>
+      <div class="page-footer">{BRAND} &middot; Couples Budget &middot; {month}</div>
     </div>''')
 
-        # Money date every other month
-        if (months.index(month) + 1) % 2 == 0:
+        # Enhanced money date every other month
+        if (i + 1) % 2 == 0:
             pages.append(f'''
     <div class="page text-page">
       <h2 style="color:{C2};">Money Date — {month}</h2>
       <div class="divider" style="background:{C2};"></div>
+      <table class="expense-table">
+        <thead><tr style="background:{C2};color:white;">
+          <th>Check-In</th><th>Partner 1</th><th>Partner 2</th>
+        </tr></thead>
+        <tbody>
+          <tr><td>Felt on track this month?</td><td></td><td></td></tr>
+          <tr><td>Biggest expense surprise?</td><td></td><td></td></tr>
+          <tr><td>Something I want to save for?</td><td></td><td></td></tr>
+        </tbody>
+      </table>
       <p class="prompt">What went well this month?</p>
       <div class="write-line-tall"></div>
       <p class="prompt">What do we need to adjust?</p>
@@ -892,29 +1217,27 @@ def generate_couples_html():
       <div class="write-line-tall"></div>
       <p class="prompt">One thing we're proud of as a team:</p>
       <div class="write-line-tall"></div>
+      <div class="page-footer">{BRAND} &middot; Money Date &middot; {month}</div>
     </div>''')
 
-    # Annual review
-    pages.append(f'''
-    <div class="page text-page">
-      <h2 style="color:{C1};">Annual Financial Review</h2>
-      <div class="divider" style="background:{C2};"></div>
-      <div class="review-grid">
-        <div class="review-item"><label>Combined Income</label><div class="write-line"></div></div>
-        <div class="review-item"><label>Total Spent</label><div class="write-line"></div></div>
-        <div class="review-item"><label>Total Saved</label><div class="write-line"></div></div>
-        <div class="review-item"><label>Goals Achieved</label><div class="write-line"></div></div>
-      </div>
-      <p class="prompt">Next year, we will:</p>
-      <div class="write-line-tall"></div>
-      <div class="write-line-tall"></div>
-    </div>''')
+    # Improved annual review
+    summary_rows = f'''
+          <tr><td style="color:{SHARED_CLR};font-weight:600;">Shared Expenses</td><td></td><td></td><td></td></tr>
+          <tr><td>Partner 1 Personal</td><td></td><td></td><td></td></tr>
+          <tr><td>Partner 2 Personal</td><td></td><td></td><td></td></tr>
+          <tr><td style="color:{SAVINGS_CLR};font-weight:600;">Joint Savings</td><td></td><td></td><td></td></tr>
+          <tr class="total-row"><td><strong>Year Total</strong></td><td></td><td></td><td></td></tr>'''
+    pages.append(_improved_final_review(C1, C2, "Annual Financial Review", summary_rows, "Couples Budget"))
 
     return pages
 
 
+# ═══════════════════════════════════════════════════════════════
+#  PRODUCT 8: Student Budget Tracker
+# ═══════════════════════════════════════════════════════════════
+
 def generate_student_html():
-    """Student Budget Tracker — 24 pages."""
+    """Student Budget Tracker."""
     pages = []
     C1, C2 = ST_PRIMARY, ST_ACCENT
 
@@ -924,8 +1247,8 @@ def generate_student_html():
         <div class="cover-badge" style="background:{C2};color:#1a1a2e;">STUDENT</div>
         <h1>Student<br>Budget<br>Tracker</h1>
         <p class="cover-sub">Make your money last the whole month.</p>
-        <div class="cover-brand">randandsense</div>
-        <div class="cover-compat">GoodNotes · OneNote · Notability · Print</div>
+        <div class="cover-brand">{BRAND_URL}</div>
+        <div class="cover-compat">GoodNotes &middot; OneNote &middot; Notability &middot; Print</div>
       </div>
     </div>''')
 
@@ -958,34 +1281,45 @@ def generate_student_html():
       </div>
       <h3 style="color:{C1};">My Budget Split</h3>
       <div class="goal-grid">
-        <div class="goal-item"><label>Rent / Res</label><div class="write-line"></div></div>
-        <div class="goal-item"><label>Food / Meals</label><div class="write-line"></div></div>
-        <div class="goal-item"><label>Transport</label><div class="write-line"></div></div>
-        <div class="goal-item"><label>Data / Airtime</label><div class="write-line"></div></div>
-        <div class="goal-item"><label>Printing / Stationery</label><div class="write-line"></div></div>
-        <div class="goal-item"><label>Entertainment</label><div class="write-line"></div></div>
+        <div class="goal-item"><label style="color:{NEEDS_CLR};">Rent / Res</label><div class="write-line"></div></div>
+        <div class="goal-item"><label style="color:{NEEDS_CLR};">Food / Meals</label><div class="write-line"></div></div>
+        <div class="goal-item"><label style="color:{NEEDS_CLR};">Transport</label><div class="write-line"></div></div>
+        <div class="goal-item"><label style="color:{NEEDS_CLR};">Data / Airtime</label><div class="write-line"></div></div>
+        <div class="goal-item"><label style="color:{WANTS_CLR};">Printing / Stationery</label><div class="write-line"></div></div>
+        <div class="goal-item"><label style="color:{WANTS_CLR};">Entertainment</label><div class="write-line"></div></div>
       </div>
     </div>''')
 
-    # 10 monthly pages (Feb–Nov academic year)
-    months = ["February", "March", "April", "May", "June", "July",
+    # Dashboard
+    targets_html = f'''
+        <div class="goal-grid">
+          <div class="goal-item"><label>Total Monthly Income (R)</label><div class="write-line"></div></div>
+          <div class="goal-item"><label>Weekly Budget (R)</label><div class="write-line"></div></div>
+          <div class="goal-item"><label style="color:{NEEDS_CLR};">Essentials Budget (R)</label><div class="write-line"></div></div>
+          <div class="goal-item"><label style="color:{WANTS_CLR};">Spending Money (R)</label><div class="write-line"></div></div>
+        </div>'''
+    pages.append(_dashboard_page(C1, "Dashboard", targets_html, "Monthly Budget Progress", 10, "10-Month Academic Streak — tick each month you track"))
+
+    # 10 monthly pages (Feb-Nov academic year) with term-end summaries
+    academic_months = ["February", "March", "April", "May", "June", "July",
               "August", "September", "October", "November"]
-    for month in months:
-        # Weekly tracking
+    term_ends = {4: 1, 7: 2}  # index -> term number (May = end of Term 1, Aug = end of Term 2)
+
+    for i, month in enumerate(academic_months):
         pages.append(f'''
     <div class="page tracker-page">
       <div class="day-header"><h2 style="color:{C1};">{month}</h2></div>
       <table class="expense-table">
         <thead><tr style="background:{C1};color:white;">
-          <th>Category</th><th>Week 1</th><th>Week 2</th><th>Week 3</th><th>Week 4</th><th>Total</th>
+          <th style="width:28%">Category</th><th style="width:14%">Week 1</th><th style="width:14%">Week 2</th><th style="width:14%">Week 3</th><th style="width:14%">Week 4</th><th style="width:16%">Total</th>
         </tr></thead>
         <tbody>
-          <tr><td>Food / Meals</td><td></td><td></td><td></td><td></td><td></td></tr>
-          <tr><td>Transport</td><td></td><td></td><td></td><td></td><td></td></tr>
-          <tr><td>Data / Airtime</td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td style="color:{NEEDS_CLR};font-weight:600;">Food / Meals</td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td style="color:{NEEDS_CLR};font-weight:600;">Transport</td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td style="color:{NEEDS_CLR};font-weight:600;">Data / Airtime</td><td></td><td></td><td></td><td></td><td></td></tr>
           <tr><td>Printing</td><td></td><td></td><td></td><td></td><td></td></tr>
-          <tr><td>Entertainment</td><td></td><td></td><td></td><td></td><td></td></tr>
-          <tr><td>Clothing</td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td style="color:{WANTS_CLR};font-weight:600;">Entertainment</td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td style="color:{WANTS_CLR};font-weight:600;">Clothing</td><td></td><td></td><td></td><td></td><td></td></tr>
           <tr><td>Other</td><td></td><td></td><td></td><td></td><td></td></tr>
           <tr class="total-row" style="border-top-color:{C1};"><td><strong>TOTAL</strong></td><td></td><td></td><td></td><td></td><td></td></tr>
         </tbody>
@@ -995,31 +1329,55 @@ def generate_student_html():
         <div class="summary-item"><label>Spent</label><div class="write-line-sm"></div></div>
         <div class="summary-item"><label>Left Over</label><div class="write-line-sm"></div></div>
       </div>
-      <div class="page-footer">Rand and Sense · Student Budget · {month}</div>
+      <div class="page-footer">{BRAND} &middot; Student Budget &middot; {month}</div>
     </div>''')
 
-    # End of month review
-    pages.append(f'''
+        # Term-end summaries
+        if i in term_ends:
+            term = term_ends[i]
+            term_months = academic_months[max(0, i - 4):i + 1] if term == 1 else academic_months[3:i + 1]
+            term_rows = "".join(f'<tr><td>{m}</td><td></td><td></td><td></td></tr>' for m in term_months)
+            pages.append(f'''
     <div class="page text-page">
-      <h2 style="color:{C1};">End-of-Month Review</h2>
+      <h2 style="color:{C1};">Term {term} Summary</h2>
       <div class="divider" style="background:{C2};"></div>
-      <div class="review-grid">
-        <div class="review-item"><label>Total Income</label><div class="write-line"></div></div>
-        <div class="review-item"><label>Total Spent</label><div class="write-line"></div></div>
-        <div class="review-item"><label>Left Over / Short</label><div class="write-line"></div></div>
-        <div class="review-item"><label>Biggest Expense</label><div class="write-line"></div></div>
-      </div>
-      <p class="prompt">Did my money last the whole month?</p>
+      <table class="expense-table">
+        <thead><tr style="background:{C1};color:white;">
+          <th>Month</th><th>Budget (R)</th><th>Spent (R)</th><th>Left Over (R)</th>
+        </tr></thead>
+        <tbody>
+          {term_rows}
+          <tr class="total-row" style="border-top-color:{C1};"><td><strong>Term Total</strong></td><td></td><td></td><td></td></tr>
+        </tbody>
+      </table>
+      <p class="prompt" style="color:{C1};">Did my money last each month this term?</p>
       <div class="write-line-tall"></div>
-      <p class="prompt">What can I do differently next month?</p>
+      <p class="prompt" style="color:{C1};">Biggest expense category this term:</p>
       <div class="write-line-tall"></div>
-      <div class="tip-box" style="border-left-color:{C2};">
-        <strong>Next step:</strong> If you're always running short, try the No-Spend Challenge for a month. randandcents.co.za
+
+      <div class="action-box">
+        <p style="font-size:13px;">If I cut <span class="line-short"></span>, I save R<span class="line-short"></span> per month.</p>
+        <p style="font-size:13px;margin-top:8px;">Next term I will: <span class="line-short"></span></p>
       </div>
+      <div class="page-footer">{BRAND} &middot; Student Budget &middot; Term {term}</div>
     </div>''')
+
+    # Improved end-of-year review
+    summary_rows = f'''
+          <tr><td style="color:{NEEDS_CLR};font-weight:600;">Food / Meals</td><td></td><td></td><td></td></tr>
+          <tr><td style="color:{NEEDS_CLR};font-weight:600;">Transport</td><td></td><td></td><td></td></tr>
+          <tr><td style="color:{NEEDS_CLR};font-weight:600;">Data / Airtime</td><td></td><td></td><td></td></tr>
+          <tr><td style="color:{WANTS_CLR};font-weight:600;">Entertainment</td><td></td><td></td><td></td></tr>
+          <tr><td>Other</td><td></td><td></td><td></td></tr>
+          <tr class="total-row"><td><strong>Year Total</strong></td><td></td><td></td><td></td></tr>'''
+    pages.append(_improved_final_review(C1, C2, "End-of-Year Review", summary_rows, "Student Budget"))
 
     return pages
 
+
+# ═══════════════════════════════════════════════════════════════
+#  HTML WRAPPER + CSS
+# ═══════════════════════════════════════════════════════════════
 
 def wrap_html(pages, title):
     """Wrap pages in full HTML document with CSS."""
@@ -1028,7 +1386,7 @@ def wrap_html(pages, title):
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>{title} — Rand and Sense</title>
+<title>{title} — {BRAND}</title>
 <style>
 @page {{ size: letter; margin: 0; }}
 * {{ box-sizing: border-box; margin: 0; padding: 0; }}
@@ -1158,6 +1516,27 @@ body {{ font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; 
 /* Celebration */
 .celebration {{ text-align: center; }}
 .celebration h2 {{ font-size: 48px; color: {SUCCESS}; }}
+
+/* ── Colour-coded category headers ── */
+.needs-header {{ background: {NEEDS_CLR}; color: white; }}
+.wants-header {{ background: {WANTS_CLR}; color: white; }}
+.savings-header {{ background: {SAVINGS_CLR}; color: white; }}
+
+/* ── Dashboard elements ── */
+.dashboard-box {{ border: 2px solid; border-radius: 12px; padding: 16px; }}
+.thermometer {{ height: 20px; background: #e5e7eb; border-radius: 10px; overflow: hidden; }}
+.thermometer-fill {{ height: 100%; border-radius: 10px; }}
+.streak-row {{ display: flex; gap: 6px; flex-wrap: wrap; }}
+.streak-box {{
+  width: 28px; height: 28px; border: 2px solid; border-radius: 6px;
+  display: flex; align-items: center; justify-content: center; font-size: 10px;
+}}
+
+/* ── Action box ── */
+.action-box {{
+  background: #f0fdf4; border: 1px solid #86efac; border-radius: 8px;
+  padding: 16px; margin-top: 16px;
+}}
 </style>
 </head>
 <body>
@@ -1165,6 +1544,10 @@ body {{ font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; 
 </body>
 </html>'''
 
+
+# ═══════════════════════════════════════════════════════════════
+#  PDF RENDERER + MAIN
+# ═══════════════════════════════════════════════════════════════
 
 def render_pdf(html_path, pdf_path):
     """Render HTML to PDF via Playwright."""
@@ -1222,7 +1605,7 @@ def main():
     os.makedirs(OUTPUT_DIR, exist_ok=True)
 
     print("=" * 50)
-    print("  RAND AND SENSE — PRODUCT GENERATOR")
+    print(f"  {BRAND.upper()} — PRODUCT GENERATOR")
     print("=" * 50)
 
     products = [
@@ -1244,8 +1627,6 @@ def main():
 
     # Monthly bundle = 12 copies of budget tracker with month names
     print(f"\n  Generating: Monthly Budget Planner Bundle")
-    # For the bundle, we create a combined PDF or zip
-    # For now, the individual tracker serves as the core product
     print(f"  (Uses 30-Day Budget Tracker as base — buyer gets 12 monthly copies)")
 
     # Complete bundle = all products
