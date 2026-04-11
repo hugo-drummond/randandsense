@@ -13,19 +13,19 @@ export default function Home() {
   return (
     <>
       {/* Hero */}
-      <section className="bg-[var(--primary)] text-white">
+      <section className="bg-[var(--bg)]">
         <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28 text-center">
-          <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl md:text-6xl">
+          <h1 className="text-4xl font-extrabold tracking-tight text-[var(--primary)] sm:text-5xl md:text-6xl">
             Get your <span className="text-[var(--accent)]">rands</span> in order
           </h1>
-          <p className="mx-auto mt-6 max-w-2xl text-lg text-gray-300">
+          <p className="mx-auto mt-6 max-w-2xl text-lg text-[var(--text-light)]">
             Digital budget planners and trackers built for South Africans. Works with GoodNotes, OneNote, Notability, or print at home. No apps. No subscriptions. Just you and your money.
           </p>
           <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
             <Link href="/quiz" className="rounded-lg bg-[var(--accent)] px-8 py-3 text-lg font-semibold text-white hover:opacity-90 transition-opacity">
               Take the Quiz
             </Link>
-            <Link href="/free" className="rounded-lg border border-white/30 px-8 py-3 text-lg font-semibold text-white hover:bg-white/10 transition-colors">
+            <Link href="/free" className="rounded-lg border-2 border-[var(--primary)] px-8 py-3 text-lg font-semibold text-[var(--primary)] hover:bg-[var(--primary)] hover:text-white transition-colors">
               Get Free Planner
             </Link>
           </div>
@@ -124,7 +124,7 @@ export default function Home() {
             <Link href="/quiz" className="rounded-lg bg-[var(--accent)] px-8 py-3 text-lg font-semibold text-white hover:opacity-90 transition-opacity">
               Take the Quiz
             </Link>
-            <Link href="/free" className="rounded-lg border border-white/30 px-8 py-3 text-lg font-semibold text-white hover:bg-white/10 transition-colors">
+            <Link href="/free" className="rounded-lg border-2 border-white/30 px-8 py-3 text-lg font-semibold text-white hover:bg-white/10 transition-colors">
               Try Free Planner
             </Link>
           </div>

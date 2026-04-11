@@ -9,10 +9,10 @@ import { BasketProvider } from "@/context/BasketContext";
 const geist = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Rand and Sense — Budget Planners for South Africa",
+  title: "Rands and Cents — Budget Planners for South Africa",
   description: "Digital budget planners and trackers in Rands. Works with GoodNotes, OneNote, Notability, or print at home. Get your money sorted.",
   openGraph: {
-    title: "Rand and Sense",
+    title: "Rands and Cents",
     description: "Digital budget planners for South Africans who want to get their money sorted.",
     type: "website",
   },
