@@ -6,6 +6,7 @@ import { getReviews } from "@/data/reviews";
 import ProductCard from "@/components/ProductCard";
 import ImageGallery from "@/components/ImageGallery";
 import Accordion from "@/components/Accordion";
+import AddToBasketButton from "@/components/AddToBasketButton";
 
 export function generateStaticParams() {
   return products.map((p) => ({ slug: p.slug }));
@@ -134,11 +135,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                       Buy Now
                     </button>
                   </form>
-                  <button
-                    className="w-full rounded-xl border-2 border-[var(--primary)] bg-white px-6 py-3 text-base font-bold text-[var(--primary)] transition-colors hover:bg-[var(--primary)] hover:text-white"
-                  >
-                    Add to Basket
-                  </button>
+                  <AddToBasketButton slug={product.slug} />
                 </div>
                 <p className="mt-1.5 text-center text-xs text-[var(--text-light)]">
                   Instant download · Secure payment
@@ -249,9 +246,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       <div className="fixed bottom-0 left-0 right-0 z-40 border-t border-[var(--card-border)] bg-white p-3 shadow-lg lg:hidden">
         <div className="flex items-center gap-2">
           <p className="shrink-0 text-lg font-bold text-[var(--accent)]">{product.displayPrice}</p>
-          <button className="flex-1 rounded-xl border-2 border-[var(--primary)] px-3 py-2.5 text-sm font-bold text-[var(--primary)]">
-            Add to Basket
-          </button>
+          <AddToBasketButton slug={product.slug} className="flex-1 rounded-xl border-2 border-[var(--primary)] bg-white px-3 py-2.5 text-sm font-bold text-[var(--primary)]" />
           <form action="/api/checkout" method="POST" className="flex-1">
             <input type="hidden" name="slug" value={product.slug} />
             <button type="submit" className="w-full rounded-xl bg-[var(--accent)] px-3 py-2.5 text-sm font-bold text-white shadow-lg">
