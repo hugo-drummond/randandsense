@@ -95,10 +95,12 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                 <h1 className="text-2xl font-bold text-[var(--primary)]">{product.name}</h1>
                 <div className="mt-2 flex items-center gap-3">
                   <span className="text-3xl font-bold text-[var(--accent)]">{product.displayPrice}</span>
-                  <div className="flex items-center gap-1">
-                    <Stars count={Math.round(avgRating)} />
-                    <span className="text-sm text-[var(--text-light)]">({reviewCount})</span>
-                  </div>
+                  {!product.comingSoon && (
+                    <div className="flex items-center gap-1">
+                      <Stars count={Math.round(avgRating)} />
+                      <span className="text-sm text-[var(--text-light)]">({reviewCount})</span>
+                    </div>
+                  )}
                 </div>
 
                 {/* Money-back guarantee */}
@@ -202,8 +204,8 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             </div>
           </div>
 
-          {/* Reviews section — full width below */}
-          <div className="mt-12">
+          {/* Reviews section — only for launched products */}
+          {!product.comingSoon && <div className="mt-12">
             <h2 className="text-xl font-bold text-[var(--primary)]">Reviews</h2>
             <div className="mt-4 flex items-center gap-6 rounded-xl border border-[var(--card-border)] bg-white p-6">
               <div className="text-center">
@@ -244,7 +246,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                 </div>
               ))}
             </div>
-          </div>
+          </div>}
         </div>
       </div>
 

@@ -6,8 +6,8 @@ import Link from "next/link";
 export default function FreePlannerPage() {
   const [email, setEmail] = useState("");
   const [submitted, setSubmitted] = useState(false);
-
   const [sending, setSending] = useState(false);
+  const [marketing, setMarketing] = useState(true);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -16,7 +16,7 @@ export default function FreePlannerPage() {
       await fetch("/api/free-planner", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email }),
+        body: JSON.stringify({ email, marketing }),
       });
     } catch {}
     setSending(false);
@@ -96,15 +96,20 @@ export default function FreePlannerPage() {
                 className="mt-1 w-full rounded-lg border border-[var(--card-border)] px-4 py-3 text-[var(--primary)] placeholder:text-[var(--text-light)] focus:border-[var(--accent)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/20"
               />
             </div>
+            <label className="flex items-start gap-3 cursor-pointer rounded-lg border border-[var(--card-border)] p-3 hover:bg-[var(--bg)] transition-colors">
+              <input type="checkbox" checked={marketing} onChange={(e) => setMarketing(e.target.checked)} className="mt-0.5 h-4 w-4 rounded border-gray-300" />
+              <div>
+                <span className="text-sm font-medium text-[var(--primary)]">Send me budget tips and updates</span>
+                <p className="text-xs text-[var(--text-light)]">We're releasing full planners soon. Be the first to know.</p>
+              </div>
+            </label>
             <button
               type="submit"
-              className="w-full rounded-lg bg-[var(--accent)] px-6 py-3 font-semibold text-white hover:opacity-90 transition-opacity"
+              disabled={sending}
+              className="w-full rounded-lg bg-[var(--accent)] px-6 py-3 font-semibold text-white hover:opacity-90 transition-opacity disabled:opacity-50"
             >
-              Send Me the Free Planner
+              {sending ? "Sending..." : "Send Me the Free Planner"}
             </button>
-            <p className="text-center text-xs text-[var(--text-light)]">
-              No spam. Unsubscribe anytime.
-            </p>
           </form>
         </div>
       </div>
