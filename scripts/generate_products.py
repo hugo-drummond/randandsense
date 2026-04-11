@@ -30,10 +30,10 @@ TEXT = "#2C2C2C"
 LIGHT = "#6b7280"
 SUCCESS = "#10b981"
 
-# Budget Tracker theme (teal/green)
+# Budget Tracker theme (light with teal accents)
 BT_PRIMARY = "#0d4f4f"
 BT_SECONDARY = "#1a6b6b"
-BT_ACCENT = "#f59e0b"
+BT_ACCENT = "#0d4f4f"
 
 
 def generate_budget_tracker_html():
@@ -391,8 +391,12 @@ body {{ font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; 
   text-align: center;
 }}
 .debt-cover {{ background: linear-gradient(135deg, #2d1b2e 0%, {PRIMARY} 100%); }}
-.bt-cover {{ background: linear-gradient(135deg, {BT_PRIMARY} 0%, {BT_SECONDARY} 100%); }}
-.bt-badge {{ background: {BT_ACCENT}; color: #1a1a2e; }}
+.bt-cover {{ background: linear-gradient(135deg, #f0faf9 0%, #e0f2f1 100%); color: {BT_PRIMARY}; }}
+.bt-cover h1 {{ color: {BT_PRIMARY}; }}
+.bt-cover .cover-sub {{ color: {BT_SECONDARY}; }}
+.bt-cover .cover-brand {{ color: rgba(13,79,79,0.4); }}
+.bt-cover .cover-compat {{ color: rgba(13,79,79,0.3); }}
+.bt-badge {{ background: {BT_PRIMARY}; color: white; }}
 .cover-inner {{ max-width: 5in; }}
 .cover-badge {{
   display: inline-block; background: {ACCENT}; color: white;
