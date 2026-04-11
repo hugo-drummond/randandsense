@@ -6,7 +6,7 @@ export default function Accordion({ title, children, defaultOpen = false }: { ti
   const [open, setOpen] = useState(defaultOpen);
 
   return (
-    <div className="border-t border-[var(--card-border)] pt-4 mt-4">
+    <div className="border-t border-[var(--card-border)] pt-3 mt-3">
       <button
         onClick={() => setOpen(!open)}
         className="flex w-full items-center justify-between text-left"

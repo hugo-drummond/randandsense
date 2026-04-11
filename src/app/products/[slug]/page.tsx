@@ -81,7 +81,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
             {/* RIGHT — Details sidebar, same height as image */}
             <div style={{ alignSelf: "start" }}>
-              <div className="rounded-2xl border border-[var(--card-border)] bg-white p-6">
+              <div className="rounded-2xl border border-[var(--card-border)] bg-white p-5">
                 {/* Badge */}
                 {product.type === "bundle" && savings > 0 && (
                   <span className="mb-3 inline-block rounded-full bg-[var(--success)]/10 px-3 py-1 text-xs font-semibold text-[var(--success)]">
@@ -100,13 +100,13 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                 </div>
 
                 {/* Urgency */}
-                <div className="mt-3 flex items-center gap-2 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-700">
-                  <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+                <div className="mt-2 flex items-center gap-2 rounded-lg bg-amber-50 px-2 py-1.5 text-xs text-amber-700">
+                  <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
                   {Math.floor(Math.random() * 15) + 20} people bought this in the last 7 days
                 </div>
 
-                {/* Highlights — no emoji */}
-                <div className="mt-5 space-y-2 border-t border-[var(--card-border)] pt-5">
+                {/* Highlights */}
+                <div className="mt-3 space-y-1.5 border-t border-[var(--card-border)] pt-3">
                   <div className="flex items-center gap-3 text-sm text-[var(--text-light)]">
                     <svg className="h-4 w-4 shrink-0 text-[var(--success)]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
                     Instant digital download
@@ -124,22 +124,22 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                 </div>
 
                 {/* Buy button */}
-                <form action="/api/checkout" method="POST" className="mt-5">
+                <form action="/api/checkout" method="POST" className="mt-3">
                   <input type="hidden" name="slug" value={product.slug} />
                   <button
                     type="submit"
-                    className="w-full rounded-xl bg-[var(--accent)] px-6 py-4 text-lg font-bold text-white shadow-lg transition-opacity hover:opacity-90"
+                    className="w-full rounded-xl bg-[var(--accent)] px-6 py-3 text-base font-bold text-white shadow-lg transition-opacity hover:opacity-90"
                   >
                     Buy Now — {product.displayPrice}
                   </button>
                 </form>
-                <p className="mt-2 text-center text-xs text-[var(--text-light)]">
+                <p className="mt-1.5 text-center text-xs text-[var(--text-light)]">
                   Instant download · Secure payment via Paystack
                 </p>
 
                 {/* Cross-sell for singles */}
                 {product.type === "single" && (
-                  <div className="mt-4 rounded-lg border border-dashed border-[var(--accent)]/30 bg-[var(--accent)]/5 p-3 text-center">
+                  <div className="mt-2 rounded-lg border border-dashed border-[var(--accent)]/30 bg-[var(--accent)]/5 p-2 text-center">
                     <p className="text-xs text-[var(--text-light)]">
                       Want everything?{" "}
                       <Link href="/products/complete-finance-bundle" className="font-semibold text-[var(--accent)] hover:underline">
@@ -151,7 +151,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                 )}
 
                 {/* Collapsible sections */}
-                <Accordion title="Description" defaultOpen={true}>
+                <Accordion title="Description">
                   <p className="text-sm leading-relaxed text-[var(--text-light)]">{product.description}</p>
                 </Accordion>
 
