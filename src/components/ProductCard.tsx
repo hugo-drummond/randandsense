@@ -2,10 +2,27 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Product } from "@/data/products";
 
-export default function ProductCard({ product }: { product: Product }) {
+const cardColors = [
+  "bg-gradient-to-br from-[#f0faf9] to-[#e0f2f1]",  // teal light
+  "bg-gradient-to-br from-[#1a1a2e] to-[#2d1b2e]",  // dark purple
+  "bg-gradient-to-br from-[#fef3c7] to-[#fde68a]",  // warm amber
+  "bg-gradient-to-br from-[#ede9fe] to-[#ddd6fe]",  // lavender
+  "bg-gradient-to-br from-[#d1fae5] to-[#a7f3d0]",  // mint green
+  "bg-gradient-to-br from-[#1a1a2e] to-[#16213e]",  // dark navy
+  "bg-gradient-to-br from-[#ffe4e6] to-[#fecdd3]",  // rose
+  "bg-gradient-to-br from-[#e0f2fe] to-[#bae6fd]",  // sky blue
+  "bg-gradient-to-br from-[#f0faf9] to-[#e0f2f1]",  // teal light
+  "bg-gradient-to-br from-[#2d1b2e] to-[#1a1a2e]",  // dark purple
+  "bg-gradient-to-br from-[#fef3c7] to-[#fde68a]",  // warm amber
+  "bg-gradient-to-br from-[#1a1a2e] to-[#16213e]",  // dark navy
+];
+
+export default function ProductCard({ product, index = 0 }: { product: Product; index?: number }) {
+  const colorClass = cardColors[index % cardColors.length];
+
   return (
     <Link href={`/products/${product.slug}`} className="group flex flex-col rounded-2xl border border-[var(--card-border)] bg-[var(--card)] p-6 shadow-sm transition-shadow hover:shadow-lg">
-      <div className="relative mb-4 h-48 overflow-hidden rounded-xl bg-[var(--bg)]">
+      <div className={`relative mb-4 h-48 overflow-hidden rounded-xl ${colorClass}`}>
         <Image
           src={product.image}
           alt={product.name}

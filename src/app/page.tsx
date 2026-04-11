@@ -53,8 +53,8 @@ export default function Home() {
             Simple, practical tools to help you budget, save, and pay off debt — all in Rands.
           </p>
           <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            {featured.map((p) => (
-              <ProductCard key={p.slug} product={p} />
+            {featured.map((p, i) => (
+              <ProductCard key={p.slug} product={p} index={i} />
             ))}
           </div>
         </div>

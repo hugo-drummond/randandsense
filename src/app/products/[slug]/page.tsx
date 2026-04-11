@@ -6,7 +6,7 @@ import ProductCard from "@/components/ProductCard";
 import ImageGallery from "@/components/ImageGallery";
 
 export function generateStaticParams() {
-  return products.map((p) => ({ slug: p.slug }));
+  return products.map((p, i) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
@@ -206,7 +206,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                 <div className="mt-5 border-t border-[var(--card-border)] pt-5">
                   <h3 className="text-sm font-bold text-[var(--primary)]">Works With</h3>
                   <div className="mt-2 flex flex-wrap gap-2">
-                    {platforms.map((p) => (
+                    {platforms.map((p, i) => (
                       <span key={p.name} className="flex items-center gap-1 rounded-full border border-[var(--card-border)] px-3 py-1 text-xs text-[var(--text-light)]">
                         <span>{p.icon}</span> {p.name}
                       </span>
@@ -240,8 +240,8 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         <div className="mx-auto max-w-7xl">
           <h2 className="text-2xl font-bold text-[var(--primary)]">You May Also Like</h2>
           <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {otherProducts.map((p) => (
-              <ProductCard key={p.slug} product={p} />
+            {otherProducts.map((p, i) => (
+              <ProductCard key={p.slug} product={p} index={i} />
             ))}
           </div>
         </div>

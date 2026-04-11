@@ -22,8 +22,8 @@ export default function ProductsPage() {
       <div className="mt-16">
         <h2 className="text-2xl font-bold text-[var(--primary)]">Individual Planners</h2>
         <div className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-          {singles.map((p) => (
-            <ProductCard key={p.slug} product={p} />
+          {singles.map((p, i) => (
+            <ProductCard key={p.slug} product={p} index={i} />
           ))}
         </div>
       </div>
@@ -33,8 +33,8 @@ export default function ProductsPage() {
         <h2 className="text-2xl font-bold text-[var(--primary)]">Bundles — Save More</h2>
         <p className="mt-2 text-[var(--text-light)]">Get everything you need in one package and save.</p>
         <div className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-          {bundles.map((p) => (
-            <ProductCard key={p.slug} product={p} />
+          {bundles.map((p, i) => (
+            <ProductCard key={p.slug} product={p} index={i} />
           ))}
         </div>
       </div>
