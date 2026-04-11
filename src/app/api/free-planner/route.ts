@@ -4,10 +4,25 @@ import { Resend } from "resend";
 const resend = new Resend(process.env.RESEND_API_KEY);
 
 export async function POST(req: NextRequest) {
-  const { email, marketing } = await req.json();
+  const { email, marketing, recaptchaToken } = await req.json();
 
   if (!email) {
     return NextResponse.json({ error: "Email required" }, { status: 400 });
+  }
+
+  // Verify reCAPTCHA
+  if (recaptchaToken && process.env.RECAPTCHA_SECRET_KEY) {
+    const captchaResp = await fetch("https://www.google.com/recaptcha/api/siteverify", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: `secret=${process.env.RECAPTCHA_SECRET_KEY}&response=${recaptchaToken}`,
+    });
+    const captchaData = await captchaResp.json();
+    if (!captchaData.success || captchaData.score < 0.3) {
+      console.log(`[reCAPTCHA] Blocked: score=${captchaData.score}, email=${email}`);
+      return NextResponse.json({ error: "Verification failed. Please try again." }, { status: 403 });
+    }
+    console.log(`[reCAPTCHA] Passed: score=${captchaData.score}, email=${email}`);
   }
 
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://randandcents.co.za";
