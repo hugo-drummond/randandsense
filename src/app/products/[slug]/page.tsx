@@ -72,7 +72,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       {/* Main product section */}
       <div className="px-4 py-8">
         <div className="mx-auto max-w-7xl">
-          <div className="grid gap-8 lg:grid-cols-[380px,1fr]">
+          <div className="grid gap-10 lg:grid-cols-[1fr,420px]">
 
             {/* LEFT — Images + Reviews */}
             <div>
