@@ -174,10 +174,7 @@ def _improved_final_review(color, accent, title, summary_rows_html, product_labe
         <p style="font-size:13px;margin-top:8px;">How in-control do I feel? 1-10: <span class="line-short" style="width:40px;"></span></p>
       </div>
 
-      <div class="tip-box" style="border-left-color:{accent};margin-top:16px;">
-        <strong>Get the Complete Bundle</strong> — all 8 trackers in one system. <strong>{BRAND_URL}</strong>
-      </div>
-      <div class="page-footer">{BRAND} &middot; {product_label}</div>
+      <div class="page-footer">{BRAND} &middot; {product_label} &middot; {BRAND_URL}</div>
     </div>'''
 
 
@@ -536,7 +533,7 @@ def generate_debt_tracker_html():
       </div>
 
       <div class="tip-box" style="border-left-color:{SUCCESS};margin-top:16px;">
-        <strong>Next step:</strong> Start building wealth with the Savings Goal Tracker. <strong>{BRAND_URL}</strong>
+        <strong>Next step:</strong> Keep this momentum going. Track again next month. <strong>{BRAND_URL}</strong>
       </div>
       <div class="page-footer">{BRAND} &middot; Congratulations</div>
     </div>''')
@@ -662,7 +659,7 @@ def generate_savings_goal_html():
       </div>
 
       <div class="tip-box" style="border-left-color:{C2};margin-top:16px;">
-        <strong>Keep going!</strong> Set your next goal with the Complete Bundle. <strong>{BRAND_URL}</strong>
+        <strong>Keep going!</strong> Set your next savings goal. The habit is built — now keep it. <strong>{BRAND_URL}</strong>
       </div>
     </div>''')
 
@@ -792,21 +789,23 @@ def generate_expense_log_html():
 # ═══════════════════════════════════════════════════════════════
 
 def generate_fifty_thirty_twenty_html():
-    """50/30/20 Budget Planner."""
+    """50/30/20 Budget Planner — Full Year."""
     pages = []
     C1, C2 = FT_PRIMARY, FT_ACCENT
 
+    # ── COVER ──
     pages.append(f'''
     <div class="page cover" style="background:linear-gradient(135deg,{C1} 0%,#0e6655 100%);">
       <div class="cover-inner">
         <div class="cover-badge" style="background:{C2};">50/30/20</div>
         <h1>Budget<br>Planner</h1>
-        <p class="cover-sub">Needs. Wants. Savings. Sorted.</p>
+        <p class="cover-sub">Full Year Planner &middot; Needs. Wants. Savings. Sorted.</p>
         <div class="cover-brand">{BRAND_URL}</div>
         <div class="cover-compat">GoodNotes &middot; OneNote &middot; Notability &middot; Print</div>
       </div>
     </div>''')
 
+    # ── THE RULE (with flexibility message) ──
     pages.append(f'''
     <div class="page text-page">
       <h2 style="color:{C1};">The 50/30/20 Rule</h2>
@@ -817,72 +816,231 @@ def generate_fifty_thirty_twenty_html():
         <div class="step"><span class="step-num" style="background:{SAVINGS_CLR};">20%</span><p><strong>Savings</strong> — Emergency fund, retirement, investments, extra debt payments, sinking funds.</p></div>
       </div>
       <div class="tip-box" style="border-left-color:{C1};">
-        <strong>Example:</strong> Earning R15,000/month? R7,500 to needs, R4,500 to wants, R3,000 to savings. Simple.
+        <strong>Important:</strong> If 50/30/20 doesn't fit your life yet, that's okay. Start with 70/20/10 or whatever works. The goal is awareness, not perfection. Adjust each quarter until you get closer.
       </div>
     </div>''')
 
+    # ── BEFORE YOU SPLIT: Find Your Real Income ──
+    pages.append(f'''
+    <div class="page text-page">
+      <h2 style="color:{C1};">Before You Split: Find Your Real Number</h2>
+      <div class="divider" style="background:{C2};"></div>
+      <p class="subtitle">Your 50/30/20 split must be based on after-tax income, not gross salary.</p>
+      <table class="expense-table">
+        <thead><tr style="background:{C1};color:white;">
+          <th style="width:60%">Income / Deduction</th><th style="width:20%">Example</th><th style="width:20%">Yours (R)</th>
+        </tr></thead>
+        <tbody>
+          <tr><td>Gross Salary</td><td style="color:{LIGHT};">R25,000</td><td></td></tr>
+          <tr><td>Less: PAYE Tax</td><td style="color:{WANTS_CLR};">-R3,200</td><td></td></tr>
+          <tr><td>Less: UIF</td><td style="color:{WANTS_CLR};">-R178</td><td></td></tr>
+          <tr><td>Less: Medical Aid</td><td style="color:{WANTS_CLR};">-R1,800</td><td></td></tr>
+          <tr><td>Less: Pension / Provident Fund</td><td style="color:{WANTS_CLR};">-R1,875</td><td></td></tr>
+          <tr><td>Other Deductions</td><td style="color:{WANTS_CLR};">-R0</td><td></td></tr>
+          <tr class="total-row" style="border-top-color:{C1};"><td><strong>Your 50/30/20 Income</strong></td><td style="color:{NEEDS_CLR};font-weight:700;">R17,947</td><td></td></tr>
+        </tbody>
+      </table>
+      <div class="tip-box" style="border-left-color:{WANTS_CLR};">
+        <strong>Variable income?</strong> Use the average of your last 3 months. Update this page each month if your income changes.
+      </div>
+    </div>''')
+
+    # ── WORKED EXAMPLE: Zinhle's Budget ──
+    pages.append(f'''
+    <div class="page text-page">
+      <h2 style="color:{C1};">Example: Zinhle's R22,000 Budget</h2>
+      <div class="divider" style="background:{C2};"></div>
+      <p class="subtitle">Here's how Zinhle from Joburg splits her R22,000 take-home pay:</p>
+      <table class="expense-table">
+        <thead><tr style="background:{NEEDS_CLR};color:white;">
+          <th colspan="2">NEEDS — 50% = R11,000</th>
+        </tr></thead>
+        <tbody>
+          <tr><td>Rent</td><td>R5,500</td></tr>
+          <tr><td>Groceries</td><td>R2,500</td></tr>
+          <tr><td>Transport (petrol)</td><td>R1,200</td></tr>
+          <tr><td>Electricity &amp; water</td><td>R800</td></tr>
+          <tr><td>Phone &amp; data</td><td>R500</td></tr>
+          <tr><td>Minimum debt payment</td><td>R500</td></tr>
+        </tbody>
+      </table>
+      <table class="expense-table" style="margin-top:8px;">
+        <thead><tr style="background:{WANTS_CLR};color:white;">
+          <th colspan="2">WANTS — 30% = R6,600</th>
+        </tr></thead>
+        <tbody>
+          <tr><td>Takeaway &amp; eating out</td><td>R2,000</td></tr>
+          <tr><td>Netflix, Showmax, Spotify</td><td>R400</td></tr>
+          <tr><td>Clothing</td><td>R1,000</td></tr>
+          <tr><td>Entertainment &amp; socials</td><td>R1,500</td></tr>
+          <tr><td>Uber / Bolt (non-work)</td><td>R700</td></tr>
+          <tr><td>Coffee &amp; snacks</td><td>R1,000</td></tr>
+        </tbody>
+      </table>
+      <table class="expense-table" style="margin-top:8px;">
+        <thead><tr style="background:{SAVINGS_CLR};color:white;">
+          <th colspan="2">SAVINGS — 20% = R4,400</th>
+        </tr></thead>
+        <tbody>
+          <tr><td>Emergency fund</td><td>R2,000</td></tr>
+          <tr><td>Tax-free savings (TFSA)</td><td>R1,500</td></tr>
+          <tr><td>Extra debt payment</td><td>R900</td></tr>
+        </tbody>
+      </table>
+    </div>''')
+
+    # ── GREY AREA GUIDE: Need or Want? ──
+    pages.append(f'''
+    <div class="page text-page">
+      <h2 style="color:{C1};">Need or Want? The Grey Area Guide</h2>
+      <div class="divider" style="background:{C2};"></div>
+      <p class="subtitle">The rule: If you can live without it for 30 days, it's a Want.</p>
+      <table class="expense-table">
+        <thead><tr style="background:{C1};color:white;">
+          <th style="width:40%">Expense</th><th style="width:20%">Verdict</th><th style="width:40%">Why</th>
+        </tr></thead>
+        <tbody>
+          <tr><td>Rent / Bond</td><td style="color:{NEEDS_CLR};font-weight:600;">Need</td><td>Shelter</td></tr>
+          <tr><td>Basic groceries</td><td style="color:{NEEDS_CLR};font-weight:600;">Need</td><td>Food to survive</td></tr>
+          <tr><td>Woolies sushi</td><td style="color:{WANTS_CLR};font-weight:600;">Want</td><td>Premium choice, not survival</td></tr>
+          <tr><td>Petrol to work</td><td style="color:{NEEDS_CLR};font-weight:600;">Need</td><td>Required for income</td></tr>
+          <tr><td>Petrol for weekend trips</td><td style="color:{WANTS_CLR};font-weight:600;">Want</td><td>Leisure, not essential</td></tr>
+          <tr><td>10GB data bundle</td><td style="color:{NEEDS_CLR};font-weight:600;">Need</td><td>Work &amp; communication</td></tr>
+          <tr><td>Unlimited fibre + Netflix</td><td style="color:{WANTS_CLR};font-weight:600;">Want</td><td>Premium entertainment</td></tr>
+          <tr><td>Medical aid</td><td style="color:{NEEDS_CLR};font-weight:600;">Need</td><td>Health protection</td></tr>
+          <tr><td>Gap cover</td><td style="color:{WANTS_CLR};font-weight:600;">Want</td><td>Extra, not essential</td></tr>
+          <tr><td>Gym membership</td><td style="color:{WANTS_CLR};font-weight:600;">Want*</td><td>*Need if doctor-prescribed</td></tr>
+          <tr><td>Uber to work (no other option)</td><td style="color:{NEEDS_CLR};font-weight:600;">Need</td><td>Transport to earn income</td></tr>
+          <tr><td>Uber for Friday night out</td><td style="color:{WANTS_CLR};font-weight:600;">Want</td><td>Leisure transport</td></tr>
+          <tr><td>School fees</td><td style="color:{NEEDS_CLR};font-weight:600;">Need</td><td>Children's education</td></tr>
+          <tr><td>Bank fees</td><td style="color:{NEEDS_CLR};font-weight:600;">Need</td><td>Can't avoid (but shop around)</td></tr>
+          <tr><td>Load-shedding generator petrol</td><td style="color:{NEEDS_CLR};font-weight:600;">Need</td><td>SA reality</td></tr>
+        </tbody>
+      </table>
+    </div>''')
+
+    # ── MY 50/30/20 SPLIT ──
     pages.append(f'''
     <div class="page text-page">
       <h2 style="color:{C1};">My 50/30/20 Split</h2>
       <div class="divider" style="background:{C2};"></div>
       <div class="goal-grid">
         <div class="goal-item"><label>Monthly Income (After Tax)</label><div class="write-line"></div></div>
-        <div class="goal-item"><label style="color:{NEEDS_CLR};">50% Needs Budget</label><div class="write-line"></div></div>
-        <div class="goal-item"><label style="color:{WANTS_CLR};">30% Wants Budget</label><div class="write-line"></div></div>
-        <div class="goal-item"><label style="color:{SAVINGS_CLR};">20% Savings Budget</label><div class="write-line"></div></div>
+        <div class="goal-item"><label>My Target Split</label><div class="write-line"></div></div>
+        <div class="goal-item"><label style="color:{NEEDS_CLR};">50% Needs Budget (R)</label><div class="write-line"></div></div>
+        <div class="goal-item"><label style="color:{WANTS_CLR};">30% Wants Budget (R)</label><div class="write-line"></div></div>
+        <div class="goal-item"><label style="color:{SAVINGS_CLR};">20% Savings Budget (R)</label><div class="write-line"></div></div>
+        <div class="goal-item"><label>Daily Needs Budget (÷30)</label><div class="write-line"></div></div>
       </div>
-      <h3 style="color:{NEEDS_CLR};margin-top:20px;">My Needs (List everything)</h3>
-      <div class="write-line"></div><div class="write-line"></div><div class="write-line"></div><div class="write-line"></div>
-      <h3 style="color:{WANTS_CLR};margin-top:20px;">My Wants (Be honest)</h3>
+      <h3 style="color:{NEEDS_CLR};margin-top:16px;">My Needs (with amounts)</h3>
+      <div class="write-line"></div><div class="write-line"></div><div class="write-line"></div><div class="write-line"></div><div class="write-line"></div>
+      <h3 style="color:{WANTS_CLR};margin-top:16px;">My Wants (be honest)</h3>
       <div class="write-line"></div><div class="write-line"></div><div class="write-line"></div><div class="write-line"></div>
     </div>''')
 
-    # Dashboard
+    # ── SAVINGS WATERFALL ──
+    pages.append(f'''
+    <div class="page text-page">
+      <h2 style="color:{C1};">Where Does The 20% Go? Savings Waterfall</h2>
+      <div class="divider" style="background:{SAVINGS_CLR};"></div>
+      <p class="subtitle">Follow this order. Don't skip steps.</p>
+      <div class="instructions">
+        <div class="step"><span class="step-num" style="background:{SAVINGS_CLR};">1</span><p><strong>R1,000 mini emergency fund</strong> — Before anything else. Covers a flat tyre or broken phone.</p></div>
+        <div class="step"><span class="step-num" style="background:{SAVINGS_CLR};">2</span><p><strong>Kill high-interest debt (&gt;15%)</strong> — Credit cards, store cards, personal loans. These eat your money.</p></div>
+        <div class="step"><span class="step-num" style="background:{SAVINGS_CLR};">3</span><p><strong>1 month expenses emergency fund</strong> — Your safety net. Covers job loss, medical emergency.</p></div>
+        <div class="step"><span class="step-num" style="background:{SAVINGS_CLR};">4</span><p><strong>Tax-free savings account (TFSA)</strong> — Up to R36,000/year. Tax-free growth. Use EasyEquities, Satrix, or your bank.</p></div>
+        <div class="step"><span class="step-num" style="background:{SAVINGS_CLR};">5</span><p><strong>Retirement annuity / extra pension</strong> — Future you will thank present you.</p></div>
+      </div>
+      <div class="goal-grid" style="margin-top:16px;">
+        <div class="goal-item"><label>My 20% amount (R)</label><div class="write-line"></div></div>
+        <div class="goal-item"><label>Currently on step #</label><div class="write-line"></div></div>
+      </div>
+    </div>''')
+
+    # ── SINKING FUNDS TABLE ──
+    pages.append(f'''
+    <div class="page text-page">
+      <h2 style="color:{C1};">Sinking Funds — Needs That Aren't Monthly</h2>
+      <div class="divider" style="background:{C2};"></div>
+      <p class="subtitle">Some Needs only come once a year. Divide by 12 and save monthly so they don't surprise you.</p>
+      <table class="expense-table">
+        <thead><tr style="background:{C1};color:white;">
+          <th style="width:35%">Expense</th><th style="width:20%">Annual Cost</th><th style="width:20%">÷12 Monthly</th><th style="width:25%">Where I Save It</th>
+        </tr></thead>
+        <tbody>
+          <tr><td style="color:{LIGHT};">Car service &amp; tyres</td><td></td><td></td><td></td></tr>
+          <tr><td style="color:{LIGHT};">Insurance excess</td><td></td><td></td><td></td></tr>
+          <tr><td style="color:{LIGHT};">School fees / uniforms</td><td></td><td></td><td></td></tr>
+          <tr><td style="color:{LIGHT};">Holiday / travel</td><td></td><td></td><td></td></tr>
+          <tr><td style="color:{LIGHT};">Gifts (birthdays, Dec)</td><td></td><td></td><td></td></tr>
+          <tr><td></td><td></td><td></td><td></td></tr>
+          <tr><td></td><td></td><td></td><td></td></tr>
+          <tr class="total-row" style="border-top-color:{C1};"><td><strong>TOTAL</strong></td><td></td><td></td><td></td></tr>
+        </tbody>
+      </table>
+      <div class="tip-box" style="border-left-color:{SAVINGS_CLR};">
+        <strong>Tip:</strong> Add your total monthly sinking fund amount to your Needs budget. These are predictable costs, not surprises.
+      </div>
+    </div>''')
+
+    # ── DASHBOARD ──
     targets_html = f'''
         <div class="goal-grid">
-          <div class="goal-item"><label style="color:{NEEDS_CLR};">50% Needs Target (R)</label><div class="write-line"></div></div>
-          <div class="goal-item"><label style="color:{WANTS_CLR};">30% Wants Target (R)</label><div class="write-line"></div></div>
-          <div class="goal-item"><label style="color:{SAVINGS_CLR};">20% Savings Target (R)</label><div class="write-line"></div></div>
           <div class="goal-item"><label>Monthly Income (R)</label><div class="write-line"></div></div>
+          <div class="goal-item"><label>My Split (e.g. 50/30/20 or 60/25/15)</label><div class="write-line"></div></div>
+          <div class="goal-item"><label style="color:{NEEDS_CLR};">Needs Target (R)</label><div class="write-line"></div></div>
+          <div class="goal-item"><label style="color:{WANTS_CLR};">Wants Target (R)</label><div class="write-line"></div></div>
+          <div class="goal-item"><label style="color:{SAVINGS_CLR};">Savings Target (R)</label><div class="write-line"></div></div>
+          <div class="goal-item"><label>This Month Status: On Track / Over / Under</label><div class="write-line"></div></div>
         </div>'''
-    pages.append(_dashboard_page(C1, "Dashboard", targets_html, "Savings Progress (20% Target)", 12, "12-Month Budget Streak — tick each month on track"))
+    pages.append(_dashboard_page(C1, "Dashboard", targets_html, "Savings Progress (shade in monthly)", 12, "12-Month Streak — tick each month you stay on target"))
 
-    # 12 monthly pages + enhanced quarterly reviews
+    # ── 12 MONTHLY PAGES ──
     months = ["January", "February", "March", "April", "May", "June",
               "July", "August", "September", "October", "November", "December"]
     for i, month in enumerate(months):
         pages.append(f'''
     <div class="page tracker-page">
       <div class="day-header"><h2 style="color:{C1};">{month}</h2></div>
+      <div class="goal-grid" style="margin-bottom:8px;">
+        <div class="goal-item"><label>Income This Month (R)</label><div class="write-line"></div></div>
+        <div class="goal-item"><label>Needs: R<span class="line-short" style="width:60px;"></span> &middot; Wants: R<span class="line-short" style="width:60px;"></span> &middot; Savings: R<span class="line-short" style="width:60px;"></span></label></div>
+      </div>
       <table class="expense-table">
         <thead><tr style="background:{C1};color:white;">
-          <th style="width:40%">Category</th><th style="width:20%">Budget (R)</th><th style="width:20%">Actual (R)</th><th style="width:20%">Difference</th>
+          <th style="width:35%">Category</th><th style="width:18%">Budget (R)</th><th style="width:18%">Actual (R)</th><th style="width:14%">Diff</th><th style="width:15%">Notes</th>
         </tr></thead>
         <tbody>
-          <tr><td colspan="4" class="needs-header" style="font-weight:700;text-align:center;">NEEDS (50%)</td></tr>
-          <tr><td>Rent / Bond</td><td></td><td></td><td></td></tr>
-          <tr><td>Groceries</td><td></td><td></td><td></td></tr>
-          <tr><td>Transport</td><td></td><td></td><td></td></tr>
-          <tr><td>Electricity / Water</td><td></td><td></td><td></td></tr>
-          <tr><td>Insurance</td><td></td><td></td><td></td></tr>
-          <tr><td>Other Needs</td><td></td><td></td><td></td></tr>
-          <tr class="total-row" style="border-top-color:{NEEDS_CLR};"><td><strong>Needs Total</strong></td><td></td><td></td><td></td></tr>
-          <tr><td colspan="4" class="wants-header" style="font-weight:700;text-align:center;">WANTS (30%)</td></tr>
-          <tr><td>Takeaway / Eating Out</td><td></td><td></td><td></td></tr>
-          <tr><td>Entertainment</td><td></td><td></td><td></td></tr>
-          <tr><td>Subscriptions</td><td></td><td></td><td></td></tr>
-          <tr><td>Other Wants</td><td></td><td></td><td></td></tr>
-          <tr class="total-row" style="border-top-color:{WANTS_CLR};"><td><strong>Wants Total</strong></td><td></td><td></td><td></td></tr>
-          <tr><td colspan="4" class="savings-header" style="font-weight:700;text-align:center;">SAVINGS (20%)</td></tr>
-          <tr><td>Emergency Fund</td><td></td><td></td><td></td></tr>
-          <tr><td>Other Savings</td><td></td><td></td><td></td></tr>
-          <tr class="total-row" style="border-top-color:{SAVINGS_CLR};"><td><strong>Savings Total</strong></td><td></td><td></td><td></td></tr>
+          <tr><td colspan="5" class="needs-header" style="font-weight:700;text-align:center;">NEEDS (50%)</td></tr>
+          <tr><td>Rent / Bond</td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>Groceries</td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>Transport / Petrol</td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>Electricity / Water</td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>Insurance</td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>Phone / Data</td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>Debt Payments (min)</td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>Sinking Funds</td><td></td><td></td><td></td><td></td></tr>
+          <tr><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr class="total-row" style="border-top-color:{NEEDS_CLR};"><td><strong>Needs Total</strong></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td colspan="5" class="wants-header" style="font-weight:700;text-align:center;">WANTS (30%)</td></tr>
+          <tr><td>Takeaway / Eating Out</td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>Entertainment / Socials</td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>Subscriptions</td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>Clothing / Shopping</td><td></td><td></td><td></td><td></td></tr>
+          <tr><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr class="total-row" style="border-top-color:{WANTS_CLR};"><td><strong>Wants Total</strong></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td colspan="5" class="savings-header" style="font-weight:700;text-align:center;">SAVINGS (20%)</td></tr>
+          <tr><td>Emergency Fund</td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>TFSA / Investments</td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>Extra Debt Payment</td><td></td><td></td><td></td><td></td></tr>
+          <tr><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr class="total-row" style="border-top-color:{SAVINGS_CLR};"><td><strong>Savings Total</strong></td><td></td><td></td><td></td><td></td></tr>
         </tbody>
       </table>
       <div class="page-footer">{BRAND} &middot; 50/30/20 &middot; {month}</div>
     </div>''')
 
-        # Enhanced quarterly review every 3 months
+        # ── QUARTERLY REVIEW (every 3 months) ──
         if (i + 1) % 3 == 0:
             q = (i + 1) // 3
             pages.append(f'''
@@ -891,35 +1049,65 @@ def generate_fifty_thirty_twenty_html():
       <div class="divider" style="background:{C2};"></div>
       <table class="expense-table">
         <thead><tr style="background:{C1};color:white;">
-          <th>Bucket</th><th>Target %</th><th>Actual %</th><th>Avg Monthly (R)</th>
+          <th>Bucket</th><th>Target %</th><th>Actual %</th><th>Avg Monthly (R)</th><th>Status</th>
         </tr></thead>
         <tbody>
-          <tr><td style="color:{NEEDS_CLR};font-weight:600;">Needs</td><td>50%</td><td></td><td></td></tr>
-          <tr><td style="color:{WANTS_CLR};font-weight:600;">Wants</td><td>30%</td><td></td><td></td></tr>
-          <tr><td style="color:{SAVINGS_CLR};font-weight:600;">Savings</td><td>20%</td><td></td><td></td></tr>
+          <tr><td style="color:{NEEDS_CLR};font-weight:600;">Needs</td><td>50%</td><td></td><td></td><td></td></tr>
+          <tr><td style="color:{WANTS_CLR};font-weight:600;">Wants</td><td>30%</td><td></td><td></td><td></td></tr>
+          <tr><td style="color:{SAVINGS_CLR};font-weight:600;">Savings</td><td>20%</td><td></td><td></td><td></td></tr>
         </tbody>
       </table>
-      <div class="review-grid" style="margin-top:16px;">
+      <div class="review-grid" style="margin-top:12px;">
         <div class="review-item"><label>Total Saved This Quarter</label><div class="write-line"></div></div>
         <div class="review-item"><label>Biggest Overspend Category</label><div class="write-line"></div></div>
       </div>
-      <p class="prompt">Am I on track with 50/30/20? What needs adjusting?</p>
-      <div class="write-line-tall"></div>
-
       <div class="action-box">
-        <p style="font-size:13px;">If I cut <span class="line-short"></span>, I save R<span class="line-short"></span> per month.</p>
-        <p style="font-size:13px;margin-top:8px;">Next quarter I will: <span class="line-short"></span></p>
+        <p style="font-weight:600;margin-bottom:6px;">Forced Decisions</p>
+        <p style="font-size:13px;">1 category I will cut: <span class="line-short"></span></p>
+        <p style="font-size:13px;margin-top:6px;">Reduce it by: R<span class="line-short" style="width:80px;"></span> per month</p>
+        <p style="font-size:13px;margin-top:6px;">New monthly saving from this: R<span class="line-short" style="width:80px;"></span></p>
+        <p style="font-size:13px;margin-top:6px;">Next quarter target split: <span class="line-short"></span> / <span class="line-short" style="width:40px;"></span> / <span class="line-short" style="width:40px;"></span></p>
       </div>
+      <p class="prompt" style="color:{C1};">What surprised me about my spending this quarter?</p>
+      <div class="write-line-tall"></div>
       <div class="page-footer">{BRAND} &middot; 50/30/20 &middot; Q{q}</div>
     </div>''')
 
-    # Improved year review
+    # ── ANNUAL REVIEW ──
     summary_rows = f'''
           <tr><td style="color:{NEEDS_CLR};font-weight:600;">Total Needs</td><td></td><td></td><td></td></tr>
           <tr><td style="color:{WANTS_CLR};font-weight:600;">Total Wants</td><td></td><td></td><td></td></tr>
           <tr><td style="color:{SAVINGS_CLR};font-weight:600;">Total Savings</td><td></td><td></td><td></td></tr>
           <tr class="total-row"><td><strong>Year Total</strong></td><td></td><td></td><td></td></tr>'''
     pages.append(_improved_final_review(C1, C2, "Annual 50/30/20 Review", summary_rows, "50/30/20 Planner"))
+
+    # ── BONUS: "What If" page ──
+    pages.append(f'''
+    <div class="page text-page">
+      <h2 style="color:{C1};">What If 50/30/20 Doesn't Fit?</h2>
+      <div class="divider" style="background:{C2};"></div>
+      <p class="subtitle">Life isn't one-size-fits-all. Here are alternative splits:</p>
+      <table class="expense-table">
+        <thead><tr style="background:{C1};color:white;">
+          <th>Situation</th><th>Suggested Split</th><th>Why</th>
+        </tr></thead>
+        <tbody>
+          <tr><td>High debt</td><td style="font-weight:600;">50 / 20 / 30</td><td>30% to debt + savings until debt-free</td></tr>
+          <tr><td>Low income</td><td style="font-weight:600;">70 / 20 / 10</td><td>Needs take more — save what you can</td></tr>
+          <tr><td>Aggressive saver</td><td style="font-weight:600;">50 / 20 / 30</td><td>Cut wants, accelerate wealth</td></tr>
+          <tr><td>Single parent</td><td style="font-weight:600;">60 / 25 / 15</td><td>Kids cost more — be realistic</td></tr>
+          <tr><td>New to budgeting</td><td style="font-weight:600;">60 / 30 / 10</td><td>Start easy, tighten over time</td></tr>
+        </tbody>
+      </table>
+      <div class="goal-grid" style="margin-top:16px;">
+        <div class="goal-item"><label>My realistic split right now</label><div class="write-line"></div></div>
+        <div class="goal-item"><label>My goal split by December</label><div class="write-line"></div></div>
+      </div>
+      <div class="tip-box" style="border-left-color:{C1};">
+        <strong>The real rule:</strong> Awareness beats any ratio. If you know where every rand goes, you're already winning.
+      </div>
+      <div class="page-footer">{BRAND} &middot; {BRAND_URL}</div>
+    </div>''')
 
     return pages
 
