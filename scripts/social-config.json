@@ -1,0 +1,43 @@
+{
+  "facebook": {
+    "app_id": "433636878660358",
+    "page_id": "1038969719305462",
+    "page_name": "Rands And Cents"
+  },
+  "instagram": {
+    "business_account_id": "17841429608354764",
+    "username": "randsandcent"
+  },
+  "tiktok": {
+    "username": "@randandsense"
+  },
+  "voice": {
+    "engine": "edge-tts",
+    "voice": "en-ZA-LukeNeural",
+    "rate": "+0%",
+    "volume": "+20%"
+  },
+  "image": {
+    "provider": "gemini",
+    "model": "gemini-2.5-flash-image",
+    "style": "dark cinematic graphic novel"
+  },
+  "music": {
+    "default_track": "mondamusic-dark-trap-512860.mp3"
+  },
+  "caption": {
+    "font": "Arial Bold Italic",
+    "size_large": 85,
+    "size_small": 68,
+    "y_position": 1280,
+    "lead_seconds": 0.60,
+    "words_per_group": 3,
+    "highlight_color": "#e94560",
+    "text_color": "white"
+  },
+  "ken_burns": {
+    "zoom_intensity": 0.07,
+    "pan_range": 0.33,
+    "image_scale": 1.3
+  }
+}

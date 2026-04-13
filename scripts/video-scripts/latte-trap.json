@@ -1,0 +1,36 @@
+{
+  "title": "Your Coffee Keeps You Broke",
+  "script": [
+    ["s01", "How your morning coffee keeps you broke."],
+    ["s02", "That 40 rand latte you grab every morning."],
+    ["s03", "14,600 rand."],
+    ["s04", "Gone."],
+    ["s05", "Every single year."],
+    ["s06", "Add the Uber Eats. The Woolies snacks. The garage pies."],
+    ["s07", "You're bleeding 50,000 rand a year on things you forget by lunchtime."],
+    ["s08", "Meanwhile. That same 50,000 invested from age 25."],
+    ["s09", "4.2 million rand by retirement."],
+    ["s10", "You're not broke because you don't earn enough."],
+    ["s11", "You're broke because you don't track where it goes."],
+    ["s12", "Track one week. Just one."],
+    ["s13", "You'll be shocked."],
+    ["s14", "For your free budget tracker, click the link in bio."]
+  ],
+  "scenes": [
+    ["s01", "at a trendy coffee shop counter, handing money to barista, coffee cup in hand, smiling.", "HOW YOUR MORNING COFFEE KEEPS YOU BROKE", "zoom_in"],
+    ["s02", "at coffee counter paying with card, receipt visible, casual morning scene.", "THAT 40 RAND LATTE YOU GRAB EVERY MORNING", "pan_up"],
+    ["s03", "shocked face close-up, money raining down around him, dramatic lighting.", "14,600 RAND", "zoom_in"],
+    ["s04", "showing empty wallet to camera, dramatic dark background, money evaporating.", "GONE", "pan_down"],
+    ["s05", "buried under mountain of empty coffee cups, overwhelmed expression.", "EVERY SINGLE YEAR", "zoom_in"],
+    ["s06", "on couch surrounded by Uber Eats delivery bags, scrolling phone lazily.", "ADD THE UBER EATS THE WOOLIES SNACKS THE GARAGE PIES", "pan_down"],
+    ["s07", "laughing on phone, money flying out of pockets without noticing, urban street.", "YOU'RE BLEEDING 50,000 RAND A YEAR ON THINGS YOU FORGET BY LUNCHTIME", "zoom_in"],
+    ["s08", "looking at investment growth chart on big screen, impressed, office setting.", "MEANWHILE THAT SAME 50,000 INVESTED FROM AGE 25", "pan_up"],
+    ["s09", "standing in front of mansion and luxury car, dream sequence, golden glow.", "4.2 MILLION RAND BY RETIREMENT", "zoom_in"],
+    ["s10", "looking in bathroom mirror, serious determined expression.", "YOU'RE NOT BROKE BECAUSE YOU DON'T EARN ENOUGH", "pan_down"],
+    ["s11", "covering his eyes with both hands, not wanting to see his spending.", "YOU'RE BROKE BECAUSE YOU DON'T TRACK WHERE IT GOES", "zoom_in"],
+    ["s12", "determined expression, picking up a pen and budget notebook, warm lamp light.", "TRACK ONE WEEK JUST ONE", "pan_up"],
+    ["s13", "eyes wide, jaw dropped, looking at paper, pure shock expression.", "YOU'LL BE SHOCKED", "zoom_in"],
+    ["s14", "smiling warmly, pointing at viewer, teal glow behind. Inviting, trustworthy.", "FREE BUDGET TRACKER LINK IN BIO", "pan_down"]
+  ],
+  "description": "your R40 coffee is keeping you broke. do the maths. #money #southafrica #budgeting #rands #finance #moneytok"
+}

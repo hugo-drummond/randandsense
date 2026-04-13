@@ -1,0 +1,30 @@
+{
+  "title": "Broke People All Do The Same 5 Things",
+  "script": [
+    ["s01", "Broke people all do the same 5 things."],
+    ["s02", "Number one. They never check their balance."],
+    ["s03", "Number two. Uber Eats every night."],
+    ["s04", "Number three. Credit card for wants."],
+    ["s05", "Number four. No emergency fund. Zero rands."],
+    ["s06", "Number five. They say I don't earn enough."],
+    ["s07", "But they're spending 200 rand on Friday drinks every week."],
+    ["s08", "Stop lying to yourself."],
+    ["s09", "Track your spending for one week. Just one."],
+    ["s10", "You'll find thousands of rands you didn't know you were wasting."],
+    ["s11", "For your free budget tracker, click the link in bio."]
+  ],
+  "scenes": [
+    ["s01", "arms crossed, looking at viewer with knowing expression. Group of friends behind spending money. Dark bar setting.", "BROKE PEOPLE ALL DO THE SAME 5 THINGS", "zoom_in"],
+    ["s02", "phone face down on table, refusing to look at it. Nervous expression. Dark room.", "THEY NEVER CHECK THEIR BALANCE", "pan_up"],
+    ["s03", "on couch surrounded by takeaway containers, TV glow, lazy evening. Uber Eats bags everywhere.", "UBER EATS EVERY NIGHT", "pan_down"],
+    ["s04", "swiping credit card at shopping mall, bags of new clothes and shoes. Guilty expression.", "CREDIT CARD FOR WANTS", "zoom_in"],
+    ["s05", "car broken down on side of road, panicking, empty wallet. No money for emergency.", "NO EMERGENCY FUND ZERO RANDS", "pan_up"],
+    ["s06", "complaining to friends at a bar while spending money on drinks. Ironic scene.", "THEY SAY I DON'T EARN ENOUGH", "zoom_in"],
+    ["s07", "at bar, handing over money for drinks, Friday night, money flowing.", "SPENDING 200 RAND ON FRIDAY DRINKS EVERY WEEK", "pan_down"],
+    ["s08", "looking in mirror, confronting himself, serious. Dark bathroom, dramatic lighting.", "STOP LYING TO YOURSELF", "zoom_in"],
+    ["s09", "sitting at desk, opening budget notebook, pen in hand, determined. Warm lamp light.", "TRACK YOUR SPENDING FOR ONE WEEK JUST ONE", "pan_up"],
+    ["s10", "looking at budget notebook shocked, seeing all the wasted money for first time.", "YOU'LL FIND THOUSANDS YOU DIDN'T KNOW YOU WERE WASTING", "zoom_in"],
+    ["s11", "smiling warmly, pointing at viewer, teal glow behind. Inviting, trustworthy.", "FREE BUDGET TRACKER LINK IN BIO", "pan_down"]
+  ],
+  "description": "broke people all do the same 5 things. which ones are you guilty of? #money #southafrica #finance #rands #moneytok #broke #budgeting"
+}

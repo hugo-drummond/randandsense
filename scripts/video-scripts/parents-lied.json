@@ -1,0 +1,34 @@
+{
+  "title": "Your Parents Lied To You About Money",
+  "script": [
+    ["s01", "Your parents lied to you about money."],
+    ["s02", "They said get a degree."],
+    ["s03", "Get a safe job."],
+    ["s04", "Work 40 years."],
+    ["s05", "Retire."],
+    ["s06", "But they never said start a tax free savings account at 22."],
+    ["s07", "They never said compound interest is free money."],
+    ["s08", "They never said your salary is not wealth. It's a trap."],
+    ["s09", "100 rand a day from age 25. At 10% a year."],
+    ["s10", "2.1 million rand by retirement."],
+    ["s11", "Your parents didn't know this. But now you do."],
+    ["s12", "Break the cycle."],
+    ["s13", "For your free budget tracker, click the link in bio."]
+  ],
+  "scenes": [
+    ["s01", "confronting viewer, serious expression, family photos on wall behind him. Dark living room.", "YOUR PARENTS LIED TO YOU ABOUT MONEY", "zoom_in"],
+    ["s02", "in graduation gown, forced smile, parents proud behind him. University campus. Bittersweet.", "THEY SAID GET A DEGREE", "pan_up"],
+    ["s03", "in office cubicle, soul crushed, fluorescent lighting, grey walls, stacks of papers.", "GET A SAFE JOB", "pan_down"],
+    ["s04", "aging at same desk, 20 years passing, greying hair, same cubicle. Time montage.", "WORK 40 YEARS", "zoom_in"],
+    ["s05", "old tired man sitting alone on bench, empty wallet, sunset behind him. Retirement with nothing.", "RETIRE", "pan_up"],
+    ["s06", "at laptop, investment app open, warm home setting, determined expression. Taking control.", "THEY NEVER SAID START A TAX FREE SAVINGS ACCOUNT AT 22", "zoom_in"],
+    ["s07", "money tree growing, coins multiplying, magical golden glow. Watching in awe.", "THEY NEVER SAID COMPOUND INTEREST IS FREE MONEY", "pan_up"],
+    ["s08", "trapped on hamster wheel made of money, running but going nowhere. Office building behind.", "YOUR SALARY IS NOT WEALTH IT'S A TRAP", "zoom_in"],
+    ["s09", "calculating on phone, focused, warm desk lamp. Budget notebook open.", "100 RAND A DAY FROM AGE 25 AT 10% A YEAR", "pan_down"],
+    ["s10", "standing in front of mansion and luxury car, golden light, dream achieved.", "2.1 MILLION RAND BY RETIREMENT", "zoom_in"],
+    ["s11", "teaching younger sibling or child about money, passing knowledge. Warm family scene.", "YOUR PARENTS DIDN'T KNOW THIS BUT NOW YOU DO", "pan_up"],
+    ["s12", "walking away from corporate building, silhouette against sunrise. Breaking free.", "BREAK THE CYCLE", "zoom_in"],
+    ["s13", "smiling warmly, pointing at viewer, teal glow behind. Inviting, trustworthy.", "FREE BUDGET TRACKER LINK IN BIO", "pan_down"]
+  ],
+  "description": "your parents gave you the worst financial advice. do the maths. #money #southafrica #finance #rands #moneytok #broke"
+}
