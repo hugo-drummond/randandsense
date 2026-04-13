@@ -40,8 +40,8 @@ from PIL import Image, ImageDraw, ImageFont
 
 BRAND = "Rands and Cents"
 BRAND_URL = "randandcents.co.za"
-VOICE = "en-ZA-LukeNeural"
-VOICE_RATE = "+10%"
+VOICE = "Charon"
+VOICE_RATE = "+0%"  # Gemini TTS handles pacing naturally
 VOICE_VOLUME = "+20%"
 VOICE_REVERB = "aecho=0.97:0.97:10:0.05"  # Subtle room warmth
 
