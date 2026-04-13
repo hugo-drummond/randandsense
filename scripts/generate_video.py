@@ -41,8 +41,9 @@ from PIL import Image, ImageDraw, ImageFont
 BRAND = "Rands and Cents"
 BRAND_URL = "randandcents.co.za"
 VOICE = "en-ZA-LukeNeural"
-VOICE_RATE = "+0%"
+VOICE_RATE = "+10%"
 VOICE_VOLUME = "+20%"
+VOICE_REVERB = "aecho=0.97:0.97:10:0.05"  # Subtle room warmth
 
 # Caption settings
 CAPTION_Y = 1280          # Vertical position (lower third)
@@ -61,7 +62,7 @@ OUTPUT_H = 1920
 
 # Audio mix
 VOICE_VOLUME_MIX = 1.4
-MUSIC_VOLUME_MIX = 0.25
+MUSIC_VOLUME_MIX = 0.15
 
 # Image style prompt
 IMAGE_STYLE = (
@@ -72,14 +73,17 @@ IMAGE_STYLE = (
 )
 
 CHARACTER = (
-    "Black South African man, mid-20s, semi-realistic proportions, "
-    "detailed facial features, expressive"
+    "EXACT SAME CHARACTER from the reference image: dark skin, short afro (not a perfect fade), "
+    "round face, slight stubble, normal build (not athletic), plain dark t-shirt and jeans, "
+    "no jewelry, relatable everyday South African guy age 24"
 )
+
+# Hero character reference image (used for consistency across scenes)
+HERO_REF_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "hero-character.png")
 
 # Default background music
 DEFAULT_MUSIC = os.path.expanduser(
-    "~/Desktop/Business Documents/Rands and Cents/Marketing Material/"
-    "Content Creation/Background Track/mondamusic-dark-trap-512860.mp3"
+    "~/Downloads/nastelbom-motivational-355698.mp3"
 )
 
 # Font paths (macOS)
@@ -108,12 +112,22 @@ def get_gemini_key():
 
 
 def generate_image(prompt, output_path, api_key):
-    """Generate a single image using Gemini API."""
+    """Generate a single image using Gemini API with character reference."""
     import requests
     url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent?key={api_key}"
 
+    # Build parts — include hero reference if available
+    parts = []
+    if os.path.exists(HERO_REF_PATH):
+        with open(HERO_REF_PATH, "rb") as f:
+            hero_b64 = base64.b64encode(f.read()).decode()
+        parts.append({"inline_data": {"mime_type": "image/png", "data": hero_b64}})
+        parts.append({"text": f"Using the character from this reference image, generate a new scene: {prompt}"})
+    else:
+        parts.append({"text": f"Generate an image: {prompt}"})
+
     resp = requests.post(url, json={
-        "contents": [{"parts": [{"text": f"Generate an image: {prompt}"}]}],
+        "contents": [{"parts": parts}],
         "generationConfig": {"responseModalities": ["TEXT", "IMAGE"]}
     }, timeout=120)
 
@@ -140,6 +154,16 @@ async def generate_voice_clips(script, work_dir):
         output = f"{work_dir}/{s_id}.mp3"
         communicate = edge_tts.Communicate(text, VOICE, rate=VOICE_RATE, volume=VOICE_VOLUME)
         await communicate.save(output)
+
+        # Apply subtle reverb for room warmth
+        if VOICE_REVERB:
+            tmp = f"{output}.tmp.mp3"
+            subprocess.run([
+                "ffmpeg", "-y", "-i", output,
+                "-af", VOICE_REVERB,
+                "-c:a", "libmp3lame", "-b:a", "192k", tmp
+            ], capture_output=True, timeout=15)
+            os.replace(tmp, output)
 
         r = subprocess.run(
             ["ffprobe", "-v", "quiet", "-print_format", "json", "-show_format", output],
