@@ -7,7 +7,7 @@ export default function TermsPage() {
       <div className="mt-8 space-y-6 text-sm text-[var(--text-light)] leading-relaxed">
         <section>
           <h2 className="text-lg font-semibold text-[var(--primary)]">Products</h2>
-          <p>Rands and Cents sells digital PDF budget planners. All products are delivered electronically via email and direct download. No physical products are shipped.</p>
+          <p>Rands and Sense sells digital PDF budget planners. All products are delivered electronically via email and direct download. No physical products are shipped.</p>
         </section>
 
         <section>
@@ -42,7 +42,7 @@ export default function TermsPage() {
 
         <section>
           <h2 className="text-lg font-semibold text-[var(--primary)]">Contact</h2>
-          <p>Rands and Cents<br />Email: hello@randandcents.co.za<br />WhatsApp: 061 529 5698</p>
+          <p>Rands and Sense<br />Email: hello@randandcents.co.za<br />WhatsApp: 061 529 5698</p>
         </section>
       </div>
     </div>

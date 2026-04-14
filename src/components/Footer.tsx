@@ -6,7 +6,7 @@ export default function Footer() {
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
         <div className="grid gap-8 sm:grid-cols-3">
           <div>
-            <h3 className="text-lg font-bold text-white">Rands and Cents</h3>
+            <h3 className="text-lg font-bold text-white">Rands and Sense</h3>
             <p className="mt-2 text-sm">Budget planners for South Africans who want to get their money sorted.</p>
           </div>
           <div>
@@ -29,7 +29,7 @@ export default function Footer() {
             <p className="mt-4 text-sm">WhatsApp: <a href="https://wa.me/27615295698" className="hover:text-white">061 529 5698</a></p>
           </div>
         </div>
-        <div className="mt-8 border-t border-white/10 pt-6 text-center text-xs text-gray-500">&copy; {new Date().getFullYear()} Rands and Cents. All rights reserved.</div>
+        <div className="mt-8 border-t border-white/10 pt-6 text-center text-xs text-gray-500">&copy; {new Date().getFullYear()} Rands and Sense. All rights reserved.</div>
       </div>
     </footer>
   );

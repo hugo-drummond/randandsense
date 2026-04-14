@@ -18,7 +18,7 @@ export default function Home() {
       <section className="bg-[var(--bg)]">
         <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28 text-center">
           <h1 className="text-4xl font-extrabold tracking-tight text-[var(--primary)] sm:text-5xl md:text-6xl">
-            Get your <span className="text-[var(--accent)]">rands</span> in order
+            Budget Planners for <span className="text-[var(--accent)]">South Africans</span>
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg text-[var(--text-light)]">
             Budget planners and trackers in Rands. Print at home or use on your tablet. No apps. No subscriptions. Just you and your money.
@@ -55,7 +55,7 @@ export default function Home() {
           </p>
           <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {featured.map((p, i) => (
-              <ProductCard key={p.slug} product={p} index={i} />
+              <ProductCard key={p.slug} product={p} index={i} priority={i === 0} />
             ))}
           </div>
         </div>

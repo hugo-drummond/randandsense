@@ -30,7 +30,7 @@ export async function POST(req: NextRequest) {
   const html = `
     <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;max-width:500px;margin:0 auto;padding:20px;">
       <div style="text-align:center;margin-bottom:24px;">
-        <h1 style="color:#0d4f4f;font-size:24px;margin:0;">Rands and Cents</h1>
+        <h1 style="color:#0d4f4f;font-size:24px;margin:0;">Rands and Sense</h1>
         <p style="color:#6b7280;font-size:14px;">Your download is ready!</p>
       </div>
 
@@ -59,7 +59,7 @@ export async function POST(req: NextRequest) {
 
   try {
     const { data, error } = await resend.emails.send({
-      from: "Rands and Cents <hello@randandcents.co.za>",
+      from: "Rands and Sense <hello@randandcents.co.za>",
       to: email,
       subject: `Your ${products.length > 1 ? "planners are" : "planner is"} ready to download!`,
       html,

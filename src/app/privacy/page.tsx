@@ -7,7 +7,7 @@ export default function PrivacyPage() {
       <div className="mt-8 space-y-6 text-sm text-[var(--text-light)] leading-relaxed">
         <section>
           <h2 className="text-lg font-semibold text-[var(--primary)]">Who we are</h2>
-          <p>Rands and Cents (randandcents.co.za) is a South African digital product business selling budget planners and financial trackers.</p>
+          <p>Rands and Sense (randandcents.co.za) is a South African digital product business selling budget planners and financial trackers.</p>
         </section>
 
         <section>
@@ -46,7 +46,7 @@ export default function PrivacyPage() {
 
         <section>
           <h2 className="text-lg font-semibold text-[var(--primary)]">Contact</h2>
-          <p>Rands and Cents<br />Email: hello@randandcents.co.za<br />WhatsApp: 061 529 5698</p>
+          <p>Rands and Sense<br />Email: hello@randandcents.co.za<br />WhatsApp: 061 529 5698</p>
         </section>
       </div>
     </div>

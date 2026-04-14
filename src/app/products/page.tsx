@@ -3,15 +3,35 @@ import ProductCard from "@/components/ProductCard";
 import { products } from "@/data/products";
 
 export const metadata: Metadata = {
-  title: "All Planners — Rand and Sense",
-  description: "Browse our range of digital budget planners and trackers. Individual planners from R49 or save with a bundle.",
+  title: "Digital Budget Planners in Rands — PDF Downloads | Rands and Sense",
+  description: "Browse our range of digital budget planners and trackers for South Africans. Individual planners from R15 or save with a bundle. Instant PDF download.",
+  alternates: { canonical: "/products" },
 };
 
 export default function ProductsPage() {
   const singles = products.filter((p) => p.type === "single");
   const bundles = products.filter((p) => p.type === "bundle");
 
+  const itemListSchema = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Budget Planners for South Africans",
+    description: "Digital PDF budget planners and trackers priced in South African Rands.",
+    url: "https://randandcents.co.za/products",
+    itemListElement: products.map((p, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      url: `https://randandcents.co.za/products/${p.slug}`,
+      name: p.name,
+    })),
+  };
+
   return (
+    <>
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListSchema) }}
+    />
     <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24">
       <h1 className="text-center text-4xl font-extrabold text-[var(--primary)]">All Planners</h1>
       <p className="mx-auto mt-4 max-w-xl text-center text-[var(--text-light)]">
@@ -39,5 +59,6 @@ export default function ProductsPage() {
         </div>
       </div>
     </div>
+    </>
   );
 }

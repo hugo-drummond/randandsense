@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "FAQ — Rand and Sense",
-  description: "Frequently asked questions about Rand and Sense budget planners. Formats, pricing, delivery, and more.",
+  title: "FAQ — Budget Planner Questions Answered | Rands and Sense",
+  description: "Frequently asked questions about Rands and Sense budget planners. Formats, pricing, delivery, and more.",
+  alternates: { canonical: "/faq" },
 };
 
 const faqs = [
@@ -65,7 +66,7 @@ export default function FAQPage() {
       <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6 sm:py-24">
         <h1 className="text-4xl font-extrabold text-[var(--primary)]">Frequently Asked Questions</h1>
         <p className="mt-4 text-[var(--text-light)]">
-          Everything you need to know about Rand and Sense budget planners.
+          Everything you need to know about Rands and Sense budget planners.
         </p>
 
         <div className="mt-12 space-y-8">

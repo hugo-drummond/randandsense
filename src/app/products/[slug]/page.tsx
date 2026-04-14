@@ -18,8 +18,15 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const product = getProduct(slug);
   if (!product) return {};
   return {
-    title: `${product.name} — Rand and Sense`,
+    title: `${product.name} — Rands and Sense`,
     description: product.shortDescription,
+    alternates: { canonical: `/products/${slug}` },
+    openGraph: {
+      title: product.name,
+      description: product.shortDescription,
+      type: "website",
+      images: [{ url: product.image }],
+    },
   };
 }
 
@@ -285,7 +292,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         </div>
       </div>
 
-      {/* Schema */}
+      {/* Schema — Product */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -294,17 +301,50 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             "@type": "Product",
             name: product.name,
             description: product.shortDescription,
+            image: product.images.map((img) => `https://randandcents.co.za${img}`),
+            url: `https://randandcents.co.za/products/${product.slug}`,
+            brand: { "@type": "Brand", name: "Rands and Sense" },
             offers: {
               "@type": "Offer",
+              url: `https://randandcents.co.za/products/${product.slug}`,
               price: (product.price / 100).toFixed(2),
               priceCurrency: "ZAR",
-              availability: "https://schema.org/InStock",
+              availability: product.comingSoon
+                ? "https://schema.org/PreOrder"
+                : "https://schema.org/InStock",
+              seller: {
+                "@type": "Organization",
+                name: "Rands and Sense",
+                url: "https://randandcents.co.za",
+              },
+              itemCondition: "https://schema.org/NewCondition",
             },
-            aggregateRating: {
-              "@type": "AggregateRating",
-              ratingValue: avgRating.toFixed(1),
-              reviewCount: reviewCount,
-            },
+            ...(reviewCount > 0 && !product.comingSoon
+              ? {
+                  aggregateRating: {
+                    "@type": "AggregateRating",
+                    ratingValue: avgRating.toFixed(1),
+                    reviewCount,
+                    bestRating: "5",
+                    worstRating: "1",
+                  },
+                }
+              : {}),
+          }),
+        }}
+      />
+      {/* Schema — BreadcrumbList */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "Home", item: "https://randandcents.co.za" },
+              { "@type": "ListItem", position: 2, name: "All Planners", item: "https://randandcents.co.za/products" },
+              { "@type": "ListItem", position: 3, name: product.name, item: `https://randandcents.co.za/products/${product.slug}` },
+            ],
           }),
         }}
       />
