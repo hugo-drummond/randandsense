@@ -42,7 +42,7 @@ export default function TermsPage() {
 
         <section>
           <h2 className="text-lg font-semibold text-[var(--primary)]">Contact</h2>
-          <p>Rands and Sense<br />Email: hello@randandcents.co.za<br />WhatsApp: 061 529 5698</p>
+          <p>Rands and Sense is a product of Drummond Holdings.<br />Email: hello@randandcents.co.za<br />WhatsApp: 061 529 5698</p>
         </section>
       </div>
     </div>

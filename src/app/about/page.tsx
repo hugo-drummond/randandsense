@@ -32,6 +32,9 @@ export default function AboutPage() {
           Whether you&apos;re trying to track your spending, pay off debt, or save for something big — there&apos;s a planner for you. And if you&apos;re not sure where to start, try the <Link href="/free" className="text-[var(--accent)] font-semibold hover:underline">free 7-day planner</Link> first.
         </p>
         <p className="font-semibold text-[var(--primary)]">Let&apos;s get your rands making sense.</p>
+        <p className="mt-4 text-sm">
+          Rands and Sense is a product of <strong>Drummond Holdings</strong>.
+        </p>
       </div>
 
       <div className="mt-12 rounded-2xl border border-[var(--card-border)] bg-[var(--card)] p-8">
