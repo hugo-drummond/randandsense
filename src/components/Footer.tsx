@@ -31,7 +31,7 @@ export default function Footer() {
             <p className="mt-4 text-sm">WhatsApp: <a href="https://wa.me/27615295698" className="hover:text-white">061 529 5698</a></p>
           </div>
         </div>
-        <div className="mt-8 border-t border-white/10 pt-6 text-center text-xs text-gray-500">&copy; {new Date().getFullYear()} Rands and Sense. All rights reserved.</div>
+        <div className="mt-8 border-t border-white/10 pt-6 text-center text-xs text-gray-500">&copy; {new Date().getFullYear()} Drummond Holdings. Trading as Rands and Sense. All rights reserved.</div>
       </div>
     </footer>
   );
