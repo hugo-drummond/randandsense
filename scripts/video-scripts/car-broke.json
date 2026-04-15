@@ -1,7 +1,7 @@
 {
   "title": "Your Car Is Keeping You Broke",
   "script": [
-    ["s01", "Half your salary goes to something that loses value every single day."],
+    ["s01", "Did you know, half your salary goes to something that loses value every day."],
     ["s02", "Your car."],
     ["s03", "Monthly payment. Insurance. Petrol. Tyres. Services."],
     ["s04", "Seven thousand rand a month. Minimum."],
