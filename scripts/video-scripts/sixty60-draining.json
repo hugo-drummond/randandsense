@@ -1,36 +1,28 @@
 {
   "title": "Checkers Sixty60 Is Draining Your Bank Account",
   "script": [
-    ["s01", "Checkers Sixty60 is draining your bank account."],
-    ["s02", "That quick order you placed last night."],
+    ["s01", "You're paying 50 percent more for the same food."],
+    ["s02", "That Sixty Sixty order last night."],
     ["s03", "Service fee. Delivery fee. Surge pricing."],
-    ["s04", "You paid 180 rand for what costs 120 in store."],
-    ["s05", "That's 50 percent more. For the same food."],
-    ["s06", "Do that twice a week."],
-    ["s07", "You're burning over 500 rand a month just on convenience."],
-    ["s08", "That's 6,000 rand a year. Gone."],
-    ["s09", "Because you were too lazy to drive 10 minutes."],
-    ["s10", "Your grandparents walked to the shops. Carried bags home."],
-    ["s11", "You can't even leave the couch."],
-    ["s12", "Here's the fix. Batch your groceries once a week."],
-    ["s13", "Make a list. Go to the store. Stick to the list."],
-    ["s14", "For your free budget tracker, click the link in bio."]
+    ["s04", "One eighty for what costs one twenty in store."],
+    ["s05", "Do that twice a week."],
+    ["s06", "Five hundred rand a month gone. Just on convenience."],
+    ["s07", "Six thousand rand a year."],
+    ["s08", "Cos you too lazy to drive ten minutes."],
+    ["s09", "Your grandparents carried bags home from the shops."],
+    ["s10", "You can't even leave the couch."]
   ],
   "scenes": [
-    ["s01", "sitting on couch scrolling phone, food delivery app glowing on screen, dark moody room.", "CHECKERS SIXTY60 IS DRAINING YOUR BANK ACCOUNT", "zoom_in"],
-    ["s02", "phone in hand showing delivery app cart with items, late night living room lighting.", "THAT QUICK ORDER YOU PLACED LAST NIGHT", "pan_up"],
-    ["s03", "shocked looking at phone screen showing bill with extra charges, dramatic red lighting.", "SERVICE FEE DELIVERY FEE SURGE PRICING", "zoom_in"],
-    ["s04", "split scene showing small grocery bag on one side and money flying away on other side.", "YOU PAID 180 RAND FOR WHAT COSTS 120 IN STORE", "pan_down"],
-    ["s05", "holding up two hands comparing, one with coins one with grocery bag, frustrated expression.", "THAT'S 50 PERCENT MORE FOR THE SAME FOOD", "zoom_in"],
-    ["s06", "on couch with multiple delivery bags around him, scrolling phone lazily.", "DO THAT TWICE A WEEK", "pan_up"],
-    ["s07", "money flying out of wallet like a storm, dark dramatic background, shocked face.", "YOU'RE BURNING OVER 500 RAND A MONTH JUST ON CONVENIENCE", "zoom_in"],
-    ["s08", "standing in rain of cash burning around him, devastated expression, dark background.", "THAT'S 6,000 RAND A YEAR GONE", "pan_down"],
-    ["s09", "lying on couch looking lazy, car keys on table next to him, grocery store visible through window.", "BECAUSE YOU WERE TOO LAZY TO DRIVE 10 MINUTES", "zoom_in"],
-    ["s10", "elderly South African couple walking home from market with bags, warm golden nostalgic glow.", "YOUR GRANDPARENTS WALKED TO THE SHOPS CARRIED BAGS HOME", "pan_up"],
-    ["s11", "back on couch melted into cushions, phone in hand, delivery bag next to him, shameful expression.", "YOU CAN'T EVEN LEAVE THE COUCH", "zoom_in"],
-    ["s12", "standing confidently in grocery store aisle, shopping trolley, warm golden lighting.", "HERE'S THE FIX BATCH YOUR GROCERIES ONCE A WEEK", "pan_down"],
-    ["s13", "writing a grocery list with pen, crossing items off, determined focused expression, warm light.", "MAKE A LIST GO TO THE STORE STICK TO THE LIST", "zoom_in"],
-    ["s14", "smiling warmly at camera, pointing at viewer, teal glow behind, inviting trustworthy expression.", "FREE BUDGET TRACKER LINK IN BIO", "pan_up"]
+    ["s01", "extreme close-up shocked face looking at phone screen, food delivery app with high price visible, dramatic red lighting.", "YOU'RE PAYING 50 PERCENT MORE FOR THE SAME FOOD", "zoom_in"],
+    ["s02", "phone in hand showing delivery app cart with items, late night dark living room.", "THAT SIXTY SIXTY ORDER LAST NIGHT", "pan_up"],
+    ["s03", "looking at phone screen showing bill with extra fees stacking up, angry expression, dramatic lighting.", "SERVICE FEE DELIVERY FEE SURGE PRICING", "zoom_in"],
+    ["s04", "holding small grocery bag in one hand, money burning and flying away from other hand.", "ONE EIGHTY FOR WHAT COSTS ONE TWENTY IN STORE", "pan_down"],
+    ["s05", "on couch surrounded by multiple delivery bags, scrolling phone lazily, dark room.", "DO THAT TWICE A WEEK", "zoom_in"],
+    ["s06", "money flying out of wallet like a storm, dark dramatic background, devastated expression.", "FIVE HUNDRED RAND A MONTH GONE JUST ON CONVENIENCE", "pan_up"],
+    ["s07", "standing in rain of burning cash, dark background, devastated expression.", "SIX THOUSAND RAND A YEAR", "zoom_in"],
+    ["s08", "lying on couch looking lazy, car keys on table next to him, grocery store visible through window.", "COS YOU TOO LAZY TO DRIVE TEN MINUTES", "pan_down"],
+    ["s09", "elderly South African couple walking home from market carrying bags, warm golden nostalgic glow.", "YOUR GRANDPARENTS CARRIED BAGS HOME FROM THE SHOPS", "pan_up"],
+    ["s10", "back on couch melted into cushions, phone in hand, delivery bag next to him, staring at viewer with shame.", "YOU CAN'T EVEN LEAVE THE COUCH", "zoom_in"]
   ],
-  "description": "Checkers Sixty60 is eating your money alive. do the maths. #money #southafrica #budgeting #rands #finance #moneytok #sixty60 #checkers #groceries"
+  "description": "Checkers Sixty60 is eating your money alive. do the maths. #money #southafrica #budgeting #rands #finance #moneytok #sixty60 #checkers #groceries #broke #savemoney"
 }
