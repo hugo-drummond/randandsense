@@ -1,0 +1,28 @@
+{
+  "title": "Your Car Is Keeping You Broke",
+  "script": [
+    ["s01", "Half your salary goes to something that loses value every single day."],
+    ["s02", "Your car."],
+    ["s03", "Monthly payment. Insurance. Petrol. Tyres. Services."],
+    ["s04", "Seven thousand rand a month. Minimum."],
+    ["s05", "For something worth less today than yesterday."],
+    ["s06", "You financed a car to impress people you don't even like."],
+    ["s07", "Meanwhile that seven grand invested every month."],
+    ["s08", "Makes you a millionaire in ten years."],
+    ["s09", "But you chose the German badge on the steering wheel."],
+    ["s10", "And you wonder why you broke."]
+  ],
+  "scenes": [
+    ["s01", "extreme close-up stressed face, hands gripping steering wheel in traffic, dark moody lighting.", "HALF YOUR SALARY GOES TO SOMETHING THAT LOSES VALUE EVERY SINGLE DAY", "zoom_in"],
+    ["s02", "standing next to shiny financed car in parking lot, looking proud but wallet is empty, dark dramatic scene.", "YOUR CAR", "pan_down"],
+    ["s03", "overwhelmed surrounded by floating bills and invoices for insurance petrol tyres, stressed expression.", "MONTHLY PAYMENT INSURANCE PETROL TYRES SERVICES", "zoom_in"],
+    ["s04", "holding phone showing banking app with big debit orders, shocked disgusted expression.", "SEVEN THOUSAND RAND A MONTH MINIMUM", "pan_up"],
+    ["s05", "watching car price tag dropping like a countdown, car visually shrinking, dark background.", "FOR SOMETHING WORTH LESS TODAY THAN YESTERDAY", "zoom_in"],
+    ["s06", "posing next to car taking selfie while money burns behind him, fake smile, dark ironic scene.", "YOU FINANCED A CAR TO IMPRESS PEOPLE YOU DON'T EVEN LIKE", "pan_down"],
+    ["s07", "looking at investment growth chart on phone, hopeful expression, warm golden lighting starting.", "MEANWHILE THAT SEVEN GRAND INVESTED EVERY MONTH", "pan_up"],
+    ["s08", "standing in front of dream house, golden warm glow, confident expression, wealth imagery.", "MAKES YOU A MILLIONAIRE IN TEN YEARS", "zoom_in"],
+    ["s09", "sitting in expensive car stuck in traffic, frustrated, German car badge visible on steering wheel.", "BUT YOU CHOSE THE GERMAN BADGE ON THE STEERING WHEEL", "pan_down"],
+    ["s10", "sitting alone at kitchen table, empty wallet open, head in hands, dark moody lighting, staring at viewer.", "AND YOU WONDER WHY YOU BROKE", "zoom_in"]
+  ],
+  "description": "your car is keeping you broke and you know it. #money #southafrica #budgeting #rands #finance #moneytok #car #broke #BMW #german #savemoney #investing"
+}
