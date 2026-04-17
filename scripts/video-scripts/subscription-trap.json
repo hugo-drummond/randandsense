@@ -9,7 +9,7 @@
     ["s06", "For background noise while you scroll your phone."],
     ["s07", "You watched two movies last month."],
     ["s08", "That's a hundred and fifty rand per movie."],
-    ["s09", "Your ouma watched SABC for free."],
+    ["s09", "Your grandmother watched SABC for free."],
     ["s10", "And she was happier than you."]
   ],
   "scenes": [
@@ -21,7 +21,7 @@
     ["s06", "lying on couch scrolling phone while TV plays unwatched in background, bored expression, dark moody room.", "FOR BACKGROUND NOISE WHILE YOU SCROLL YOUR PHONE", "pan_up"],
     ["s07", "holding up two fingers looking embarrassed, TV remote in other hand, dark cinematic lighting.", "YOU WATCHED TWO MOVIES LAST MONTH", "zoom_in"],
     ["s08", "holding movie ticket with R150 price tag, jaw dropped, dark dramatic scene.", "THAT'S A HUNDRED AND FIFTY RAND PER MOVIE", "pan_down"],
-    ["s09", "elderly South African woman sitting happily in front of old TV with rabbit ears antenna, warm golden nostalgic glow.", "YOUR OUMA WATCHED SABC FOR FREE", "pan_up"],
+    ["s09", "elderly South African woman sitting happily in front of old TV with rabbit ears antenna, warm golden nostalgic glow.", "YOUR GRANDMOTHER WATCHED SABC FOR FREE", "pan_up"],
     ["s10", "same ouma smiling warmly at camera, peaceful, golden light, while modern person looks stressed in dark background split screen.", "AND SHE WAS HAPPIER THAN YOU", "zoom_in"]
   ],
   "description": "your subscriptions are robbing you blind. check your bank statement. #money #southafrica #budgeting #rands #finance #moneytok #netflix #subscriptions #broke #savemoney"
