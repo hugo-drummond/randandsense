@@ -77,7 +77,7 @@ STYLE_REF_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "veo-s
 
 # Default background music
 DEFAULT_MUSIC = os.path.expanduser(
-    "~/Downloads/paulyudin-cinematic-cinematic-music-513007.mp3"
+    "~/Desktop/paulyudin-cinematic-cinematic-music-513007.mp3"
 )
 
 # Font paths (macOS)
