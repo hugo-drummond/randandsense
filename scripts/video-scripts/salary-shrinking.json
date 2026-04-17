@@ -1,0 +1,34 @@
+{
+  "title": "Your Salary Is Secretly Getting Smaller",
+  "script": [
+    ["s01", "Did you know, you got a five percent raise this year and you're still earning less than last year."],
+    ["s02", "Inflation in South Africa is six point three percent."],
+    ["s03", "Your raise was five percent."],
+    ["s04", "That means your salary went backwards by one point three percent."],
+    ["s05", "Let's put that in rands."],
+    ["s06", "You earn twenty thousand a month. You got a thousand rand raise."],
+    ["s07", "But everything you buy costs one thousand two hundred and sixty rand more."],
+    ["s08", "Your rent went up. Your petrol went up. Your groceries went up."],
+    ["s09", "That raise didn't even cover your Checkers bill."],
+    ["s10", "In two thousand and twenty, twenty thousand rand bought you a full month of living."],
+    ["s11", "Today that same twenty thousand buys you three weeks."],
+    ["s12", "Your boss didn't give you a raise. He gave you a pay cut with a smile."],
+    ["s13", "If your salary isn't beating inflation, you're getting poorer every single month."]
+  ],
+  "scenes": [
+    ["s01", "young Black South African man in light blue button-up looking at payslip with confused expression, something doesn't add up, office lighting, close-up.", "FIVE PERCENT RAISE BUT EARNING LESS", "zoom_in"],
+    ["s02", "giant red percentage arrow pointing upward looming over him, dark ominous sky, he looks small beneath it, inflation crushing down.", "INFLATION SIX POINT THREE PERCENT", "zoom_in"],
+    ["s03", "holding up a tiny green arrow next to the massive red arrow, his raise looks pathetic by comparison, dark dramatic contrast.", "YOUR RAISE WAS FIVE PERCENT", "zoom_in"],
+    ["s04", "the green arrow shrinking and being swallowed by the red arrow, his expression sinking, dark background getting darker.", "YOUR SALARY WENT BACKWARDS", "zoom_in"],
+    ["s05", "rolling up sleeves looking at camera with serious expression, about to show the math, warm focused lighting on his face.", "LET'S PUT THAT IN RANDS", "zoom_in"],
+    ["s06", "holding phone showing salary of R20000 with a small R1000 added, modest smile, office setting, neutral lighting.", "TWENTY THOUSAND A MONTH THOUSAND RAND RAISE", "zoom_in"],
+    ["s07", "surrounded by price tags and receipts floating around him all showing higher prices, overwhelmed expression, dark chaotic scene.", "EVERYTHING COSTS ONE THOUSAND TWO HUNDRED MORE", "zoom_in"],
+    ["s08", "standing in front of a petrol pump and grocery store and apartment building, all three with red upward arrows, stressed expression.", "RENT PETROL GROCERIES ALL WENT UP", "zoom_in"],
+    ["s09", "standing in Checkers grocery aisle looking at receipt that's longer than his arm, jaw dropped, dark humorous scene.", "DIDN'T EVEN COVER YOUR CHECKERS BILL", "zoom_in"],
+    ["s10", "flashback warm golden scene, pushing a full trolley of groceries happily, the good old days, nostalgic golden glow.", "TWENTY THOUSAND BOUGHT A FULL MONTH", "zoom_in"],
+    ["s11", "same trolley but now only three quarters full, same amount of money, looking defeated, lighting shifting colder and darker.", "TODAY IT BUYS YOU THREE WEEKS", "zoom_in"],
+    ["s12", "boss character in suit shaking his hand with a fake smile, handing him a payslip, but pickpocketing his wallet with the other hand behind his back, dark corporate scene.", "A PAY CUT WITH A SMILE", "zoom_in"],
+    ["s13", "looking directly at camera, dead serious expression, single dramatic light source, pointing at viewer, dark background fading to black.", "GETTING POORER EVERY SINGLE MONTH", "zoom_in"]
+  ],
+  "description": "you got a raise this year. you're still earning less than last year. do the math. #money #southafrica #budgeting #rands #finance #moneytok #salary #inflation #broke #raise #payday #costliving"
+}
