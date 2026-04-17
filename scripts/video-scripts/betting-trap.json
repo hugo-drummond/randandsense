@@ -1,0 +1,32 @@
+{
+  "title": "Hollywoodbets Made Billions Off You",
+  "script": [
+    ["s01", "Did you know, Hollywoodbets made nine billion rand last year. And most of it came from people who earn less than fifteen thousand a month."],
+    ["s02", "That's your money."],
+    ["s03", "Two hundred rand here. Three hundred rand there."],
+    ["s04", "You tell yourself it's just a small bet."],
+    ["s05", "But check your bank statement. Search Hollywood."],
+    ["s06", "One thousand five hundred rand a month. Gone."],
+    ["s07", "That's eighteen thousand rand a year you gave away."],
+    ["s08", "The house wins ninety percent of the time. That's not luck. That's math."],
+    ["s09", "You've never met a rich gambler. But you've met plenty of broke ones."],
+    ["s10", "That same eighteen thousand in a savings account makes you over a hundred thousand in five years."],
+    ["s11", "But you chose to refresh the app at two AM waiting for a result that was already decided."],
+    ["s12", "Delete the app. The only bet worth making is on yourself."]
+  ],
+  "scenes": [
+    ["s01", "young Black South African man lying on bed at night, phone glowing in his face, betting app open, dark room lit only by phone screen, intense close-up.", "HOLLYWOODBETS MADE NINE BILLION RAND LAST YEAR", "zoom_in"],
+    ["s02", "extreme close-up of his eyes reflecting the phone screen with money symbols, realization hitting, dark dramatic lighting.", "THAT'S YOUR MONEY", "zoom_in"],
+    ["s03", "fingers tapping deposit button on phone repeatedly, R200 R300 flashing on screen glow, compulsive dark scene, can't stop.", "TWO HUNDRED RAND HERE THREE HUNDRED THERE", "zoom_in"],
+    ["s04", "shrugging casually trying to look unbothered, but wallet is visibly empty in back pocket, dark moody lighting, fake confidence.", "JUST A SMALL BET", "zoom_in"],
+    ["s05", "holding phone showing banking app with multiple Hollywoodbets debit orders scrolling, shocked horrified expression, dramatic close-up.", "CHECK YOUR BANK STATEMENT", "zoom_in"],
+    ["s06", "money flying out of his hands into a dark void, one thousand five hundred rand dissolving into nothing, devastated face.", "ONE THOUSAND FIVE HUNDRED RAND A MONTH GONE", "zoom_in"],
+    ["s07", "standing small beneath giant burning number in the sky, money raining down like ash around him, dark apocalyptic scene.", "EIGHTEEN THOUSAND RAND A YEAR", "zoom_in"],
+    ["s08", "standing at casino roulette table, house side massive and glowing, player side tiny and shrinking, mathematical inevitability, dark.", "THE HOUSE WINS NINETY PERCENT", "zoom_in"],
+    ["s09", "looking around at friends all staring at phones betting, none smiling, all broke, dark moody group scene.", "NEVER MET A RICH GAMBLER", "zoom_in"],
+    ["s10", "warm golden shift, looking at savings account on phone showing hundred thousand rand, hopeful expression, morning sunlight breaking through.", "OVER A HUNDRED THOUSAND IN FIVE YEARS", "zoom_in"],
+    ["s11", "back to dark, hunched over phone at 2AM, refreshing betting app compulsively, exhausted bloodshot eyes, phone glow on tired face, trapped.", "REFRESHING THE APP AT TWO AM", "zoom_in"],
+    ["s12", "standing tall in warm golden morning light, phone showing deleted app, peaceful confident smile, sunrise behind him, free.", "THE ONLY BET WORTH MAKING IS ON YOURSELF", "zoom_in"]
+  ],
+  "description": "hollywoodbets made nine billion rand last year. most of it from people earning less than 15k a month. that's your money. #money #southafrica #budgeting #rands #finance #moneytok #betting #hollywoodbets #gambling #broke #savemoney"
+}
