@@ -10,7 +10,8 @@
     ["s07", "You watched two movies last month."],
     ["s08", "That's a hundred and fifty rand per movie."],
     ["s09", "Your grandmother watched SABC for free."],
-    ["s10", "And she was happier than you."]
+    ["s10", "And she was happier than you."],
+    ["s11", "Cancel the ones you don't use. Watch a free movie tonight. Your wallet will thank you."]
   ],
   "scenes": [
     ["s01", "extreme close-up confused face looking at phone screen, bank app notifications, dark dramatic lighting.", "YOU'RE PAYING FOR THINGS YOU DON'T EVEN USE", "zoom_in"],
@@ -22,7 +23,8 @@
     ["s07", "holding up two fingers looking embarrassed, TV remote in other hand, dark cinematic lighting.", "YOU WATCHED TWO MOVIES LAST MONTH", "zoom_in"],
     ["s08", "holding movie ticket with R150 price tag, jaw dropped, dark dramatic scene.", "THAT'S A HUNDRED AND FIFTY RAND PER MOVIE", "pan_down"],
     ["s09", "elderly South African woman sitting happily in front of old TV with rabbit ears antenna, warm golden nostalgic glow.", "YOUR GRANDMOTHER WATCHED SABC FOR FREE", "pan_up"],
-    ["s10", "same ouma smiling warmly at camera, peaceful, golden light, while modern person looks stressed in dark background split screen.", "AND SHE WAS HAPPIER THAN YOU", "zoom_in"]
+    ["s10", "same elderly woman smiling warmly at camera, peaceful, golden light, while modern person looks stressed in dark background split screen.", "AND SHE WAS HAPPIER THAN YOU", "zoom_in"],
+    ["s11", "same character sitting on couch smiling, phone in hand cancelling subscriptions, TV showing SABC movie, warm golden cozy lighting, happy relaxed expression.", "CANCEL THE ONES YOU DON'T USE WATCH A FREE MOVIE TONIGHT YOUR WALLET WILL THANK YOU", "pan_up"]
   ],
   "description": "your subscriptions are robbing you blind. check your bank statement. #money #southafrica #budgeting #rands #finance #moneytok #netflix #subscriptions #broke #savemoney"
 }
