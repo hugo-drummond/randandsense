@@ -17,7 +17,7 @@
   ],
   "scenes": [
     ["s01", "extreme close-up of young Black South African man looking directly at camera with knowing expression, dark dramatic lighting, one eyebrow slightly raised.", "THE ONE THING THAT MAKES YOU LOOK RICH", "zoom_in"],
-    ["s02", "pulls back to reveal him standing next to a shiny black BMW in a dark parking lot, arms folded, car gleaming under streetlight.", "YOUR CAR", "pan_down"],
+    ["s02", "pulls back to reveal him standing next to a shiny black BMW in a dark parking lot, arms folded, car gleaming under streetlight.", "YOUR CAR", "zoom_in"],
     ["s03", "close-up of hand swiping dismiss on phone notification showing debit order, worried expression, dark dramatic lighting.", "FIVE THOUSAND RAND GONE", "zoom_in"],
     ["s04", "character holding insurance envelope looking stressed, car accident wreckage reflected in window behind him, dark moody.", "ONE THOUSAND TWO HUNDRED GONE", "pan_up"],
     ["s05", "standing at petrol pump at night, watching the fuel price counter climbing fast, frustrated clenched jaw, neon lights.", "TWO THOUSAND GONE", "zoom_in"],
@@ -25,7 +25,7 @@
     ["s07", "nine thousand rand in cash fanning out and flying away from his open hands, wind blowing it into darkness, devastated face.", "NINE THOUSAND RAND EVERY SINGLE MONTH", "zoom_in"],
     ["s08", "character standing small beneath massive dark storm cloud raining money like ash, apocalyptic dark red sky, devastated.", "ONE HUNDRED AND EIGHT THOUSAND RAND A YEAR", "pan_up"],
     ["s09", "watching his car physically shrinking and fading in a parking lot at night, car dissolving like a ghost, shock on face.", "IT LOST THIRTY THOUSAND RAND IN VALUE", "zoom_in"],
-    ["s10", "sitting alone at kitchen table at night, head in one hand, calculator in the other, car visible through dark window.", "BLEEDING NINE THOUSAND A MONTH", "pan_down"],
+    ["s10", "sitting alone at kitchen table at night, head in one hand, calculator in the other, car visible through dark window.", "BLEEDING NINE THOUSAND A MONTH", "zoom_in"],
     ["s11", "standing triumphant on rooftop overlooking golden city at sunset, arms spread wide, warm golden glow, victorious.", "OVER TWO MILLION RAND", "zoom_in"],
     ["s12", "sitting in BMW stuck in gridlock traffic, close-up of German badge on steering wheel, face reflected looking tired and trapped.", "THE GERMAN BADGE ON THE STEERING WHEEL", "pan_up"],
     ["s13", "extreme close-up looking directly at camera, single tear, German car key dangling from finger, dark background fading to black.", "THAT BADGE COST YOU EVERYTHING", "zoom_in"]
