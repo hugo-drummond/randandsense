@@ -1,0 +1,36 @@
+{
+  "title": "That Store Account Is Robbing You",
+  "script": [
+    ["s01", "Did you know, clothing stores in South Africa charge higher interest than most banks. And you signed up when you were eighteen."],
+    ["s02", "That Edgars card. That Mr Price account. That Woolworths store card."],
+    ["s03", "They offered it to you at the till like it was a favour."],
+    ["s04", "The interest rate? Twenty one percent."],
+    ["s05", "Your bank charges you ten. They charge you twenty one."],
+    ["s06", "You bought a jacket for eight hundred rand on account."],
+    ["s07", "By the time you've paid it off, that jacket cost you twelve hundred."],
+    ["s08", "Four hundred rand in interest. For a jacket."],
+    ["s09", "And you didn't buy one thing. You bought five."],
+    ["s10", "Now you owe four thousand rand to a clothing store."],
+    ["s11", "Minimum payment? Two hundred rand a month. For the next three years."],
+    ["s12", "You'll pay seven thousand two hundred for four thousand worth of clothes."],
+    ["s13", "Three thousand rand profit. For them. Not for you."],
+    ["s14", "Close the account. Pay cash. If you can't afford it today, you can't afford it."]
+  ],
+  "scenes": [
+    ["s01", "young Black South African man at a clothing store checkout counter, a cashier is smiling at him holding out a store card application form, he looks unsure, mall lighting.", "CLOTHING STORES CHARGE HIGHER INTEREST THAN BANKS", "zoom_in"],
+    ["s02", "three store cards fanned out in his hand like playing cards, each one glowing red like a warning, dark dramatic lighting.", "EDGARS MR PRICE WOOLWORTHS", "zoom_in"],
+    ["s03", "flashback scene at a till, smiling cashier handing him a card like a gift, bright friendly mall lighting, but shadows creeping in from edges.", "OFFERED IT LIKE A FAVOUR", "zoom_in"],
+    ["s04", "giant red number twenty one percent looming over him, he looks tiny beneath it, dark ominous background.", "TWENTY ONE PERCENT", "zoom_in"],
+    ["s05", "split comparison, left side small calm ten percent in green, right side massive aggressive twenty one percent in red, him in the middle looking shocked.", "YOUR BANK CHARGES TEN THEY CHARGE TWENTY ONE", "zoom_in"],
+    ["s06", "holding up a nice jacket proudly in a store, price tag dangling, happy expression, bright store lighting.", "JACKET FOR EIGHT HUNDRED RAND", "zoom_in"],
+    ["s07", "same jacket but now it's glowing red and getting more expensive, price tag growing larger, his smile fading, lighting getting darker.", "THAT JACKET COST TWELVE HUNDRED", "zoom_in"],
+    ["s08", "four hundred rand in cash burning and floating away from his hands towards the jacket, frustrated expression, dark background.", "FOUR HUNDRED RAND IN INTEREST FOR A JACKET", "zoom_in"],
+    ["s09", "surrounded by shopping bags piling up around him, each one glowing red, overwhelmed drowning in purchases, dark chaotic scene.", "YOU DIDN'T BUY ONE THING YOU BOUGHT FIVE", "zoom_in"],
+    ["s10", "standing small beneath a mountain of clothes with a giant four thousand rand debt number crushing down on him, dark heavy scene.", "OWE FOUR THOUSAND TO A CLOTHING STORE", "zoom_in"],
+    ["s11", "calendar pages flying off showing month after month after month of payments, three years flashing by, tired aging expression, dark repetitive scene.", "TWO HUNDRED A MONTH FOR THREE YEARS", "zoom_in"],
+    ["s12", "holding a receipt that stretches from his hands down to the floor, seven thousand two hundred at the bottom, jaw dropped, dark dramatic.", "SEVEN THOUSAND TWO HUNDRED FOR FOUR THOUSAND OF CLOTHES", "zoom_in"],
+    ["s13", "clothing store building glowing gold and getting richer while he stands outside getting poorer, money flowing from him into the store, dark contrast.", "THREE THOUSAND PROFIT FOR THEM NOT YOU", "zoom_in"],
+    ["s14", "standing tall in warm golden light, cutting a store card in half with scissors, confident smile, free, morning sunlight.", "CLOSE THE ACCOUNT PAY CASH", "zoom_in"]
+  ],
+  "description": "that store account they gave you at 18 is still robbing you. do the math. #money #southafrica #budgeting #rands #finance #moneytok #edgars #mrprice #woolworths #storecard #credit #debt #broke #savemoney"
+}
