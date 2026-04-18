@@ -1,0 +1,34 @@
+{
+  "title": "Your Drip Is Draining Your Account",
+  "script": [
+    ["s01", "Did you know, you spent more on sneakers last year than you put into savings."],
+    ["s02", "Those Jordans. Three thousand five hundred rand."],
+    ["s03", "That Nike tech fleece. Two thousand rand."],
+    ["s04", "The cap. The socks. The bag. Another thousand."],
+    ["s05", "You dropped six thousand five hundred rand to look good for one weekend."],
+    ["s06", "By Monday those Jordans are already worth half."],
+    ["s07", "You can't resell drip. But you can resell investments."],
+    ["s08", "Six thousand five hundred rand. Four times a year. That's twenty six thousand."],
+    ["s09", "Twenty six thousand a year on clothes that'll be out of style in six months."],
+    ["s10", "That same twenty six thousand invested every year."],
+    ["s11", "After five years, over one hundred and seventy thousand rand."],
+    ["s12", "But you needed the new colourway."],
+    ["s13", "Dress simple. Stack money. Real flex is a fat bank account, not a fat shoebox."]
+  ],
+  "scenes": [
+    ["s01", "young Black South African man looking at his wardrobe full of expensive sneakers and streetwear, proud smile, but wallet on dresser is empty, dark bedroom.", "MORE ON SNEAKERS THAN SAVINGS", "zoom_in"],
+    ["s02", "holding up a pair of Jordans proudly, box open, sneakers gleaming, excited expression, dark dramatic sneaker reveal lighting.", "JORDANS THREE THOUSAND FIVE HUNDRED", "zoom_in"],
+    ["s03", "wearing a fresh Nike tech fleece hoodie looking at himself in mirror, posing, satisfied, dark bedroom mirror scene.", "NIKE TECH FLEECE TWO THOUSAND", "zoom_in"],
+    ["s04", "accessories piling up on dresser, cap sunglasses bag socks, each one adding to the pile, money flying away with each item.", "THE CAP THE SOCKS THE BAG", "zoom_in"],
+    ["s05", "strutting down the street in full outfit looking fresh, but transparent wallet showing zero balance, dark street scene with flash.", "SIX THOUSAND FIVE HUNDRED FOR ONE WEEKEND", "zoom_in"],
+    ["s06", "same Jordans but now scuffed and dirty on Monday morning, value visually halving, depressing dark lighting, reality hitting.", "BY MONDAY WORTH HALF", "zoom_in"],
+    ["s07", "trying to sell used sneakers online but no buyers, phone showing zero offers, frustrated, pile of worn clothes behind him, dark room.", "CAN'T RESELL DRIP", "zoom_in"],
+    ["s08", "four shopping sprees flashing by like seasons, spring summer autumn winter, money disappearing each time, dark montage feel.", "SIX THOUSAND FIVE HUNDRED FOUR TIMES A YEAR", "zoom_in"],
+    ["s09", "standing in closet full of last season clothes now looking outdated and dusty, trends already moved on, dark disappointed scene.", "OUT OF STYLE IN SIX MONTHS", "zoom_in"],
+    ["s10", "warm golden shift, looking at investment portfolio on phone, serious but hopeful, clean simple outfit, golden light.", "TWENTY SIX THOUSAND INVESTED EVERY YEAR", "zoom_in"],
+    ["s11", "standing tall on city rooftop, one hundred seventy thousand glowing warmly, arms crossed confidently, golden sunset, simple clean clothes.", "OVER ONE HUNDRED AND SEVENTY THOUSAND", "zoom_in"],
+    ["s12", "back to dark, staring at phone showing new sneaker drop notification, tempted, dark moody bedroom, hand reaching for wallet.", "BUT YOU NEEDED THE NEW COLOURWAY", "zoom_in"],
+    ["s13", "walking confidently in simple clean outfit, phone showing fat bank balance, genuine peaceful smile, warm golden street, truly wealthy.", "REAL FLEX IS A FAT BANK ACCOUNT", "zoom_in"]
+  ],
+  "description": "you spent more on sneakers than savings last year. let that sink in. #money #southafrica #budgeting #rands #finance #moneytok #sneakers #jordans #nike #drip #fashion #broke #savemoney #investing"
+}

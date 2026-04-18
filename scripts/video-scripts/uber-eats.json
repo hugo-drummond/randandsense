@@ -1,0 +1,34 @@
+{
+  "title": "Uber Eats Is Eating Your Money",
+  "script": [
+    ["s01", "Did you know, that Uber Eats order you placed last night cost you three times what the meal is worth."],
+    ["s02", "A hundred rand meal at the restaurant."],
+    ["s03", "On Uber Eats? One hundred and eighty rand."],
+    ["s04", "Service fee. Delivery fee. Surge pricing. Small order fee."],
+    ["s05", "You order three times a week."],
+    ["s06", "That's five hundred and forty rand a week on delivery."],
+    ["s07", "Two thousand one hundred and sixty rand a month."],
+    ["s08", "Twenty five thousand rand a year. On food you could have cooked for a third of the price."],
+    ["s09", "A home cooked meal costs you thirty rand. You paid one eighty for the same thing in a box."],
+    ["s10", "You're paying a hundred and fifty rand for someone to drive it to your door."],
+    ["s11", "That twenty five thousand invested makes you over a hundred and sixty thousand in five years."],
+    ["s12", "But you were too lazy to boil water."],
+    ["s13", "Cook your own food. Your wallet is begging you."]
+  ],
+  "scenes": [
+    ["s01", "young Black South African man lying on couch at night, phone in hand with food delivery app open, finger about to press order, lazy comfortable dark room.", "THAT UBER EATS ORDER COST THREE TIMES MORE", "zoom_in"],
+    ["s02", "sitting at a restaurant table with a nice plate of food in front of him, reasonable price, warm restaurant lighting, happy.", "HUNDRED RAND MEAL AT THE RESTAURANT", "zoom_in"],
+    ["s03", "same meal but now in a delivery container on his couch, looking way less appetizing, phone showing inflated price, dark room.", "ON UBER EATS ONE HUNDRED AND EIGHTY", "zoom_in"],
+    ["s04", "phone screen showing bill with fees stacking up one after another, each fee adding more, his expression getting more frustrated with each one.", "SERVICE FEE DELIVERY FEE SURGE PRICING", "zoom_in"],
+    ["s05", "three delivery bags piling up during the week, Monday Tuesday Wednesday, couch getting messier, dark room with takeaway containers.", "THREE TIMES A WEEK", "zoom_in"],
+    ["s06", "money flying out of his phone screen every time he taps order, five hundred rand dissolving, repetitive cycle, dark.", "FIVE HUNDRED AND FORTY RAND A WEEK", "zoom_in"],
+    ["s07", "surrounded by a mountain of delivery bags and containers, drowning in takeaway packaging, overwhelmed, dark dramatic.", "TWO THOUSAND ONE HUNDRED AND SIXTY A MONTH", "zoom_in"],
+    ["s08", "standing beneath giant burning number in apocalyptic sky, delivery bags raining from above instead of money, dark devastating scene.", "TWENTY FIVE THOUSAND RAND A YEAR", "zoom_in"],
+    ["s09", "split scene: left side shows beautiful home cooked meal on a plate, right side shows sad squashed delivery food in container, price comparison visual.", "HOME COOKED THIRTY RAND DELIVERY ONE EIGHTY", "zoom_in"],
+    ["s10", "watching a delivery driver ride away with his money strapped to the back of the scooter, standing at his door empty handed, dark street.", "PAYING A HUNDRED AND FIFTY FOR SOMEONE TO DRIVE IT", "zoom_in"],
+    ["s11", "warm golden shift, looking at investment app showing hundred sixty thousand, excited smile, kitchen behind him with pots on stove, golden morning light.", "OVER A HUNDRED AND SIXTY THOUSAND IN FIVE YEARS", "zoom_in"],
+    ["s12", "back to dark, lying on couch staring at ceiling, empty delivery containers around him, pot of water on stove untouched, lazy shame, dark room.", "TOO LAZY TO BOIL WATER", "zoom_in"],
+    ["s13", "standing in kitchen cooking proudly, steam rising from pot, big smile, warm golden evening light, healthy plate of food ready, free and happy.", "COOK YOUR OWN FOOD YOUR WALLET IS BEGGING YOU", "zoom_in"]
+  ],
+  "description": "that uber eats order last night cost you three times what the meal is worth. do the math. #money #southafrica #budgeting #rands #finance #moneytok #ubereats #mrd #takeaway #cooking #broke #savemoney"
+}
