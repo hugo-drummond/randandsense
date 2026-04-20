@@ -1,0 +1,118 @@
+{
+  "title": "Your Work Lunch Is Stealing Your Savings",
+  "script": [
+    [
+      "s01",
+      "Did you know, buying lunch at work every day costs you more than your electricity bill."
+    ],
+    [
+      "s02",
+      "A pie and a cold drink. Forty five rand."
+    ],
+    [
+      "s03",
+      "A burger combo. Seventy five rand."
+    ],
+    [
+      "s04",
+      "Average daily lunch spend. Sixty rand."
+    ],
+    [
+      "s05",
+      "Five days a week. Three hundred rand."
+    ],
+    [
+      "s06",
+      "One thousand two hundred a month. Fourteen thousand four hundred a year. On lunch."
+    ],
+    [
+      "s07",
+      "A lunchbox from home costs fifteen rand."
+    ],
+    [
+      "s08",
+      "That's sixty rand a week. Not three hundred."
+    ],
+    [
+      "s09",
+      "You save nine hundred and sixty rand a month by packing your own."
+    ],
+    [
+      "s10",
+      "Eleven thousand five hundred a year. Just from making a sandwich."
+    ],
+    [
+      "s11",
+      "That's not sacrifice. That's strategy. Pack your lunch. Stack your money."
+    ]
+  ],
+  "scenes": [
+    [
+      "s01",
+      "young Black South African man at work cafeteria ordering lunch, wallet getting thinner, dark office lunch scene.",
+      "",
+      "zoom_in"
+    ],
+    [
+      "s02",
+      "holding a pie and cold drink, forty five rand for this, dark quick meal.",
+      "",
+      "zoom_in"
+    ],
+    [
+      "s03",
+      "burger combo on tray, seventy five rand, dark fast food scene.",
+      "",
+      "zoom_in"
+    ],
+    [
+      "s04",
+      "daily lunch averaging sixty rand, dark consistent daily spend.",
+      "",
+      "zoom_in"
+    ],
+    [
+      "s05",
+      "five lunches lined up Monday to Friday, three hundred a week disappearing, dark repetitive.",
+      "",
+      "zoom_in"
+    ],
+    [
+      "s06",
+      "fourteen thousand four hundred yearly total, dark shocking annual reveal.",
+      "",
+      "zoom_in"
+    ],
+    [
+      "s07",
+      "homemade lunchbox showing healthy meal, fifteen rand total cost, warm practical home kitchen.",
+      "",
+      "zoom_in"
+    ],
+    [
+      "s08",
+      "sixty vs three hundred weekly comparison, massive difference, warm clear comparison.",
+      "",
+      "zoom_in"
+    ],
+    [
+      "s09",
+      "nine hundred sixty saved every month just from packing lunch, warm growing savings.",
+      "",
+      "zoom_in"
+    ],
+    [
+      "s10",
+      "eleven thousand five hundred yearly savings from a simple habit change, warm golden.",
+      "",
+      "zoom_in"
+    ],
+    [
+      "s11",
+      "packing lunch proudly at home, phone showing growing savings, warm golden morning kitchen.",
+      "",
+      "zoom_in"
+    ]
+  ],
+  "description": "buying lunch at work costs R14,400 a year. packing from home costs R3,120. that's R11k saved from making a sandwich. #money #southafrica #budgeting #rands #finance #moneytok #lunch #food #work #broke #savemoney"
+}

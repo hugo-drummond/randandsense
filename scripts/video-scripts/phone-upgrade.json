@@ -1,0 +1,128 @@
+{
+  "title": "Stop Upgrading Your Phone Every Year",
+  "script": [
+    [
+      "s01",
+      "Did you know, you've spent more on phone contracts than most people spend on a used car."
+    ],
+    [
+      "s02",
+      "New iPhone. Contract price. One thousand two hundred rand a month."
+    ],
+    [
+      "s03",
+      "Over twenty four months, that's twenty eight thousand eight hundred rand."
+    ],
+    [
+      "s04",
+      "The phone costs sixteen thousand cash."
+    ],
+    [
+      "s05",
+      "You paid twelve thousand eight hundred rand extra. For the privilege of paying monthly."
+    ],
+    [
+      "s06",
+      "And in two years you'll do it again. Because the new one has a better camera."
+    ],
+    [
+      "s07",
+      "Four contracts over eight years. A hundred and fifteen thousand rand. On phones."
+    ],
+    [
+      "s08",
+      "Your phone from two years ago still works perfectly fine."
+    ],
+    [
+      "s09",
+      "That twelve thousand eight hundred you overpaid. Invested every two years."
+    ],
+    [
+      "s10",
+      "After eight years, over seventy thousand rand."
+    ],
+    [
+      "s11",
+      "But you needed the new colour."
+    ],
+    [
+      "s12",
+      "Buy a phone you can afford outright. The flex isn't the phone. It's the bank balance."
+    ]
+  ],
+  "scenes": [
+    [
+      "s01",
+      "young Black South African man unboxing a new phone excitedly, box gleaming, dark dramatic product reveal lighting.",
+      "",
+      "zoom_in"
+    ],
+    [
+      "s02",
+      "phone contract document showing twelve hundred a month, small print everywhere, dark ominous paperwork.",
+      "",
+      "zoom_in"
+    ],
+    [
+      "s03",
+      "twenty eight thousand eight hundred glowing red above the phone, the true cost revealed, shocked expression, dark.",
+      "",
+      "zoom_in"
+    ],
+    [
+      "s04",
+      "same phone with cash price tag of sixteen thousand next to it, much smaller number, comparison moment.",
+      "",
+      "zoom_in"
+    ],
+    [
+      "s05",
+      "twelve thousand eight hundred rand burning away into smoke, pure waste, frustrated expression, dark background.",
+      "",
+      "zoom_in"
+    ],
+    [
+      "s06",
+      "lineup of slightly different phones, each one barely changed from the last, marketing hype, dark repetitive scene.",
+      "",
+      "zoom_in"
+    ],
+    [
+      "s07",
+      "four phones stacked representing eight years, a hundred fifteen thousand in total, massive waste, dark devastating.",
+      "",
+      "zoom_in"
+    ],
+    [
+      "s08",
+      "holding his current phone that still works great, practical moment, warm neutral lighting.",
+      "",
+      "zoom_in"
+    ],
+    [
+      "s09",
+      "warm golden shift, investment growing from the money saved, hopeful expression, golden light.",
+      "",
+      "zoom_in"
+    ],
+    [
+      "s10",
+      "seventy thousand glowing warmly, eight years of smart choices paying off, confident, golden scene.",
+      "",
+      "zoom_in"
+    ],
+    [
+      "s11",
+      "back to dark, staring at two identical-looking phones in different colours, absurd, dark humorous.",
+      "",
+      "zoom_in"
+    ],
+    [
+      "s12",
+      "walking confidently with modest phone, fat bank balance on screen, genuine smile, warm golden street.",
+      "",
+      "zoom_in"
+    ]
+  ],
+  "description": "you've spent more on phone contracts than a used car. the flex isn't the phone. it's the bank balance. #money #southafrica #budgeting #rands #finance #moneytok #iphone #contract #upgrade #broke #savemoney"
+}

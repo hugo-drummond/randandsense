@@ -1,34 +1,128 @@
 {
-  "title": "Funeral Policies Are A Scam",
+  "title": "Funeral Policies Are A Trap",
   "script": [
-    ["s01", "Funeral policies are a scam."],
-    ["s02", "I said what I said."],
-    ["s03", "You pay 200 rand every month."],
-    ["s04", "For 30 years."],
-    ["s05", "That's 72,000 rand."],
-    ["s06", "Your payout? 50,000."],
-    ["s07", "You paid more than you get back."],
-    ["s08", "The insurance company wins. Every time."],
-    ["s09", "Now imagine. That same 200 rand. In a Satrix Top 40 ETF."],
-    ["s10", "At 10% a year. For 30 years."],
-    ["s11", "450,000 rand."],
-    ["s12", "Exposed."],
-    ["s13", "For your free budget tracker, click the link in bio."]
+    [
+      "s01",
+      "Did you know, South Africans spend more on funeral policies than they do on retirement savings."
+    ],
+    [
+      "s02",
+      "You're paying three hundred rand a month for a funeral policy."
+    ],
+    [
+      "s03",
+      "That's three thousand six hundred a year."
+    ],
+    [
+      "s04",
+      "Over thirty years, that's a hundred and eight thousand rand."
+    ],
+    [
+      "s05",
+      "For a funeral that costs twenty thousand."
+    ],
+    [
+      "s06",
+      "You paid five times more than the payout."
+    ],
+    [
+      "s07",
+      "And if you miss one payment, they cancel the whole thing."
+    ],
+    [
+      "s08",
+      "Thirty years of payments. Gone. Because you missed one month."
+    ],
+    [
+      "s09",
+      "That same three hundred in a savings account gives you over two hundred thousand in thirty years."
+    ],
+    [
+      "s10",
+      "More than enough for ten funerals."
+    ],
+    [
+      "s11",
+      "But the insurance company needs a new office building."
+    ],
+    [
+      "s12",
+      "Save your own money. Stop making insurance companies rich."
+    ]
   ],
   "scenes": [
-    ["s01", "arms crossed, looking directly at viewer with accusatory expression. Dark office with funeral policy documents on desk. Dramatic side lighting.", "FUNERAL POLICIES ARE A SCAM", "zoom_in"],
-    ["s02", "close-up face, defiant expression, slight smirk, one eyebrow raised. Dark background with warm amber rim light.", "I SAID WHAT I SAID", "pan_up"],
-    ["s03", "reluctantly handing over money to an insurance agent in a suit behind a desk. Dark oppressive office.", "YOU PAY 200 RAND EVERY MONTH", "pan_down"],
-    ["s04", "aging montage, young on left aging to middle-aged on right, same desk, same payment. Calendar pages scattered.", "FOR 30 YEARS", "zoom_in"],
-    ["s05", "standing next to a massive tower of stacked rand notes reaching the ceiling. Dramatic spotlight.", "THAT'S 72,000 RAND", "pan_up"],
-    ["s06", "holding a tiny envelope, looking at it with disgust. Pathetically small compared to huge pile he paid.", "YOUR PAYOUT? 50,000", "zoom_in"],
-    ["s07", "split composition. Left: huge pile of money flowing OUT. Right: tiny amount coming back. Scales tipped.", "YOU PAID MORE THAN YOU GET BACK", "pan_down"],
-    ["s08", "fat cat insurance executive in expensive suit, luxurious dark office, counting money, gold watch.", "THE INSURANCE COMPANY WINS EVERY TIME", "zoom_in"],
-    ["s09", "sitting at home on laptop, investment app open, warm home setting, determined expression.", "NOW IMAGINE SAME 200 RAND IN A SATRIX TOP 40 ETF", "pan_up"],
-    ["s10", "stock market graph curving dramatically upward. Watching on big screen, satisfied smile.", "AT 10% A YEAR FOR 30 YEARS", "zoom_in"],
-    ["s11", "standing in front of mansion and luxury car, golden sunset. Dream realized.", "450,000 RAND", "pan_up"],
-    ["s12", "dropping a microphone, confident walk-away pose, dramatic lighting from behind.", "EXPOSED", "zoom_in"],
-    ["s13", "smiling warmly, pointing at viewer, teal glow behind. Inviting, trustworthy.", "FREE BUDGET TRACKER LINK IN BIO", "pan_down"]
+    [
+      "s01",
+      "young Black South African man at a funeral, looking solemn, dark overcast cemetery scene, mourners in background.",
+      "",
+      "zoom_in"
+    ],
+    [
+      "s02",
+      "looking at phone showing monthly debit order for funeral policy, concerned expression, dark room.",
+      "",
+      "zoom_in"
+    ],
+    [
+      "s03",
+      "money stacking up and flying away, three thousand six hundred dissolving, dark background.",
+      "",
+      "zoom_in"
+    ],
+    [
+      "s04",
+      "standing beneath enormous pile of money representing a hundred and eight thousand rand, overwhelmed, dark dramatic.",
+      "",
+      "zoom_in"
+    ],
+    [
+      "s05",
+      "small modest funeral setup compared to the giant pile of money paid, stark contrast, dark scene.",
+      "",
+      "zoom_in"
+    ],
+    [
+      "s06",
+      "five identical piles of money but only one small coffin, the math doesn't add up, shocked expression.",
+      "",
+      "zoom_in"
+    ],
+    [
+      "s07",
+      "phone showing POLICY CANCELLED notification, hands trembling, devastated expression, dark red alert.",
+      "",
+      "zoom_in"
+    ],
+    [
+      "s08",
+      "thirty calendar years crumbling to dust, everything he paid vanishing, alone in darkness, destroyed.",
+      "",
+      "zoom_in"
+    ],
+    [
+      "s09",
+      "warm golden shift, savings account growing on phone screen, hopeful expression, morning light.",
+      "",
+      "zoom_in"
+    ],
+    [
+      "s10",
+      "standing confidently with golden safety net beneath him, protected by his own savings, warm glow.",
+      "",
+      "zoom_in"
+    ],
+    [
+      "s11",
+      "insurance company glass skyscraper towering over tiny people below, dark corporate greed scene.",
+      "",
+      "zoom_in"
+    ],
+    [
+      "s12",
+      "walking away from insurance office, pocketing his money, confident smile, warm golden sunset.",
+      "",
+      "zoom_in"
+    ]
   ],
-  "description": "funeral policies = scam. 200 rand a month for 30 years = 72,000. your payout? 50,000. same money in an ETF = 450,000 rand. free budget tracker at randandcents.co.za #money #southafrica #funeralpolicy #investing #finance #rands #exposed #moneytok #budgeting"
+  "description": "south africans spend more on funeral policies than retirement. the math doesn't add up. #money #southafrica #budgeting #rands #finance #moneytok #funeral #insurance #broke #savemoney"
 }

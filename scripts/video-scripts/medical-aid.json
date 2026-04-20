@@ -1,0 +1,118 @@
+{
+  "title": "You're Paying For Medical Aid You Can't Use",
+  "script": [
+    [
+      "s01",
+      "Did you know, most South Africans on medical aid can't actually afford to use it."
+    ],
+    [
+      "s02",
+      "You pay three thousand rand a month for medical aid."
+    ],
+    [
+      "s03",
+      "Then you need a specialist. Co-payment. Eight hundred rand."
+    ],
+    [
+      "s04",
+      "Medicine. Medical aid doesn't cover it. Four hundred rand."
+    ],
+    [
+      "s05",
+      "Dentist. Only covered once a year. The rest is cash."
+    ],
+    [
+      "s06",
+      "You're paying thirty six thousand a year for insurance. Then still paying out of pocket."
+    ],
+    [
+      "s07",
+      "Most young healthy people use medical aid once or twice a year."
+    ],
+    [
+      "s08",
+      "That's eighteen thousand rand per doctor visit."
+    ],
+    [
+      "s09",
+      "A hospital plan costs half the price and covers the big stuff."
+    ],
+    [
+      "s10",
+      "Save the difference in a medical savings account."
+    ],
+    [
+      "s11",
+      "Pay cash for the small stuff. Insure for the emergencies. That's smart money."
+    ]
+  ],
+  "scenes": [
+    [
+      "s01",
+      "young Black South African man at doctor waiting room looking at medical aid card and bill, confused, dark clinic.",
+      "",
+      "zoom_in"
+    ],
+    [
+      "s02",
+      "three thousand monthly debit showing on phone, expensive health insurance, dark worried face.",
+      "",
+      "zoom_in"
+    ],
+    [
+      "s03",
+      "at specialist, co-payment of eight hundred on top of medical aid, double paying, dark frustrating.",
+      "",
+      "zoom_in"
+    ],
+    [
+      "s04",
+      "at pharmacy, medical aid doesn't cover medication, paying four hundred cash, dark disappointing.",
+      "",
+      "zoom_in"
+    ],
+    [
+      "s05",
+      "at dentist, told only one visit covered per year, rest is cash, dark revelation.",
+      "",
+      "zoom_in"
+    ],
+    [
+      "s06",
+      "thirty six thousand a year plus all the out of pocket expenses, double drain, dark overwhelming.",
+      "",
+      "zoom_in"
+    ],
+    [
+      "s07",
+      "healthy young person visiting doctor only twice a year, barely using the membership, dark waste.",
+      "",
+      "zoom_in"
+    ],
+    [
+      "s08",
+      "eighteen thousand per visit when calculated out, absurdly expensive, dark mathematical.",
+      "",
+      "zoom_in"
+    ],
+    [
+      "s09",
+      "hospital plan card showing half the monthly cost, same emergency cover, warm practical.",
+      "",
+      "zoom_in"
+    ],
+    [
+      "s10",
+      "medical savings account growing alongside hospital plan, smart health finance, warm golden.",
+      "",
+      "zoom_in"
+    ],
+    [
+      "s11",
+      "confidently managing health spending, paying cash for small visits, insured for emergencies, warm golden.",
+      "",
+      "zoom_in"
+    ]
+  ],
+  "description": "you pay R36k a year for medical aid then still pay out of pocket. there's a smarter way. #money #southafrica #budgeting #rands #finance #moneytok #medicalaid #health #insurance #broke #savemoney"
+}

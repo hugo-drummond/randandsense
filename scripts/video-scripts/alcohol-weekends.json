@@ -1,0 +1,128 @@
+{
+  "title": "Your Weekends Are Keeping You Broke",
+  "script": [
+    [
+      "s01",
+      "Did you know, you spend more on weekend drinks than you put into your retirement."
+    ],
+    [
+      "s02",
+      "Friday night. Pre-drinks. Two hundred rand on a bottle."
+    ],
+    [
+      "s03",
+      "The club. Three hundred rand on drinks and entry."
+    ],
+    [
+      "s04",
+      "Uber home. A hundred and fifty rand."
+    ],
+    [
+      "s05",
+      "Saturday braai. Another two hundred on drinks."
+    ],
+    [
+      "s06",
+      "That's eight hundred and fifty rand. Every single weekend."
+    ],
+    [
+      "s07",
+      "Three thousand four hundred a month. On alcohol."
+    ],
+    [
+      "s08",
+      "Forty thousand rand a year. Just to forget your problems for a few hours."
+    ],
+    [
+      "s09",
+      "Those problems are still there on Monday. Plus you're forty thousand poorer."
+    ],
+    [
+      "s10",
+      "That same forty thousand invested makes you over three hundred thousand in five years."
+    ],
+    [
+      "s11",
+      "But you needed that one more round."
+    ],
+    [
+      "s12",
+      "Your future self is begging you to stay home this Friday."
+    ]
+  ],
+  "scenes": [
+    [
+      "s01",
+      "young Black South African man at a club holding a drink, neon lights, loud dark nightlife scene, money flying out of his wallet.",
+      "",
+      "zoom_in"
+    ],
+    [
+      "s02",
+      "pouring drinks at home before going out, bottle on counter, friends around, dark pregame scene.",
+      "",
+      "zoom_in"
+    ],
+    [
+      "s03",
+      "at club bar handing over cash for drinks, dark neon lighting, prices are high, money disappearing fast.",
+      "",
+      "zoom_in"
+    ],
+    [
+      "s04",
+      "standing outside club at 2am waiting for Uber, phone showing surge pricing, tired dark street scene.",
+      "",
+      "zoom_in"
+    ],
+    [
+      "s05",
+      "at a braai on Saturday, cooler box full of drinks, money floating away with every sip, golden afternoon.",
+      "",
+      "zoom_in"
+    ],
+    [
+      "s06",
+      "eight hundred fifty rand crumbling to nothing by Sunday evening, every weekend the same, dark cyclical.",
+      "",
+      "zoom_in"
+    ],
+    [
+      "s07",
+      "three thousand four hundred flying out of his bank account every month, dark tornado of money, devastated.",
+      "",
+      "zoom_in"
+    ],
+    [
+      "s08",
+      "standing beneath forty thousand in burning numbers, alcohol bottles raining down, dark apocalyptic scene.",
+      "",
+      "zoom_in"
+    ],
+    [
+      "s09",
+      "Monday morning hungover at desk, same problems still there, dark office, head in hands, nothing changed.",
+      "",
+      "zoom_in"
+    ],
+    [
+      "s10",
+      "warm golden shift, three hundred thousand on investment screen, hopeful amazed expression, golden light.",
+      "",
+      "zoom_in"
+    ],
+    [
+      "s11",
+      "back to dark, hand reaching for one more drink at the bar, can't stop, dark addictive scene.",
+      "",
+      "zoom_in"
+    ],
+    [
+      "s12",
+      "relaxing at home on Friday night, phone showing growing savings, peaceful smile, warm cozy golden room.",
+      "",
+      "zoom_in"
+    ]
+  ],
+  "description": "you spend more on weekend drinks than you put into retirement. forty thousand rand a year. on alcohol. #money #southafrica #budgeting #rands #finance #moneytok #alcohol #partying #weekend #broke #savemoney"
+}

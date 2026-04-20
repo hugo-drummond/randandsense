@@ -1,0 +1,108 @@
+{
+  "title": "Your Credit Card Is Not Free Money",
+  "script": [
+    [
+      "s01",
+      "Did you know, your credit card company makes more money from you than your employer does."
+    ],
+    [
+      "s02",
+      "You swiped fifteen thousand rand last month."
+    ],
+    [
+      "s03",
+      "Minimum payment. Five hundred rand."
+    ],
+    [
+      "s04",
+      "At twenty two percent interest, that fifteen thousand takes five years to pay off."
+    ],
+    [
+      "s05",
+      "And you'll pay twenty six thousand in total."
+    ],
+    [
+      "s06",
+      "Eleven thousand rand in interest. On stuff you already forgot you bought."
+    ],
+    [
+      "s07",
+      "Every time you swipe, the bank smiles."
+    ],
+    [
+      "s08",
+      "They gave you a fifty thousand rand limit. That's not a gift. That's a trap."
+    ],
+    [
+      "s09",
+      "The limit isn't what you can afford. It's what they can charge you interest on."
+    ],
+    [
+      "s10",
+      "Cut the card. Pay cash. If it's not in your account, it's not yours."
+    ]
+  ],
+  "scenes": [
+    [
+      "s01",
+      "young Black South African man swiping credit card at a store with confident smile, card gleaming, dark retail scene.",
+      "",
+      "zoom_in"
+    ],
+    [
+      "s02",
+      "phone showing credit card statement with fifteen thousand balance, scrolling through transactions, dark worried face.",
+      "",
+      "zoom_in"
+    ],
+    [
+      "s03",
+      "tiny five hundred rand coin next to massive fifteen thousand debt mountain, hopeless comparison, dark scene.",
+      "",
+      "zoom_in"
+    ],
+    [
+      "s04",
+      "calendar pages flying showing five years passing, the debt barely shrinking, exhausting repetitive dark scene.",
+      "",
+      "zoom_in"
+    ],
+    [
+      "s05",
+      "twenty six thousand in total written in burning red above the original fifteen thousand, shocked face, dark.",
+      "",
+      "zoom_in"
+    ],
+    [
+      "s06",
+      "eleven thousand rand floating away to the bank while he holds worthless forgotten items, dark transfer scene.",
+      "",
+      "zoom_in"
+    ],
+    [
+      "s07",
+      "bank executive in suit rubbing hands together smiling while he swipes card, dark sinister corporate scene.",
+      "",
+      "zoom_in"
+    ],
+    [
+      "s08",
+      "credit limit of fifty thousand glowing like bait on a hook, him reaching for it, dark trap imagery.",
+      "",
+      "zoom_in"
+    ],
+    [
+      "s09",
+      "the credit limit transforming into chains wrapping around him, trapped by debt, dark oppressive scene.",
+      "",
+      "zoom_in"
+    ],
+    [
+      "s10",
+      "cutting credit card with scissors, cash in wallet, confident smile, warm golden freedom light.",
+      "",
+      "zoom_in"
+    ]
+  ],
+  "description": "your credit card company makes more from you than your employer. that limit isn't a gift. it's a trap. #money #southafrica #budgeting #rands #finance #moneytok #creditcard #debt #interest #broke #savemoney"
+}

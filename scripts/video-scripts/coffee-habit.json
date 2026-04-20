@@ -1,0 +1,118 @@
+{
+  "title": "Your Coffee Habit Is Expensive",
+  "script": [
+    [
+      "s01",
+      "Did you know, that daily Vida coffee is costing you more than your medical aid."
+    ],
+    [
+      "s02",
+      "One coffee. Fifty five rand."
+    ],
+    [
+      "s03",
+      "Five days a week. Two hundred and seventy five rand."
+    ],
+    [
+      "s04",
+      "One thousand one hundred a month. On coffee."
+    ],
+    [
+      "s05",
+      "Thirteen thousand two hundred a year. For caffeine."
+    ],
+    [
+      "s06",
+      "A coffee machine costs eight hundred rand. Coffee pods cost five rand each."
+    ],
+    [
+      "s07",
+      "That's a hundred rand a month. Not a thousand."
+    ],
+    [
+      "s08",
+      "You save twelve thousand a year just by pressing a button at home."
+    ],
+    [
+      "s09",
+      "Twelve thousand invested makes you over eighty thousand in five years."
+    ],
+    [
+      "s10",
+      "But you needed the cup with your name spelled wrong on it."
+    ],
+    [
+      "s11",
+      "Make it at home. The only thing you're missing is the queue."
+    ]
+  ],
+  "scenes": [
+    [
+      "s01",
+      "young Black South African man at Vida e Caffe counter ordering, wallet out, dark cafe morning rush.",
+      "",
+      "zoom_in"
+    ],
+    [
+      "s02",
+      "holding takeaway coffee cup, fifty five rand floating above it, dark dramatic single item.",
+      "",
+      "zoom_in"
+    ],
+    [
+      "s03",
+      "five coffee cups lined up Monday to Friday, two hundred seventy five a week, dark repetitive.",
+      "",
+      "zoom_in"
+    ],
+    [
+      "s04",
+      "one thousand one hundred in coffee cups stacking monthly, dark overwhelming pile.",
+      "",
+      "zoom_in"
+    ],
+    [
+      "s05",
+      "thirteen thousand two hundred written above a year's worth of empty cups, dark wasteful mountain.",
+      "",
+      "zoom_in"
+    ],
+    [
+      "s06",
+      "simple coffee machine on kitchen counter, eight hundred rand one-time cost, warm practical home scene.",
+      "",
+      "zoom_in"
+    ],
+    [
+      "s07",
+      "hundred rand vs thousand rand comparison, ten times cheaper at home, bright clear comparison.",
+      "",
+      "zoom_in"
+    ],
+    [
+      "s08",
+      "twelve thousand rand saved just by pressing a button, warm satisfying home kitchen scene.",
+      "",
+      "zoom_in"
+    ],
+    [
+      "s09",
+      "warm golden shift, eighty thousand growing from coffee savings, golden investment scene.",
+      "",
+      "zoom_in"
+    ],
+    [
+      "s10",
+      "back to dark, barista writing wrong name on cup, dark humorous waste.",
+      "",
+      "zoom_in"
+    ],
+    [
+      "s11",
+      "making perfect coffee at home, peaceful morning, saving money, warm golden kitchen sunrise.",
+      "",
+      "zoom_in"
+    ]
+  ],
+  "description": "that daily vida coffee costs you R13,200 a year. a coffee machine costs R800. do the math. #money #southafrica #budgeting #rands #finance #moneytok #coffee #vida #latte #broke #savemoney"
+}

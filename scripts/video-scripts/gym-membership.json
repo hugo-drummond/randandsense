@@ -1,0 +1,118 @@
+{
+  "title": "Your Gym Membership Is A Donation",
+  "script": [
+    [
+      "s01",
+      "Did you know, eighty percent of gym memberships in South Africa go unused after February."
+    ],
+    [
+      "s02",
+      "You signed up in January. Five hundred rand a month. Felt good."
+    ],
+    [
+      "s03",
+      "You went four times in January. Three times in February. Zero since March."
+    ],
+    [
+      "s04",
+      "But the debit order keeps going. Every single month."
+    ],
+    [
+      "s05",
+      "Six thousand rand a year. For a gym you don't go to."
+    ],
+    [
+      "s06",
+      "That's a hundred and fifty rand per visit. You could have hired a personal trainer."
+    ],
+    [
+      "s07",
+      "The gym doesn't care if you show up. They're counting on you not showing up."
+    ],
+    [
+      "s08",
+      "That's their entire business model. Sell memberships to people who won't come."
+    ],
+    [
+      "s09",
+      "Cancel it. Go run outside. It's free."
+    ],
+    [
+      "s10",
+      "That six thousand a year invested makes you over forty thousand in five years."
+    ],
+    [
+      "s11",
+      "Get fit for free. Get rich with the savings."
+    ]
+  ],
+  "scenes": [
+    [
+      "s01",
+      "young Black South African man standing outside a gym looking at his membership card, dusty unused, dark scene.",
+      "",
+      "zoom_in"
+    ],
+    [
+      "s02",
+      "excited in January wearing new gym clothes, signing up at reception, bright hopeful New Year scene.",
+      "",
+      "zoom_in"
+    ],
+    [
+      "s03",
+      "calendar showing January four visits, February three, March through December all zero, dark sad progression.",
+      "",
+      "zoom_in"
+    ],
+    [
+      "s04",
+      "phone showing monthly debit order going through while he lies on couch, lazy guilt, dark room.",
+      "",
+      "zoom_in"
+    ],
+    [
+      "s05",
+      "six thousand rand flying into the gym building while he stands outside not going in, dark waste scene.",
+      "",
+      "zoom_in"
+    ],
+    [
+      "s06",
+      "a hundred fifty rand per visit calculated out, absurdly expensive per session, dark mathematical reveal.",
+      "",
+      "zoom_in"
+    ],
+    [
+      "s07",
+      "empty gym with rows of unused equipment, the gym profiting from absence, dark eerie scene.",
+      "",
+      "zoom_in"
+    ],
+    [
+      "s08",
+      "gym owner in suit counting money from unused memberships, dark corporate greed scene.",
+      "",
+      "zoom_in"
+    ],
+    [
+      "s09",
+      "running outside in a park, free, wind in face, sunshine, energetic warm golden scene.",
+      "",
+      "zoom_in"
+    ],
+    [
+      "s10",
+      "warm golden shift, forty thousand growing in savings, healthy and wealthy, golden light.",
+      "",
+      "zoom_in"
+    ],
+    [
+      "s11",
+      "jogging through beautiful park at sunrise, phone showing investments growing, fit and rich, warm golden.",
+      "",
+      "zoom_in"
+    ]
+  ],
+  "description": "eighty percent of gym memberships go unused after february. the gym is counting on you not showing up. #money #southafrica #budgeting #rands #finance #moneytok #gym #fitness #membership #broke #savemoney"
+}
