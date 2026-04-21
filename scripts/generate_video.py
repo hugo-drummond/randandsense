@@ -60,6 +60,7 @@ words=[]
 for s in segs:
     for w in s.words: words.append({'word':w.word.strip().upper(),'start':round(w.start,3),'end':round(w.end,3)})
 for w in words:
+    w['word']=w['word'].replace('$','')
     c=w['word'].rstrip('.,?!')
     if c=='RANS': w['word']=w['word'].replace('RANS','RANDS')
     if c=='RAN': w['word']=w['word'].replace('RAN','RAND')
