@@ -12,8 +12,7 @@
     ["s09", "100 rand a day from age 25. At 10% a year."],
     ["s10", "2.1 million rand by retirement."],
     ["s11", "Your parents didn't know this. But now you do."],
-    ["s12", "Break the cycle."],
-    ["s13", "For your free budget tracker, click the link in bio."]
+    ["s12", "Break the cycle."]
   ],
   "scenes": [
     ["s01", "confronting viewer, serious expression, family photos on wall behind him. Dark living room.", "YOUR PARENTS LIED TO YOU ABOUT MONEY", "zoom_in"],
@@ -27,8 +26,7 @@
     ["s09", "calculating on phone, focused, warm desk lamp. Budget notebook open.", "100 RAND A DAY FROM AGE 25 AT 10% A YEAR", "pan_down"],
     ["s10", "standing in front of mansion and luxury car, golden light, dream achieved.", "2.1 MILLION RAND BY RETIREMENT", "zoom_in"],
     ["s11", "teaching younger sibling or child about money, passing knowledge. Warm family scene.", "YOUR PARENTS DIDN'T KNOW THIS BUT NOW YOU DO", "pan_up"],
-    ["s12", "walking away from corporate building, silhouette against sunrise. Breaking free.", "BREAK THE CYCLE", "zoom_in"],
-    ["s13", "smiling warmly, pointing at viewer, teal glow behind. Inviting, trustworthy.", "FREE BUDGET TRACKER LINK IN BIO", "pan_down"]
+    ["s12", "walking away from corporate building, silhouette against sunrise. Breaking free.", "BREAK THE CYCLE", "zoom_in"]
   ],
   "description": "your parents gave you the worst financial advice. do the maths. #money #southafrica #finance #rands #moneytok #broke"
 }

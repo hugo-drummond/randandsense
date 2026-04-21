@@ -13,8 +13,7 @@
     ["s10", "You're not broke because you don't earn enough."],
     ["s11", "You're broke because you don't track where it goes."],
     ["s12", "Track one week. Just one."],
-    ["s13", "You'll be shocked."],
-    ["s14", "For your free budget tracker, click the link in bio."]
+    ["s13", "You'll be shocked."]
   ],
   "scenes": [
     ["s01", "at a trendy coffee shop counter, handing money to barista, coffee cup in hand, smiling.", "HOW YOUR MORNING COFFEE KEEPS YOU BROKE", "zoom_in"],
@@ -29,8 +28,7 @@
     ["s10", "looking in bathroom mirror, serious determined expression.", "YOU'RE NOT BROKE BECAUSE YOU DON'T EARN ENOUGH", "pan_down"],
     ["s11", "covering his eyes with both hands, not wanting to see his spending.", "YOU'RE BROKE BECAUSE YOU DON'T TRACK WHERE IT GOES", "zoom_in"],
     ["s12", "determined expression, picking up a pen and budget notebook, warm lamp light.", "TRACK ONE WEEK JUST ONE", "pan_up"],
-    ["s13", "eyes wide, jaw dropped, looking at paper, pure shock expression.", "YOU'LL BE SHOCKED", "zoom_in"],
-    ["s14", "smiling warmly, pointing at viewer, teal glow behind. Inviting, trustworthy.", "FREE BUDGET TRACKER LINK IN BIO", "pan_down"]
+    ["s13", "eyes wide, jaw dropped, looking at paper, pure shock expression.", "YOU'LL BE SHOCKED", "zoom_in"]
   ],
   "description": "your R40 coffee is keeping you broke. do the maths. #money #southafrica #budgeting #rands #finance #moneytok"
 }
