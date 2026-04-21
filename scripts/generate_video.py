@@ -159,7 +159,7 @@ with open(f'{work_dir}/cc.txt','w') as f:
     for i in range(ns):f.write(f"file '{work_dir}/clip-{i:02d}.mp4'\n")
 subprocess.run(['ffmpeg','-y','-f','concat','-safe','0','-i',f'{work_dir}/cc.txt','-c:v','libx264','-crf','18','-r','25','-movflags','+faststart',f'{work_dir}/visual.mp4'],capture_output=True,timeout=180)
 subprocess.run(['ffmpeg','-y','-i',f'{work_dir}/visual.mp4','-vf',f"ass={work_dir}/captions.ass",'-c:v','libx264','-crf','18','-r','25','-movflags','+faststart',f'{work_dir}/vc.mp4'],capture_output=True,timeout=300)
-music="/Users/hugodrummond/Desktop/Business Documents/Rands and Cents/paulyudin-cinematic-cinematic-music-513007.mp3"
+music=os.path.join(os.path.dirname(os.path.abspath(__file__)),"music.mp3")
 fs=max(vd-3,0)
 subprocess.run(['ffmpeg','-y','-i',f'{work_dir}/vc.mp4','-i',f'{work_dir}/voice.m4a','-i',music,'-filter_complex',f'[1:a]volume=1.4[voice];[2:a]volume=0.10,afade=t=in:d=0.5,afade=t=out:st={fs}:d=2[music];[voice][music]amix=inputs=2:duration=first[aout]','-map','0:v','-map','[aout]','-c:v','copy','-c:a','aac','-b:a','192k','-shortest','-movflags','+faststart',f'{work_dir}/base.mp4'],capture_output=True,timeout=180)
 subprocess.run(['ffmpeg','-y','-i',f'{work_dir}/base.mp4','-filter_complex',f'[0:v]setpts=PTS/{speed}[v];[0:a]atempo={speed}[a]','-map','[v]','-map','[a]','-c:v','libx264','-crf','18','-r','25','-c:a','aac','-b:a','192k','-ar','44100','-movflags','+faststart',f'{work_dir}/base-norm.mp4'],capture_output=True,timeout=120)
