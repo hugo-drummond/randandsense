@@ -81,14 +81,31 @@ def upload_and_schedule(page, video_path, caption, sched_dt):
     page.wait_for_timeout(4000)
     print("done")
 
-    # ── caption ──
+    # ── caption + hashtags ──
     try:
         cap = frame.wait_for_selector('[contenteditable="true"]', timeout=10000)
         cap.click()
-        # clear and type
         cap.press("Control+a")
-        cap.type(caption[:2200])
-        print(f"    caption set")
+
+        # split into plain text and hashtags
+        parts = caption.split()
+        text_parts  = [w for w in parts if not w.startswith("#")]
+        hashtags    = [w for w in parts if w.startswith("#")]
+
+        # type the plain text body first
+        if text_parts:
+            cap.type(" ".join(text_parts) + " ")
+            page.wait_for_timeout(500)
+
+        # type each hashtag one by one and select from dropdown
+        for tag in hashtags:
+            cap.type(tag)               # e.g. "#money"
+            page.wait_for_timeout(1500) # wait for dropdown
+            cap.press("Enter")          # select first suggestion
+            cap.type(" ")              # space after
+            page.wait_for_timeout(500)
+
+        print(f"    caption + {len(hashtags)} hashtags set")
     except Exception as e:
         print(f"    ⚠ caption: {e}")
 
