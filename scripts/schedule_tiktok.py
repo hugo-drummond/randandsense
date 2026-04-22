@@ -50,40 +50,76 @@ def build_schedule(unscheduled, existing_dates):
 
 # ── TikTok upload ─────────────────────────────────────────────────────────────
 
-def get_frame(page):
-    """Return upload iframe content frame, or the page itself if no iframe."""
+def find_file_input(page):
+    """Search all frames for the file input. Returns (frame, element) or (None, None)."""
+    # main page
     try:
-        iframe = page.wait_for_selector("iframe", timeout=8000)
-        return iframe.content_frame() or page
-    except PWTimeout:
-        return page
+        el = page.locator('input[type="file"]').first
+        if el.count() > 0:
+            return page, el
+    except:
+        pass
+    # all child frames
+    for frame in page.frames:
+        try:
+            el = frame.locator('input[type="file"]').first
+            if el.count() > 0:
+                return frame, el
+        except:
+            pass
+    return None, None
+
+def find_in_frames(page, selector):
+    """Return first matching locator across all frames."""
+    try:
+        el = page.locator(selector).first
+        if el.count() > 0:
+            return el
+    except:
+        pass
+    for frame in page.frames:
+        try:
+            el = frame.locator(selector).first
+            if el.count() > 0:
+                return el
+        except:
+            pass
+    return None
 
 def upload_and_schedule(page, video_path, caption, sched_dt):
     page.goto("https://www.tiktok.com/tiktok-studio/upload", wait_until="domcontentloaded", timeout=30000)
-    page.wait_for_timeout(3000)
-
-    frame = get_frame(page)
+    page.wait_for_timeout(6000)  # let iframes settle
 
     # ── upload file ──
+    frame, inp = find_file_input(page)
+    if inp is None:
+        # try clicking visible upload zone to reveal hidden input
+        try:
+            page.locator('[class*="upload"], [class*="drag"]').first.click()
+            page.wait_for_timeout(2000)
+            frame, inp = find_file_input(page)
+        except:
+            pass
+    if inp is None:
+        print(f"    ✗ file input not found across all frames")
+        return False
+
     try:
-        inp = frame.wait_for_selector('input[type="file"]', timeout=12000)
         inp.set_input_files(str(video_path))
         print("    uploading...", end=" ", flush=True)
     except Exception as e:
-        print(f"    ✗ file input not found: {e}")
+        print(f"    ✗ set_input_files: {e}")
         return False
 
-    # wait for processing (progress bar gone or upload container changes)
-    try:
-        frame.wait_for_selector('[class*="progress"]', state="hidden", timeout=120000)
-    except PWTimeout:
-        pass
-    page.wait_for_timeout(4000)
+    # wait for processing
+    page.wait_for_timeout(8000)
     print("done")
 
     # ── caption + hashtags ──
     try:
-        cap = frame.wait_for_selector('[contenteditable="true"]', timeout=10000)
+        cap = find_in_frames(page, '[contenteditable="true"]')
+        if cap is None:
+            raise Exception("caption field not found")
         cap.click()
         cap.press("Control+a")
 
@@ -111,7 +147,10 @@ def upload_and_schedule(page, video_path, caption, sched_dt):
 
     # ── schedule toggle ──
     try:
-        frame.locator('text=Schedule').first.click()
+        sched_toggle = find_in_frames(page, 'text=Schedule')
+        if sched_toggle is None:
+            raise Exception("Schedule toggle not found")
+        sched_toggle.click()
         page.wait_for_timeout(1500)
         print("    schedule toggle clicked")
     except Exception as e:
@@ -119,37 +158,35 @@ def upload_and_schedule(page, video_path, caption, sched_dt):
         return False
 
     # ── date/time ──
-    # TikTok date picker varies; try both approaches
     sched_local = sched_dt.astimezone(SAST)
-    date_str  = sched_local.strftime("%Y-%m-%d")    # fallback ISO
-    month_day = sched_local.strftime("%m/%d/%Y")    # US format
+    month_day = sched_local.strftime("%m/%d/%Y")
 
     for sel in ['input[placeholder*="date" i]', 'input[type="date"]']:
-        try:
-            el = frame.locator(sel).first
-            el.click()
-            el.fill(month_day)
-            el.press("Tab")
-            break
-        except:
-            pass
+        el = find_in_frames(page, sel)
+        if el:
+            try:
+                el.click(); el.fill(month_day); el.press("Tab")
+                break
+            except:
+                pass
 
     for sel in ['input[placeholder*="time" i]', 'input[type="time"]']:
-        try:
-            el = frame.locator(sel).first
-            el.click()
-            el.fill(sched_local.strftime("%H:%M"))
-            el.press("Tab")
-            break
-        except:
-            pass
+        el = find_in_frames(page, sel)
+        if el:
+            try:
+                el.click(); el.fill(sched_local.strftime("%H:%M")); el.press("Tab")
+                break
+            except:
+                pass
 
     page.wait_for_timeout(1000)
     print(f"    date/time: {sched_local.strftime('%d %b %Y %H:%M')} SAST")
 
     # ── post button ──
     try:
-        btn = frame.locator('button:has-text("Schedule"), button:has-text("Post to TikTok")').last
+        btn = find_in_frames(page, 'button:has-text("Schedule"), button:has-text("Post to TikTok")')
+        if btn is None:
+            raise Exception("post button not found")
         btn.click()
         page.wait_for_timeout(4000)
         print("    ✓ submitted")
