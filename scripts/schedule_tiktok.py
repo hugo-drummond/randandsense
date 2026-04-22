@@ -195,7 +195,7 @@ def main():
         print("\nNothing to schedule right now.")
         return
 
-    input("\nPress Enter to open browser (log in to TikTok if prompted)…")
+    print("\nOpening browser…")
 
     PROFILE_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -212,7 +212,8 @@ def main():
         page.goto("https://www.tiktok.com/tiktok-studio", wait_until="domcontentloaded", timeout=30000)
         page.wait_for_timeout(3000)
         if "login" in page.url or page.locator("text=Log in").count():
-            input("→ Log in to TikTok in the browser, then press Enter here…")
+            print("→ Log in to TikTok in the browser…")
+            page.wait_for_url("**/tiktok-studio**", timeout=120000)
 
         for video_name, sched_dt in can_now.items():
             video_path = VIDEOS_DIR / f"{video_name}.mp4"
@@ -225,10 +226,10 @@ def main():
                     log[video_name] = sched_dt.isoformat()
                     save_log(log)
                 else:
-                    input("  Manual fix needed — press Enter to continue…")
+                    print("  ⚠ Skipping — manual fix needed later")
             except Exception as e:
                 print(f"  ✗ Unhandled error: {e}")
-                input("  Manual fix needed — press Enter to continue…")
+                print("  ⚠ Skipping — manual fix needed later")
 
         ctx.close()
     print("\n✓ Done!")
