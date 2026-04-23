@@ -8,7 +8,7 @@ Usage:
   python3 tiktok_upload.py foo.mp4  # upload specific file
 """
 
-import http.server, json, os, sys, threading, time, webbrowser, secrets, requests
+import base64, hashlib, http.server, json, os, sys, threading, time, webbrowser, secrets, requests
 from pathlib import Path
 from urllib.parse import urlparse, parse_qs
 
@@ -67,9 +67,18 @@ class CallbackHandler(http.server.BaseHTTPRequestHandler):
         self.wfile.write(b"<h1>Authorised! You can close this tab.</h1>")
     def log_message(self, *_): pass
 
+def pkce_pair():
+    verifier = secrets.token_urlsafe(64)
+    challenge = base64.urlsafe_b64encode(
+        hashlib.sha256(verifier.encode()).digest()
+    ).rstrip(b"=").decode()
+    return verifier, challenge
+
 def do_oauth():
     global _auth_code
     state = secrets.token_urlsafe(16)
+    code_verifier, code_challenge = pkce_pair()
+
     auth_url = (
         f"https://www.tiktok.com/v2/auth/authorize/"
         f"?client_key={CLIENT_KEY}"
@@ -77,6 +86,8 @@ def do_oauth():
         f"&response_type=code"
         f"&redirect_uri={REDIRECT_URI}"
         f"&state={state}"
+        f"&code_challenge={code_challenge}"
+        f"&code_challenge_method=S256"
     )
     server = http.server.HTTPServer(("localhost", 8080), CallbackHandler)
     t = threading.Thread(target=server.serve_forever)
@@ -103,6 +114,7 @@ def do_oauth():
         "code": _auth_code,
         "grant_type": "authorization_code",
         "redirect_uri": REDIRECT_URI,
+        "code_verifier": code_verifier,
     })
     if r.status_code != 200:
         print(f"✗ Token exchange failed: {r.text}")
