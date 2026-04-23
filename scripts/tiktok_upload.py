@@ -98,7 +98,7 @@ def do_oauth():
     print(f"If it doesn't open: {auth_url}\n")
     webbrowser.open(auth_url)
 
-    for _ in range(120):
+    for _ in range(300):
         if _auth_code:
             break
         time.sleep(1)
