@@ -1,0 +1,108 @@
+{
+  "title": "Cash Loan Companies Are Destroying South Africans",
+  "script": [
+    [
+      "s01",
+      "African Bank. Capfin. Wonga. They are not helping you. They are trapping you."
+    ],
+    [
+      "s02",
+      "A 5,000 rand loan at 28% interest over 24 months costs you 8,400 rand back."
+    ],
+    [
+      "s03",
+      "You borrowed 5,000. You paid back 8,400. They made 3,400 off you."
+    ],
+    [
+      "s04",
+      "And the moment you take one loan, they offer you another."
+    ],
+    [
+      "s05",
+      "Then you're paying loan A with loan B. Then loan B with loan C."
+    ],
+    [
+      "s06",
+      "This is called a debt spiral. Millions of South Africans are stuck in it right now."
+    ],
+    [
+      "s07",
+      "Before you take a loan, ask yourself one question. What changes after this loan?"
+    ],
+    [
+      "s08",
+      "If the answer is nothing, don't take it."
+    ],
+    [
+      "s09",
+      "If you're already stuck, debt review or a consolidation loan can help."
+    ],
+    [
+      "s10",
+      "The way out is less than the way in. But there is a way out."
+    ]
+  ],
+  "scenes": [
+    [
+      "s01",
+      "cash loan company storefronts on a South African street. Character walking past.",
+      "CASH LOAN COMPANIES ARE NOT HELPING YOU THEY ARE TRAPPING YOU",
+      "zoom_in"
+    ],
+    [
+      "s02",
+      "loan agreement showing 5000 borrowed and 8400 repayable. Shocked expression.",
+      "A 5,000 RAND LOAN AT 28% COSTS YOU 8,400 RAND BACK",
+      "pan_up"
+    ],
+    [
+      "s03",
+      "calculator showing profit the lender makes. Character realising the trap.",
+      "YOU BORROWED 5,000 THEY MADE 3,400 OFF YOU",
+      "pan_down"
+    ],
+    [
+      "s04",
+      "lender offering another loan the moment first is taken. Predatory smile.",
+      "THE MOMENT YOU TAKE ONE LOAN THEY OFFER ANOTHER",
+      "zoom_in"
+    ],
+    [
+      "s05",
+      "domino effect of loan A to B to C. Debt snowball getting bigger.",
+      "PAYING LOAN A WITH LOAN B THEN LOAN B WITH LOAN C",
+      "pan_up"
+    ],
+    [
+      "s06",
+      "debt spiral graphic. Millions of South Africans trapped. Dark scene.",
+      "THIS IS A DEBT SPIRAL MILLIONS ARE STUCK IN IT RIGHT NOW",
+      "zoom_in"
+    ],
+    [
+      "s07",
+      "thinking deeply before signing loan agreement. Pause moment. Dark setting.",
+      "BEFORE YOU TAKE A LOAN ASK WHAT CHANGES AFTER THIS LOAN",
+      "pan_down"
+    ],
+    [
+      "s08",
+      "putting pen down, deciding not to sign. Empowered refusal.",
+      "IF THE ANSWER IS NOTHING DON'T TAKE IT",
+      "zoom_in"
+    ],
+    [
+      "s09",
+      "meeting with debt counsellor, consolidation documents on table. Hopeful.",
+      "DEBT REVIEW OR CONSOLIDATION LOAN CAN HELP IF YOU'RE STUCK",
+      "pan_up"
+    ],
+    [
+      "s10",
+      "walking out into sunlight, financial freedom ahead. Warm golden glow.",
+      "THE WAY OUT IS HARDER BUT THERE IS A WAY OUT",
+      "zoom_in"
+    ]
+  ],
+  "description": "cash loan companies are designed to trap you in debt forever. know the truth. #money #southafrica #finance #rands #debt #loans #moneytok"
+}

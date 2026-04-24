@@ -1,0 +1,108 @@
+{
+  "title": "One Income Is Not Enough Anymore",
+  "script": [
+    [
+      "s01",
+      "One salary is not enough anymore. Full stop."
+    ],
+    [
+      "s02",
+      "Inflation is at 5%. Your raise was 3%. You are getting poorer every year."
+    ],
+    [
+      "s03",
+      "The people getting ahead have multiple income streams."
+    ],
+    [
+      "s04",
+      "You don't need a second job. You need a second income."
+    ],
+    [
+      "s05",
+      "Sell something. Teach something. Fix something."
+    ],
+    [
+      "s06",
+      "Your phone has a camera. Your car is an asset. Your skills have value."
+    ],
+    [
+      "s07",
+      "Uber. Bolt. Airbnb your spare room. Sell on Takealot. Tutor matric kids."
+    ],
+    [
+      "s08",
+      "Even 2,000 rand extra a month is 24,000 rand a year."
+    ],
+    [
+      "s09",
+      "24,000 rand is an emergency fund. It's a holiday. It's a year of school fees."
+    ],
+    [
+      "s10",
+      "The best time to start was last year. Second best time is today."
+    ]
+  ],
+  "scenes": [
+    [
+      "s01",
+      "looking at single payslip, stressed, bills piling up around him. Dark kitchen.",
+      "ONE SALARY IS NOT ENOUGH ANYMORE FULL STOP",
+      "zoom_in"
+    ],
+    [
+      "s02",
+      "inflation graph going up, salary staying flat. Concerned expression.",
+      "INFLATION AT 5% YOUR RAISE WAS 3% YOU'RE GETTING POORER",
+      "pan_up"
+    ],
+    [
+      "s03",
+      "successful person with multiple income streams on screen. Motivated expression.",
+      "PEOPLE GETTING AHEAD HAVE MULTIPLE INCOME STREAMS",
+      "pan_down"
+    ],
+    [
+      "s04",
+      "two streams of money flowing in, not one. Financial concept visual.",
+      "YOU DON'T NEED A SECOND JOB YOU NEED A SECOND INCOME",
+      "zoom_in"
+    ],
+    [
+      "s05",
+      "brainstorming side hustle ideas on paper. Creative home setting.",
+      "SELL SOMETHING TEACH SOMETHING FIX SOMETHING",
+      "pan_up"
+    ],
+    [
+      "s06",
+      "phone camera, car keys, laptop with skills. Assets all around him.",
+      "YOUR PHONE YOUR CAR YOUR SKILLS ALL HAVE VALUE",
+      "zoom_in"
+    ],
+    [
+      "s07",
+      "Uber app, Airbnb listing, Takealot seller page on phone. Multiple options.",
+      "UBER AIRBNB SPARE ROOM SELL ON TAKEALOT TUTOR MATRIC KIDS",
+      "pan_down"
+    ],
+    [
+      "s08",
+      "calculator showing 2000 x 12 = 24000. Simple math, big impact.",
+      "EVEN 2,000 RAND EXTRA A MONTH IS 24,000 RAND A YEAR",
+      "zoom_in"
+    ],
+    [
+      "s09",
+      "imagining what 24,000 rand can do: emergency fund, holiday, school fees.",
+      "24,000 RAND IS AN EMERGENCY FUND A HOLIDAY A YEAR OF SCHOOL FEES",
+      "pan_up"
+    ],
+    [
+      "s10",
+      "starting side hustle on laptop, determined expression. Warm golden light.",
+      "THE BEST TIME TO START WAS LAST YEAR SECOND BEST IS TODAY",
+      "zoom_in"
+    ]
+  ],
+  "description": "one income in 2026 South Africa is a financial risk. here's what to do about it. #money #southafrica #finance #rands #sidehustle #moneytok #makemoney"
+}

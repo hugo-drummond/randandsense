@@ -1,0 +1,108 @@
+{
+  "title": "You're Going To Lose Your Money In Crypto",
+  "script": [
+    [
+      "s01",
+      "Your friend told you about a crypto that's going to 10x."
+    ],
+    [
+      "s02",
+      "So you put in 5,000 rand. And watched it drop 60% in a week."
+    ],
+    [
+      "s03",
+      "This is not investing. This is gambling. With extra steps."
+    ],
+    [
+      "s04",
+      "Bitcoin is down 80% from its peak. Twice in the last five years."
+    ],
+    [
+      "s05",
+      "Most altcoins are now worth zero. The people who got rich sold it to you."
+    ],
+    [
+      "s06",
+      "The influencer promoting the coin? Got paid to promote it. Already sold."
+    ],
+    [
+      "s07",
+      "If someone guarantees returns in crypto, they are lying. Period."
+    ],
+    [
+      "s08",
+      "If you want exposure to crypto, put 5% max. Money you can lose completely."
+    ],
+    [
+      "s09",
+      "The boring stuff wins. Index funds. Tax free savings. Compound interest."
+    ],
+    [
+      "s10",
+      "Your future self will thank you for being boring with money."
+    ]
+  ],
+  "scenes": [
+    [
+      "s01",
+      "friend showing crypto chart on phone, excited expression. Dark setting, late night.",
+      "YOUR FRIEND TOLD YOU ABOUT A CRYPTO GOING TO 10X",
+      "zoom_in"
+    ],
+    [
+      "s02",
+      "watching crypto portfolio crash on phone screen. Devastated expression.",
+      "YOU WATCHED IT DROP 60% IN A WEEK",
+      "pan_down"
+    ],
+    [
+      "s03",
+      "at casino slot machine, same expression as watching crypto. Dark comparison.",
+      "THIS IS NOT INVESTING THIS IS GAMBLING WITH EXTRA STEPS",
+      "zoom_in"
+    ],
+    [
+      "s04",
+      "Bitcoin price chart showing massive drop. Character staring at screen.",
+      "BITCOIN DOWN 80% FROM ITS PEAK TWICE IN FIVE YEARS",
+      "pan_up"
+    ],
+    [
+      "s05",
+      "altcoin going to zero on chart. Empty wallet. Shocked.",
+      "MOST ALTCOINS ARE NOW WORTH ZERO",
+      "zoom_in"
+    ],
+    [
+      "s06",
+      "influencer on phone screen promoting coin. Character realising he was tricked.",
+      "THE INFLUENCER PROMOTING IT GOT PAID AND ALREADY SOLD",
+      "pan_down"
+    ],
+    [
+      "s07",
+      "someone promising guaranteed crypto returns. Warning sign flashing.",
+      "GUARANTEED RETURNS IN CRYPTO MEANS THEY ARE LYING",
+      "zoom_in"
+    ],
+    [
+      "s08",
+      "allocating only small portion of budget to crypto. Controlled, calm expression.",
+      "PUT 5% MAX MONEY YOU CAN LOSE COMPLETELY",
+      "pan_up"
+    ],
+    [
+      "s09",
+      "looking at index fund growth chart, steady and reliable. Warm office setting.",
+      "INDEX FUNDS TAX FREE SAVINGS COMPOUND INTEREST WIN",
+      "zoom_in"
+    ],
+    [
+      "s10",
+      "older version of character relaxing with financial security. Golden warm glow.",
+      "YOUR FUTURE SELF WILL THANK YOU FOR BEING BORING WITH MONEY",
+      "pan_down"
+    ]
+  ],
+  "description": "crypto made a lot of people broke. don't be one of them. #money #southafrica #finance #rands #crypto #moneytok #investing"
+}

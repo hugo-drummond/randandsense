@@ -1,0 +1,118 @@
+{
+  "title": "Starting Retirement Savings At 40 Is Already Too Late",
+  "script": [
+    [
+      "s01",
+      "If you're 30 and haven't started saving for retirement, you are behind."
+    ],
+    [
+      "s02",
+      "100 rand a day from age 25. At 10% returns. You retire with 6.5 million rand."
+    ],
+    [
+      "s03",
+      "Start the same thing at 35. You retire with 3.5 million. Half as much."
+    ],
+    [
+      "s04",
+      "Start at 45. You retire with 1.1 million. A third."
+    ],
+    [
+      "s05",
+      "That's the brutal math of compound interest working against you."
+    ],
+    [
+      "s06",
+      "Your employer probably offers a pension fund. Are you contributing the maximum?"
+    ],
+    [
+      "s07",
+      "A retirement annuity gives you a tax deduction right now. You are leaving free money behind."
+    ],
+    [
+      "s08",
+      "You don't need a financial advisor to start. Just start."
+    ],
+    [
+      "s09",
+      "Sygnia, 10X, Easy Equities. Low fees. Long term. Automatic debit."
+    ],
+    [
+      "s10",
+      "Every year you wait costs you more than a year. It costs you compound growth."
+    ],
+    [
+      "s11",
+      "Start today. Even 500 rand a month."
+    ]
+  ],
+  "scenes": [
+    [
+      "s01",
+      "30-year-old looking at empty retirement account on phone. Concerned expression.",
+      "IF YOU'RE 30 AND HAVEN'T STARTED SAVING YOU ARE BEHIND",
+      "zoom_in"
+    ],
+    [
+      "s02",
+      "compound growth chart from age 25, massive wealth building. Warm golden glow.",
+      "100 RAND A DAY FROM AGE 25 AT 10% YOU RETIRE WITH 6.5 MILLION",
+      "pan_up"
+    ],
+    [
+      "s03",
+      "same chart but starting at 35, much lower result. Stark comparison.",
+      "START AT 35 YOU RETIRE WITH 3.5 MILLION HALF AS MUCH",
+      "pan_down"
+    ],
+    [
+      "s04",
+      "starting at 45, even lower bar on chart. Worried older version of character.",
+      "START AT 45 YOU RETIRE WITH 1.1 MILLION A THIRD",
+      "zoom_in"
+    ],
+    [
+      "s05",
+      "compound interest formula on blackboard, time value of money concept.",
+      "THAT'S THE BRUTAL MATH OF COMPOUND INTEREST AGAINST YOU",
+      "pan_up"
+    ],
+    [
+      "s06",
+      "employer pension fund documents on desk, contribution box unchecked.",
+      "YOUR EMPLOYER OFFERS A PENSION FUND ARE YOU MAXING IT",
+      "zoom_in"
+    ],
+    [
+      "s07",
+      "tax refund document and retirement annuity certificate. Free money concept.",
+      "RETIREMENT ANNUITY GIVES YOU A TAX DEDUCTION RIGHT NOW",
+      "pan_down"
+    ],
+    [
+      "s08",
+      "opening retirement savings app on phone without advisor. Simple and direct.",
+      "YOU DON'T NEED A FINANCIAL ADVISOR TO START JUST START",
+      "zoom_in"
+    ],
+    [
+      "s09",
+      "low-fee investment platform on screen, simple setup. Confident expression.",
+      "SYGNIA 10X EASY EQUITIES LOW FEES LONG TERM AUTO DEBIT",
+      "pan_up"
+    ],
+    [
+      "s10",
+      "calendar with years crossing off, each year costing more than the last.",
+      "EVERY YEAR YOU WAIT COSTS YOU MORE THAN A YEAR",
+      "zoom_in"
+    ],
+    [
+      "s11",
+      "setting up first retirement debit order, golden warm glow, future secured.",
+      "START TODAY EVEN 500 RAND A MONTH",
+      "pan_down"
+    ]
+  ],
+  "description": "compound interest is either your best friend or worst enemy. start now not later. #money #southafrica #finance #rands #retirement #investing #moneytok"
+}

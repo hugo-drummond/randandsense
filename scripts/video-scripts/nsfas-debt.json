@@ -1,0 +1,108 @@
+{
+  "title": "NSFAS Is A Debt You Will Regret",
+  "script": [
+    [
+      "s01",
+      "NSFAS paid for your degree. Now you have to pay it back."
+    ],
+    [
+      "s02",
+      "Most graduates don't know what they owe until they're already earning."
+    ],
+    [
+      "s03",
+      "The average NSFAS debt is between 80,000 and 200,000 rand."
+    ],
+    [
+      "s04",
+      "You only start paying when you earn above 30,000 rand a month."
+    ],
+    [
+      "s05",
+      "But interest accrues the whole time. Even while you're not paying."
+    ],
+    [
+      "s06",
+      "Graduate with a degree that earns you 15,000 rand a month. You pay nothing. But debt grows."
+    ],
+    [
+      "s07",
+      "Log in to NSFAS and find out exactly what you owe right now."
+    ],
+    [
+      "s08",
+      "Make a plan to pay more than the minimum once you're earning enough."
+    ],
+    [
+      "s09",
+      "A degree without a career plan attached is just expensive paper."
+    ],
+    [
+      "s10",
+      "Understand your debt. Understand your earning potential. Then make a plan."
+    ]
+  ],
+  "scenes": [
+    [
+      "s01",
+      "graduating in cap and gown, NSFAS debt growing behind him. Bittersweet.",
+      "NSFAS PAID FOR YOUR DEGREE NOW YOU HAVE TO PAY IT BACK",
+      "zoom_in"
+    ],
+    [
+      "s02",
+      "first salary slip arriving, suddenly getting NSFAS repayment letter.",
+      "MOST GRADUATES DON'T KNOW WHAT THEY OWE UNTIL THEY'RE EARNING",
+      "pan_up"
+    ],
+    [
+      "s03",
+      "large debt number on screen: between 80,000 and 200,000 rand. Shocked.",
+      "AVERAGE NSFAS DEBT IS BETWEEN 80,000 AND 200,000 RAND",
+      "pan_down"
+    ],
+    [
+      "s04",
+      "income threshold at 30,000 rand. Character just below it, debt still growing.",
+      "YOU ONLY START PAYING WHEN YOU EARN ABOVE 30,000 RAND A MONTH",
+      "zoom_in"
+    ],
+    [
+      "s05",
+      "interest meter ticking even while not paying. Silent debt growing.",
+      "INTEREST ACCRUES THE WHOLE TIME EVEN WHILE NOT PAYING",
+      "pan_up"
+    ],
+    [
+      "s06",
+      "graduate earning 15,000 rand, debt growing silently in background.",
+      "EARNING 15,000 RAND YOU PAY NOTHING BUT DEBT GROWS",
+      "zoom_in"
+    ],
+    [
+      "s07",
+      "logging into NSFAS portal, seeing real balance for first time. Confronting reality.",
+      "LOG IN TO NSFAS RIGHT NOW FIND OUT EXACTLY WHAT YOU OWE",
+      "pan_down"
+    ],
+    [
+      "s08",
+      "making repayment plan, committing to pay more than minimum.",
+      "MAKE A PLAN TO PAY MORE THAN MINIMUM ONCE YOU'RE EARNING ENOUGH",
+      "zoom_in"
+    ],
+    [
+      "s09",
+      "degree on wall but no career path attached. Expensive framed paper.",
+      "A DEGREE WITHOUT A CAREER PLAN IS JUST EXPENSIVE PAPER",
+      "pan_up"
+    ],
+    [
+      "s10",
+      "making informed financial plan with degree, debt, and career together.",
+      "UNDERSTAND YOUR DEBT YOUR EARNING POTENTIAL THEN MAKE A PLAN",
+      "zoom_in"
+    ]
+  ],
+  "description": "NSFAS debt is growing while you sleep and most graduates don't even check the balance. #money #southafrica #finance #rands #nsfas #studentdebt #moneytok"
+}

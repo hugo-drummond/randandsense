@@ -1,0 +1,118 @@
+{
+  "title": "R3000 Sneakers Are Keeping You Broke",
+  "script": [
+    [
+      "s01",
+      "You spent 3,000 rand on sneakers."
+    ],
+    [
+      "s02",
+      "You have no emergency fund."
+    ],
+    [
+      "s03",
+      "You have no savings."
+    ],
+    [
+      "s04",
+      "But you have clean Jordans."
+    ],
+    [
+      "s05",
+      "This is the trap. Looking rich. Being broke."
+    ],
+    [
+      "s06",
+      "Sneaker culture in South Africa is a R10 billion industry built on insecurity."
+    ],
+    [
+      "s07",
+      "Nobody cares about your shoes as much as you think they do."
+    ],
+    [
+      "s08",
+      "The people you're trying to impress are also broke. They're also impressing nobody."
+    ],
+    [
+      "s09",
+      "R3,000 invested every year from age 22. By 40 you have over 200,000 rand."
+    ],
+    [
+      "s10",
+      "200,000 rand or a cupboard full of shoes you don't wear anymore."
+    ],
+    [
+      "s11",
+      "You choose."
+    ]
+  ],
+  "scenes": [
+    [
+      "s01",
+      "buying expensive sneakers at a shoe store, smiling. Spending money.",
+      "YOU SPENT 3,000 RAND ON SNEAKERS",
+      "zoom_in"
+    ],
+    [
+      "s02",
+      "checking bank account with zero savings. Contrast moment. Dark room.",
+      "YOU HAVE NO EMERGENCY FUND",
+      "pan_down"
+    ],
+    [
+      "s03",
+      "empty savings account on phone screen. Sinking feeling.",
+      "YOU HAVE NO SAVINGS",
+      "pan_up"
+    ],
+    [
+      "s04",
+      "looking down at fresh clean sneakers, proud but hollow feeling.",
+      "BUT YOU HAVE CLEAN JORDANS",
+      "zoom_in"
+    ],
+    [
+      "s05",
+      "walking around looking wealthy, but empty pockets behind the scenes.",
+      "LOOKING RICH BEING BROKE THAT'S THE TRAP",
+      "pan_down"
+    ],
+    [
+      "s06",
+      "sneaker store with long queue, South African setting. People spending big.",
+      "SNEAKER CULTURE IS A R10 BILLION INDUSTRY BUILT ON INSECURITY",
+      "zoom_in"
+    ],
+    [
+      "s07",
+      "people walking by, not noticing shoes at all. Reality check moment.",
+      "NOBODY CARES ABOUT YOUR SHOES AS MUCH AS YOU THINK",
+      "pan_up"
+    ],
+    [
+      "s08",
+      "two broke people trying to impress each other. Ironic scene.",
+      "THE PEOPLE YOU'RE IMPRESSING ARE ALSO BROKE",
+      "zoom_in"
+    ],
+    [
+      "s09",
+      "investment chart showing 3000 a year growing to 200,000. Warm golden glow.",
+      "R3,000 INVESTED YEARLY FROM AGE 22 GROWS TO 200,000 BY 40",
+      "pan_up"
+    ],
+    [
+      "s10",
+      "old cupboard full of unworn shoes vs bank account with 200k. Stark choice.",
+      "200,000 RAND OR A CUPBOARD FULL OF SHOES YOU DON'T WEAR",
+      "zoom_in"
+    ],
+    [
+      "s11",
+      "making the smart choice, investing instead. Confident future-focused look.",
+      "YOU CHOOSE",
+      "pan_down"
+    ]
+  ],
+  "description": "sneaker culture is one of the biggest wealth traps in South Africa. let's talk about it. #money #southafrica #finance #rands #sneakers #moneytok #broke"
+}

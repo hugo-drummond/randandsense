@@ -1,0 +1,118 @@
+{
+  "title": "SARS Owes You Money And You Don't Know It",
+  "script": [
+    [
+      "s01",
+      "SARS owes millions of South Africans money right now."
+    ],
+    [
+      "s02",
+      "And most of them have no idea."
+    ],
+    [
+      "s03",
+      "If you earn a salary, your employer deducts tax every month."
+    ],
+    [
+      "s04",
+      "But if you have medical aid. Or a retirement annuity. Or home office expenses."
+    ],
+    [
+      "s05",
+      "You are probably owed a refund."
+    ],
+    [
+      "s06",
+      "The average SARS refund is between 3,000 and 8,000 rand."
+    ],
+    [
+      "s07",
+      "Filing season opens in July. Takes 30 minutes online."
+    ],
+    [
+      "s08",
+      "You need your IRP5 from your employer. Your medical aid certificate. Your RA statement."
+    ],
+    [
+      "s09",
+      "SARS eFiling is free. A tax practitioner charges between 500 and 2,000 rand."
+    ],
+    [
+      "s10",
+      "Most people leave this money on the table every single year."
+    ],
+    [
+      "s11",
+      "Go claim what is yours."
+    ]
+  ],
+  "scenes": [
+    [
+      "s01",
+      "SARS logo on screen with money behind it. Character looking confused.",
+      "SARS OWES YOU MONEY AND YOU DON'T KNOW IT",
+      "zoom_in"
+    ],
+    [
+      "s02",
+      "character completely unaware, going about daily life while money sits unclaimed.",
+      "MOST SOUTH AFRICANS HAVE NO IDEA",
+      "pan_up"
+    ],
+    [
+      "s03",
+      "payslip showing PAYE deduction every month. Dark office setting.",
+      "YOUR EMPLOYER DEDUCTS TAX EVERY MONTH",
+      "pan_down"
+    ],
+    [
+      "s04",
+      "medical aid card, RA statement, home office in background. All rebate triggers.",
+      "MEDICAL AID RETIREMENT ANNUITY HOME OFFICE EXPENSES",
+      "zoom_in"
+    ],
+    [
+      "s05",
+      "tax refund notification appearing on phone. Eyes lighting up.",
+      "YOU ARE PROBABLY OWED A REFUND",
+      "pan_up"
+    ],
+    [
+      "s06",
+      "calculator showing 3000 to 8000 rand refund. Shocked happy expression.",
+      "AVERAGE SARS REFUND IS 3,000 TO 8,000 RAND",
+      "zoom_in"
+    ],
+    [
+      "s07",
+      "calendar showing July, character filing online. Relaxed home setting.",
+      "FILING SEASON OPENS JULY TAKES 30 MINUTES ONLINE",
+      "pan_down"
+    ],
+    [
+      "s08",
+      "gathering documents: IRP5, medical certificate, RA statement. Organised desk.",
+      "YOU NEED YOUR IRP5 MEDICAL AID CERTIFICATE RA STATEMENT",
+      "zoom_in"
+    ],
+    [
+      "s09",
+      "eFiling website on laptop. Free option highlighted. Confident expression.",
+      "SARS EFILING IS FREE AND TAKES 30 MINUTES",
+      "pan_up"
+    ],
+    [
+      "s10",
+      "money left on table year after year, literally and metaphorically.",
+      "MOST PEOPLE LEAVE THIS MONEY ON THE TABLE EVERY YEAR",
+      "zoom_in"
+    ],
+    [
+      "s11",
+      "submitting tax return, getting refund notification, celebrating. Warm golden light.",
+      "GO CLAIM WHAT IS YOURS",
+      "pan_down"
+    ]
+  ],
+  "description": "SARS is sitting on your money and waiting for you to ask for it back. #money #southafrica #finance #rands #sars #taxreturn #moneytok"
+}

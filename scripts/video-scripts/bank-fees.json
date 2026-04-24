@@ -1,0 +1,118 @@
+{
+  "title": "Your Bank Is Quietly Stealing From You",
+  "script": [
+    [
+      "s01",
+      "Your bank is charging you every single month and you've stopped noticing."
+    ],
+    [
+      "s02",
+      "Monthly account fee. Card fee. ATM withdrawal fee. Notification fee."
+    ],
+    [
+      "s03",
+      "Some South Africans pay over 400 rand a month just in bank charges."
+    ],
+    [
+      "s04",
+      "That's 4,800 rand a year. For the privilege of keeping your own money."
+    ],
+    [
+      "s05",
+      "Check your bank statement right now. Search for 'fees'."
+    ],
+    [
+      "s06",
+      "Capitec charges around 7 rand a month for a transaction account."
+    ],
+    [
+      "s07",
+      "TymeBank is free. Bank Zero is free. Discovery Bank has zero fees on the right plan."
+    ],
+    [
+      "s08",
+      "Most people stay with ABSA or Standard Bank out of habit. Habit is expensive."
+    ],
+    [
+      "s09",
+      "Switching banks takes one afternoon and saves you thousands."
+    ],
+    [
+      "s10",
+      "Your bank is not your friend. It's a business. Treat it like one."
+    ],
+    [
+      "s11",
+      "4,800 rand a year back in your pocket. Just for switching."
+    ]
+  ],
+  "scenes": [
+    [
+      "s01",
+      "checking phone banking app, seeing list of fees. Dark room, shocked expression.",
+      "YOUR BANK IS QUIETLY STEALING FROM YOU",
+      "zoom_in"
+    ],
+    [
+      "s02",
+      "list of bank fees appearing one by one on screen. Character counting them.",
+      "MONTHLY FEE CARD FEE ATM FEE NOTIFICATION FEE",
+      "pan_up"
+    ],
+    [
+      "s03",
+      "bank statement showing over 400 rand in fees. Horrified expression.",
+      "SOME SOUTH AFRICANS PAY OVER 400 RAND A MONTH IN BANK CHARGES",
+      "pan_down"
+    ],
+    [
+      "s04",
+      "calculator showing 4800 rand annual fees. Money disappearing.",
+      "THAT'S 4,800 RAND A YEAR TO KEEP YOUR OWN MONEY",
+      "zoom_in"
+    ],
+    [
+      "s05",
+      "scrolling through bank statement on phone, highlighting fees. Focused expression.",
+      "CHECK YOUR BANK STATEMENT RIGHT NOW SEARCH FOR FEES",
+      "pan_up"
+    ],
+    [
+      "s06",
+      "Capitec card in hand, looking relieved. R7 fee displayed.",
+      "CAPITEC CHARGES AROUND 7 RAND A MONTH",
+      "zoom_in"
+    ],
+    [
+      "s07",
+      "showing three banking apps on phone screen, zero fee options. Satisfied.",
+      "TYMEBANK IS FREE BANK ZERO IS FREE DISCOVERY HAS ZERO FEES",
+      "pan_down"
+    ],
+    [
+      "s08",
+      "old bank card gathering dust, habit keeping him stuck. Resigned expression.",
+      "MOST PEOPLE STAY OUT OF HABIT HABIT IS EXPENSIVE",
+      "zoom_in"
+    ],
+    [
+      "s09",
+      "walking into bank to switch accounts, confident stride. Bright afternoon.",
+      "SWITCHING BANKS TAKES ONE AFTERNOON",
+      "pan_up"
+    ],
+    [
+      "s10",
+      "standing outside bank building, realising it's just a business. Determined look.",
+      "YOUR BANK IS NOT YOUR FRIEND IT'S A BUSINESS",
+      "zoom_in"
+    ],
+    [
+      "s11",
+      "counting saved money at desk, warm golden glow, celebrating small win.",
+      "4,800 RAND A YEAR BACK IN YOUR POCKET JUST FOR SWITCHING",
+      "pan_down"
+    ]
+  ],
+  "description": "your bank is charging you thousands a year and you don't even realise. here's what to do. #money #southafrica #finance #rands #moneytok #bankfees #capitec"
+}

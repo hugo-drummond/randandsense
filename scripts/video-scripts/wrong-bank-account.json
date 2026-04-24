@@ -1,0 +1,108 @@
+{
+  "title": "You're Using The Wrong Bank Account",
+  "script": [
+    [
+      "s01",
+      "Most South Africans have a cheque account. And it's costing them a fortune."
+    ],
+    [
+      "s02",
+      "Cheque accounts charge you per transaction. Per swipe. Per ATM. Per transfer."
+    ],
+    [
+      "s03",
+      "Switch to a savings account or a low-fee account and pay a flat monthly rate."
+    ],
+    [
+      "s04",
+      "Better still. Capitec. TymeBank. Bank Zero. All near-zero fees."
+    ],
+    [
+      "s05",
+      "But here's the bigger issue. You have one account. One pot. Everything mixed."
+    ],
+    [
+      "s06",
+      "Your salary lands. And it all looks like spending money."
+    ],
+    [
+      "s07",
+      "Open three accounts. One for income. One for fixed bills. One for spending."
+    ],
+    [
+      "s08",
+      "Your fixed bills account pays rent, insurance, subscriptions automatically."
+    ],
+    [
+      "s09",
+      "Your spending account is your daily budget. When it's empty, you stop."
+    ],
+    [
+      "s10",
+      "Structure your money and your money starts to behave."
+    ]
+  ],
+  "scenes": [
+    [
+      "s01",
+      "cheque account statement showing multiple small fees. Dark kitchen table.",
+      "MOST SOUTH AFRICANS HAVE A CHEQUE ACCOUNT AND IT'S COSTING THEM",
+      "zoom_in"
+    ],
+    [
+      "s02",
+      "fee after fee appearing on statement: swipe, ATM, transfer. Adding up fast.",
+      "CHEQUE ACCOUNTS CHARGE PER TRANSACTION PER SWIPE PER ATM",
+      "pan_up"
+    ],
+    [
+      "s03",
+      "switching to flat-fee account on phone app. Relief expression.",
+      "SWITCH TO A LOW-FEE ACCOUNT AND PAY A FLAT MONTHLY RATE",
+      "pan_down"
+    ],
+    [
+      "s04",
+      "Capitec TymeBank Bank Zero on phone screen. Near-zero fees option.",
+      "CAPITEC TYMEBANK BANK ZERO ALL NEAR-ZERO FEES",
+      "zoom_in"
+    ],
+    [
+      "s05",
+      "one account with all money mixed together. Chaos and confusion.",
+      "YOU HAVE ONE ACCOUNT ONE POT EVERYTHING MIXED TOGETHER",
+      "pan_up"
+    ],
+    [
+      "s06",
+      "salary landing, all looking like spending money. Dangerous illusion.",
+      "YOUR SALARY LANDS AND IT ALL LOOKS LIKE SPENDING MONEY",
+      "zoom_in"
+    ],
+    [
+      "s07",
+      "three separate accounts on screen. Income, bills, spending. Clean system.",
+      "OPEN THREE ACCOUNTS INCOME BILLS SPENDING",
+      "pan_down"
+    ],
+    [
+      "s08",
+      "auto payments going out from bills account. Rent insurance subscriptions sorted.",
+      "BILLS ACCOUNT PAYS RENT INSURANCE SUBSCRIPTIONS AUTOMATICALLY",
+      "zoom_in"
+    ],
+    [
+      "s09",
+      "spending account with daily budget. Reaches zero, stops spending. Control.",
+      "SPENDING ACCOUNT IS YOUR DAILY BUDGET WHEN IT'S EMPTY YOU STOP",
+      "pan_up"
+    ],
+    [
+      "s10",
+      "money structured and working. Calm controlled finances. Golden warm glow.",
+      "STRUCTURE YOUR MONEY AND YOUR MONEY STARTS TO BEHAVE",
+      "zoom_in"
+    ]
+  ],
+  "description": "the way you set up your bank account is either working for you or against you. here's the fix. #money #southafrica #finance #rands #banking #moneytok #budgeting"
+}

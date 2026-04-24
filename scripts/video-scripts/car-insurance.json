@@ -1,0 +1,118 @@
+{
+  "title": "You're Paying Too Much For Car Insurance",
+  "script": [
+    [
+      "s01",
+      "Most South Africans are overpaying for car insurance by thousands of rands a year."
+    ],
+    [
+      "s02",
+      "You took the first quote. You never shopped around."
+    ],
+    [
+      "s03",
+      "And your insurer increased your premium quietly every single year."
+    ],
+    [
+      "s04",
+      "A 2019 car is not worth what it was in 2019. But your premium acts like it is."
+    ],
+    [
+      "s05",
+      "Call three insurers today. Same car. Same cover."
+    ],
+    [
+      "s06",
+      "The difference can be 800 rand a month."
+    ],
+    [
+      "s07",
+      "That's 9,600 rand a year you're throwing away."
+    ],
+    [
+      "s08",
+      "Also. Third party is not always cheaper once you factor in an accident."
+    ],
+    [
+      "s09",
+      "Excess waiver. No-claims bonus. Named driver discount. You're probably missing all of them."
+    ],
+    [
+      "s10",
+      "Phone your broker. Or go online. It takes 20 minutes."
+    ],
+    [
+      "s11",
+      "9,600 rand is a holiday. Or three months of groceries."
+    ]
+  ],
+  "scenes": [
+    [
+      "s01",
+      "looking stressed holding a car insurance bill, shocked expression. Dark kitchen table.",
+      "YOU'RE PAYING TOO MUCH FOR CAR INSURANCE",
+      "zoom_in"
+    ],
+    [
+      "s02",
+      "signing first insurance document without reading it, rushed expression. Office setting.",
+      "YOU TOOK THE FIRST QUOTE YOU NEVER SHOPPED AROUND",
+      "pan_up"
+    ],
+    [
+      "s03",
+      "insurance company sending another letter, premium going up. Mailbox scene.",
+      "YOUR INSURER INCREASES YOUR PREMIUM QUIETLY EVERY YEAR",
+      "pan_down"
+    ],
+    [
+      "s04",
+      "looking at old car parked outside, comparing it to the bill. Confused expression.",
+      "A 2019 CAR IS NOT WORTH WHAT IT WAS IN 2019",
+      "zoom_in"
+    ],
+    [
+      "s05",
+      "on phone comparing quotes, laptop open with multiple tabs. Determined expression.",
+      "CALL THREE INSURERS TODAY SAME CAR SAME COVER",
+      "pan_up"
+    ],
+    [
+      "s06",
+      "showing two quotes side by side, dramatic difference visible. Shocked expression.",
+      "THE DIFFERENCE CAN BE 800 RAND A MONTH",
+      "zoom_in"
+    ],
+    [
+      "s07",
+      "money flying out of wallet representing yearly waste. Dark background.",
+      "THAT'S 9,600 RAND A YEAR YOU'RE THROWING AWAY",
+      "pan_down"
+    ],
+    [
+      "s08",
+      "looking at car accident scene, worried about excess payment. Street setting.",
+      "THIRD PARTY IS NOT ALWAYS CHEAPER AFTER AN ACCIDENT",
+      "zoom_in"
+    ],
+    [
+      "s09",
+      "reading insurance policy fine print, discovering missed discounts. Home setting.",
+      "EXCESS WAIVER NO-CLAIMS BONUS YOU'RE MISSING ALL OF THEM",
+      "pan_up"
+    ],
+    [
+      "s10",
+      "on laptop comparing insurance quotes online, confident and calm. Warm home office.",
+      "PHONE YOUR BROKER GO ONLINE IT TAKES 20 MINUTES",
+      "zoom_in"
+    ],
+    [
+      "s11",
+      "celebrating with saved money, imagining a holiday or groceries. Golden warm glow.",
+      "9,600 RAND IS A HOLIDAY OR THREE MONTHS OF GROCERIES",
+      "pan_down"
+    ]
+  ],
+  "description": "you're overpaying for car insurance and don't even know it. here's how to fix it. #money #southafrica #finance #rands #moneytok #insurance #carbills"
+}

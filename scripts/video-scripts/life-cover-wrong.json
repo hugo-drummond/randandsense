@@ -1,0 +1,108 @@
+{
+  "title": "Your Life Cover Is A Waste Of Money",
+  "script": [
+    [
+      "s01",
+      "Most South Africans are over-insured for death and under-insured for disability."
+    ],
+    [
+      "s02",
+      "You have 500,000 rand life cover. Great."
+    ],
+    [
+      "s03",
+      "But if you become disabled tomorrow and can't work. What happens?"
+    ],
+    [
+      "s04",
+      "Your income stops. Your bond doesn't. Your car payment doesn't."
+    ],
+    [
+      "s05",
+      "Disability is three times more likely than death before age 65."
+    ],
+    [
+      "s06",
+      "But everyone sells life cover because it pays commission. Disability doesn't pay as much."
+    ],
+    [
+      "s07",
+      "Also. You don't need life cover if nobody depends on your income."
+    ],
+    [
+      "s08",
+      "Single. No kids. No bond. You're probably overpaying for a product you don't need."
+    ],
+    [
+      "s09",
+      "Review your cover every two years. As your life changes, your cover should change."
+    ],
+    [
+      "s10",
+      "Insurance should protect what you'd lose. Not what your broker wants to sell."
+    ]
+  ],
+  "scenes": [
+    [
+      "s01",
+      "life insurance policy on table, big premiums, wrong type of cover.",
+      "OVER-INSURED FOR DEATH UNDER-INSURED FOR DISABILITY",
+      "zoom_in"
+    ],
+    [
+      "s02",
+      "life cover certificate showing 500,000 rand. Feeling secure but missing something.",
+      "YOU HAVE 500,000 RAND LIFE COVER GREAT",
+      "pan_up"
+    ],
+    [
+      "s03",
+      "disability scenario: can't work, medical bills, financial pressure. Dark scene.",
+      "BUT IF YOU BECOME DISABLED AND CAN'T WORK WHAT HAPPENS",
+      "pan_down"
+    ],
+    [
+      "s04",
+      "bond payment, car payment still coming in despite zero income. Disaster.",
+      "YOUR INCOME STOPS YOUR BOND DOESN'T YOUR CAR PAYMENT DOESN'T",
+      "zoom_in"
+    ],
+    [
+      "s05",
+      "statistics showing disability 3x more likely than death. Eye-opening stat.",
+      "DISABILITY IS 3X MORE LIKELY THAN DEATH BEFORE AGE 65",
+      "pan_up"
+    ],
+    [
+      "s06",
+      "broker selling life cover enthusiastically, commission-driven motivation.",
+      "EVERYONE SELLS LIFE COVER BECAUSE IT PAYS COMMISSION",
+      "zoom_in"
+    ],
+    [
+      "s07",
+      "single person, no dependants, realising their life cover is unnecessary.",
+      "YOU DON'T NEED LIFE COVER IF NOBODY DEPENDS ON YOUR INCOME",
+      "pan_down"
+    ],
+    [
+      "s08",
+      "single, no kids, no bond, overpaying for unnecessary product.",
+      "SINGLE NO KIDS NO BOND YOU'RE PROBABLY OVERPAYING",
+      "zoom_in"
+    ],
+    [
+      "s09",
+      "reviewing insurance policy every two years as life changes. Smart habit.",
+      "REVIEW YOUR COVER EVERY TWO YEARS AS YOUR LIFE CHANGES",
+      "pan_up"
+    ],
+    [
+      "s10",
+      "choosing right insurance for right reasons. Informed financial protection.",
+      "INSURANCE SHOULD PROTECT WHAT YOU'D LOSE NOT WHAT BROKERS WANT TO SELL",
+      "zoom_in"
+    ]
+  ],
+  "description": "most South Africans have the wrong type of life cover and are paying too much for it. #money #southafrica #finance #rands #insurance #lifecover #moneytok"
+}

@@ -1,0 +1,108 @@
+{
+  "title": "Private School Is Destroying Middle-Class South Africa",
+  "script": [
+    [
+      "s01",
+      "You're sending your child to private school. At 80,000 rand a year."
+    ],
+    [
+      "s02",
+      "Plus uniforms. Plus tours. Plus devices. Plus sport. Plus extras."
+    ],
+    [
+      "s03",
+      "You're probably spending 120,000 rand a year per child."
+    ],
+    [
+      "s04",
+      "And you're doing it on a credit card or a personal loan."
+    ],
+    [
+      "s05",
+      "While your retirement savings account sits at zero."
+    ],
+    [
+      "s06",
+      "Here is the brutal truth. A well-raised child from a good public school can outperform any private school kid."
+    ],
+    [
+      "s07",
+      "Parenting, reading, stimulation at home. These things matter more than the school badge."
+    ],
+    [
+      "s08",
+      "If you can genuinely afford private school, great."
+    ],
+    [
+      "s09",
+      "But if you're sacrificing your retirement to pay school fees, you are making a mistake."
+    ],
+    [
+      "s10",
+      "Your child needs a stable future. Not a fancy badge. So do you."
+    ]
+  ],
+  "scenes": [
+    [
+      "s01",
+      "child in private school uniform, parent looking at expensive fees bill.",
+      "YOU'RE SENDING YOUR CHILD TO PRIVATE SCHOOL AT 80,000 RAND A YEAR",
+      "zoom_in"
+    ],
+    [
+      "s02",
+      "extras bill: uniforms, tours, devices, sport, activities. Costs mounting.",
+      "PLUS UNIFORMS TOURS DEVICES SPORT PLUS EXTRAS",
+      "pan_up"
+    ],
+    [
+      "s03",
+      "total annual cost per child: 120,000 rand. Parent's face dropping.",
+      "YOU'RE PROBABLY SPENDING 120,000 RAND A YEAR PER CHILD",
+      "pan_down"
+    ],
+    [
+      "s04",
+      "credit card being used to pay school fees. Personal loan documents.",
+      "YOU'RE DOING IT ON CREDIT CARD OR PERSONAL LOAN",
+      "zoom_in"
+    ],
+    [
+      "s05",
+      "retirement account showing zero savings. Stark and frightening visual.",
+      "WHILE YOUR RETIREMENT SAVINGS SITS AT ZERO",
+      "pan_up"
+    ],
+    [
+      "s06",
+      "public school student succeeding, outperforming. Achievement without badge.",
+      "A WELL-RAISED CHILD FROM A PUBLIC SCHOOL CAN OUTPERFORM ANY PRIVATE KID",
+      "zoom_in"
+    ],
+    [
+      "s07",
+      "parent reading to child at home, engaging, stimulating. Home beats school.",
+      "PARENTING READING STIMULATION AT HOME MATTERS MORE THAN SCHOOL BADGE",
+      "pan_down"
+    ],
+    [
+      "s08",
+      "family who can genuinely afford it, stress-free private school decision.",
+      "IF YOU CAN GENUINELY AFFORD IT GREAT",
+      "zoom_in"
+    ],
+    [
+      "s09",
+      "parent sacrificing retirement for school fees. Future personal crisis ahead.",
+      "IF YOU'RE SACRIFICING RETIREMENT FOR SCHOOL FEES YOU'RE MAKING A MISTAKE",
+      "pan_up"
+    ],
+    [
+      "s10",
+      "stable family future, child succeeding, parent secure in retirement. Golden light.",
+      "YOUR CHILD NEEDS A STABLE FUTURE NOT A FANCY BADGE SO DO YOU",
+      "zoom_in"
+    ]
+  ],
+  "description": "private school is bankrupting middle-class South African parents who can't actually afford it. #money #southafrica #finance #rands #schoolfees #moneytok #parenting"
+}

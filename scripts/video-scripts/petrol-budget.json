@@ -1,0 +1,108 @@
+{
+  "title": "Petrol Is Eating Your Salary",
+  "script": [
+    [
+      "s01",
+      "Petrol is one of the biggest budget killers in South Africa and nobody talks about it."
+    ],
+    [
+      "s02",
+      "The average South African spends 3,000 to 5,000 rand a month just on fuel."
+    ],
+    [
+      "s03",
+      "That's 60,000 rand a year. Going straight into the tank."
+    ],
+    [
+      "s04",
+      "And every time the fuel price goes up, your salary doesn't."
+    ],
+    [
+      "s05",
+      "Here's what nobody tells you. Your route costs money. Your driving style costs money."
+    ],
+    [
+      "s06",
+      "Aggressive acceleration burns 20% more fuel. Smooth driving saves you hundreds."
+    ],
+    [
+      "s07",
+      "Carpooling with one colleague cuts your fuel bill in half immediately."
+    ],
+    [
+      "s08",
+      "Fill up on Wednesdays before a price increase. Never on a weekend at the highway."
+    ],
+    [
+      "s09",
+      "Track your monthly fuel spend for 30 days. You will be shocked."
+    ],
+    [
+      "s10",
+      "Small changes. Real money. Back in your pocket every month."
+    ]
+  ],
+  "scenes": [
+    [
+      "s01",
+      "at petrol station filling up, watching meter climb higher and higher. Worried face.",
+      "PETROL IS EATING YOUR SALARY",
+      "zoom_in"
+    ],
+    [
+      "s02",
+      "calculating fuel costs on phone, big number appearing. Dark car interior.",
+      "THE AVERAGE SOUTH AFRICAN SPENDS 3,000 TO 5,000 RAND A MONTH ON FUEL",
+      "pan_up"
+    ],
+    [
+      "s03",
+      "money falling into a petrol tank, disappearing. Dramatic visual.",
+      "THAT'S 60,000 RAND A YEAR STRAIGHT INTO THE TANK",
+      "pan_down"
+    ],
+    [
+      "s04",
+      "watching fuel price board increase at station. Frustrated expression.",
+      "EVERY TIME FUEL GOES UP YOUR SALARY DOESN'T",
+      "zoom_in"
+    ],
+    [
+      "s05",
+      "sitting in traffic on highway, thinking about costs. Urban SA setting.",
+      "YOUR ROUTE COSTS MONEY YOUR DRIVING STYLE COSTS MONEY",
+      "pan_up"
+    ],
+    [
+      "s06",
+      "aggressive driving vs smooth driving comparison. Dashboard showing fuel gauge.",
+      "SMOOTH DRIVING SAVES YOU HUNDREDS A MONTH",
+      "zoom_in"
+    ],
+    [
+      "s07",
+      "carpooling with colleague, both laughing, splitting costs. Morning commute.",
+      "CARPOOLING WITH ONE COLLEAGUE CUTS YOUR FUEL BILL IN HALF",
+      "pan_down"
+    ],
+    [
+      "s08",
+      "filling up at petrol station mid-week, smart timing. Satisfied expression.",
+      "FILL UP ON WEDNESDAYS BEFORE A PRICE INCREASE",
+      "zoom_in"
+    ],
+    [
+      "s09",
+      "tracking fuel spend in notebook or app. Shocked but determined.",
+      "TRACK YOUR MONTHLY FUEL SPEND FOR 30 DAYS",
+      "pan_up"
+    ],
+    [
+      "s10",
+      "counting saved money from fuel savings. Warm golden home setting. Smiling.",
+      "SMALL CHANGES REAL MONEY BACK IN YOUR POCKET EVERY MONTH",
+      "zoom_in"
+    ]
+  ],
+  "description": "petrol is silently eating your salary every month. here's how to fight back. #money #southafrica #finance #rands #petrol #fuelprices #moneytok"
+}

@@ -1,0 +1,108 @@
+{
+  "title": "You're Spending Money To Look Rich On Social Media",
+  "script": [
+    [
+      "s01",
+      "You ordered that meal because it looked good on Instagram."
+    ],
+    [
+      "s02",
+      "You bought that outfit for the photo. Not to wear again."
+    ],
+    [
+      "s03",
+      "You drove to that spot just for the content."
+    ],
+    [
+      "s04",
+      "This is called performative spending. And it is making you broke."
+    ],
+    [
+      "s05",
+      "South Africans spend an estimated 15% of their income on appearance-based purchases."
+    ],
+    [
+      "s06",
+      "Things bought not for the thing. But for how it makes them look online."
+    ],
+    [
+      "s07",
+      "The algorithm rewards fake rich. Real wealth is invisible. It sits in accounts."
+    ],
+    [
+      "s08",
+      "Nobody posts their savings account balance. But that's where real wealth lives."
+    ],
+    [
+      "s09",
+      "Next time you're about to buy something. Ask yourself. Would I buy this if nobody could see it?"
+    ],
+    [
+      "s10",
+      "If the answer is no. Put it back."
+    ]
+  ],
+  "scenes": [
+    [
+      "s01",
+      "ordering expensive food and immediately taking phone photo before eating.",
+      "YOU ORDERED THAT MEAL BECAUSE IT LOOKED GOOD ON INSTAGRAM",
+      "zoom_in"
+    ],
+    [
+      "s02",
+      "buying outfit, wearing it once for photo, never again. Closet full of once-worn.",
+      "YOU BOUGHT THAT OUTFIT FOR THE PHOTO NOT TO WEAR AGAIN",
+      "pan_up"
+    ],
+    [
+      "s03",
+      "driving to a scenic spot just to take content. Phone out immediately on arrival.",
+      "YOU DROVE THERE JUST FOR THE CONTENT",
+      "pan_down"
+    ],
+    [
+      "s04",
+      "spending money, checking likes, dopamine hit. Dark addictive loop.",
+      "THIS IS PERFORMATIVE SPENDING AND IT IS MAKING YOU BROKE",
+      "zoom_in"
+    ],
+    [
+      "s05",
+      "stat on screen: 15% of income on appearance-based purchases. Shocking.",
+      "SOUTH AFRICANS SPEND 15% OF INCOME ON HOW THEY LOOK ONLINE",
+      "pan_up"
+    ],
+    [
+      "s06",
+      "buying things for how they look not for function or joy. Empty feeling.",
+      "THINGS BOUGHT NOT FOR THE THING BUT FOR HOW IT LOOKS",
+      "zoom_in"
+    ],
+    [
+      "s07",
+      "algorithm showing fake rich content. Real wealth hidden in bank accounts.",
+      "THE ALGORITHM REWARDS FAKE RICH REAL WEALTH IS INVISIBLE",
+      "pan_down"
+    ],
+    [
+      "s08",
+      "someone's savings account balance not posted. Hidden real wealth concept.",
+      "NOBODY POSTS THEIR SAVINGS BALANCE BUT THAT'S WHERE WEALTH LIVES",
+      "zoom_in"
+    ],
+    [
+      "s09",
+      "standing in shop, holding item, asking the honest question.",
+      "WOULD I BUY THIS IF NOBODY COULD SEE IT",
+      "pan_up"
+    ],
+    [
+      "s10",
+      "putting item back on shelf. Walking away. Empowered choice. Golden light.",
+      "IF THE ANSWER IS NO PUT IT BACK",
+      "zoom_in"
+    ]
+  ],
+  "description": "social media is making South Africans spend money they don't have to impress people they don't like. #money #southafrica #finance #rands #socialmedia #moneytok #broke"
+}

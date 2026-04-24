@@ -1,0 +1,108 @@
+{
+  "title": "You Can't Afford That Holiday",
+  "script": [
+    [
+      "s01",
+      "You booked a holiday you can't afford."
+    ],
+    [
+      "s02",
+      "You put it on credit. Or a personal loan. Or buy now pay later."
+    ],
+    [
+      "s03",
+      "And you came back more broke than when you left."
+    ],
+    [
+      "s04",
+      "A 10,000 rand holiday on a credit card at 22% interest takes 18 months to pay off."
+    ],
+    [
+      "s05",
+      "And costs you 13,000 rand by the time it's done."
+    ],
+    [
+      "s06",
+      "A holiday you're still paying for long after you've forgotten the trip."
+    ],
+    [
+      "s07",
+      "Save for the holiday first. Then go."
+    ],
+    [
+      "s08",
+      "200 rand a week for a year is 10,400 rand. Cash. No interest. No debt."
+    ],
+    [
+      "s09",
+      "Or go local. The Western Cape. The Drakensberg. Mozambique is cheaper than Bali."
+    ],
+    [
+      "s10",
+      "Experiences should enrich your life. Not enslave your future self to debt."
+    ]
+  ],
+  "scenes": [
+    [
+      "s01",
+      "packing bags excitedly for holiday. Credit card prominently visible.",
+      "YOU BOOKED A HOLIDAY YOU CAN'T AFFORD",
+      "zoom_in"
+    ],
+    [
+      "s02",
+      "swiping credit card at airport check-in. Smile hiding worry.",
+      "YOU PUT IT ON CREDIT OR BUY NOW PAY LATER",
+      "pan_up"
+    ],
+    [
+      "s03",
+      "coming back from holiday, looking at bank account. More broke than before.",
+      "YOU CAME BACK MORE BROKE THAN WHEN YOU LEFT",
+      "pan_down"
+    ],
+    [
+      "s04",
+      "credit card statement for holiday showing interest accumulating. Dark kitchen.",
+      "A 10,000 RAND HOLIDAY AT 22% TAKES 18 MONTHS TO PAY OFF",
+      "zoom_in"
+    ],
+    [
+      "s05",
+      "total cost calculator showing 13,000 rand for a 10,000 rand trip.",
+      "IT COSTS YOU 13,000 RAND BY THE TIME YOU'RE DONE",
+      "pan_up"
+    ],
+    [
+      "s06",
+      "holiday memories faded but debt still on statement months later.",
+      "A HOLIDAY YOU'RE PAYING FOR LONG AFTER YOU FORGOT THE TRIP",
+      "zoom_in"
+    ],
+    [
+      "s07",
+      "putting holiday money into savings jar first. Disciplined approach.",
+      "SAVE FOR THE HOLIDAY FIRST THEN GO",
+      "pan_down"
+    ],
+    [
+      "s08",
+      "weekly savings of 200 rand adding up to 10,400. Simple calendar visual.",
+      "200 RAND A WEEK FOR A YEAR IS 10,400 RAND CASH NO INTEREST",
+      "zoom_in"
+    ],
+    [
+      "s09",
+      "road trip in South Africa, Western Cape scenery, beautiful and affordable.",
+      "GO LOCAL DRAKENSBERG WESTERN CAPE MOZAMBIQUE IS CHEAPER THAN BALI",
+      "pan_up"
+    ],
+    [
+      "s10",
+      "enjoying earned holiday with no financial stress. Warm golden sunset freedom.",
+      "EXPERIENCES SHOULD ENRICH YOUR LIFE NOT ENSLAVE YOUR FUTURE",
+      "zoom_in"
+    ]
+  ],
+  "description": "putting a holiday on credit is one of the most expensive mistakes you can make. #money #southafrica #finance #rands #holiday #moneytok #debt"
+}

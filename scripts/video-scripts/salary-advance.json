@@ -1,0 +1,118 @@
+{
+  "title": "Salary Advances Are A Debt Trap",
+  "script": [
+    [
+      "s01",
+      "Your employer offers salary advances. Your payroll app offers early access."
+    ],
+    [
+      "s02",
+      "Feels like free money. It is not free money."
+    ],
+    [
+      "s03",
+      "You borrow 3,000 rand before payday."
+    ],
+    [
+      "s04",
+      "Payday comes. 3,000 is gone before you even see it."
+    ],
+    [
+      "s05",
+      "Now you're short again. So you advance again."
+    ],
+    [
+      "s06",
+      "This is called chasing your tail. Millions of South Africans do it every month."
+    ],
+    [
+      "s07",
+      "The only way out is to break the cycle once."
+    ],
+    [
+      "s08",
+      "Take one month where you do not advance. It will be painful. Do it anyway."
+    ],
+    [
+      "s09",
+      "Sell something. Borrow from family. Cut everything that month."
+    ],
+    [
+      "s10",
+      "One painful month resets the whole cycle."
+    ],
+    [
+      "s11",
+      "Freedom from your salary advance is worth more than you think."
+    ]
+  ],
+  "scenes": [
+    [
+      "s01",
+      "payroll app showing salary advance option. Tempting, easy button.",
+      "YOUR EMPLOYER OFFERS SALARY ADVANCES YOUR APP OFFERS EARLY ACCESS",
+      "zoom_in"
+    ],
+    [
+      "s02",
+      "free money illusion. Character smiling at advance, not seeing the trap.",
+      "FEELS LIKE FREE MONEY IT IS NOT FREE MONEY",
+      "pan_up"
+    ],
+    [
+      "s03",
+      "taking 3000 rand advance, feeling relief. But trap is springing.",
+      "YOU BORROW 3,000 RAND BEFORE PAYDAY",
+      "pan_down"
+    ],
+    [
+      "s04",
+      "payday arrives, 3000 already deducted before seeing salary. Devastated.",
+      "PAYDAY COMES 3,000 GONE BEFORE YOU EVEN SEE IT",
+      "zoom_in"
+    ],
+    [
+      "s05",
+      "needing advance again the following month. Same cycle repeating.",
+      "NOW YOU'RE SHORT AGAIN SO YOU ADVANCE AGAIN",
+      "pan_up"
+    ],
+    [
+      "s06",
+      "chasing tail metaphor. Trapped on a hamster wheel. Dark setting.",
+      "CHASING YOUR TAIL MILLIONS OF SOUTH AFRICANS DO THIS EVERY MONTH",
+      "zoom_in"
+    ],
+    [
+      "s07",
+      "breaking cycle concept. One brave decision to stop. Determined face.",
+      "THE ONLY WAY OUT IS TO BREAK THE CYCLE ONCE",
+      "pan_down"
+    ],
+    [
+      "s08",
+      "gritting teeth through a tough month. No advance. Hard but doable.",
+      "ONE MONTH WITHOUT ADVANCING PAINFUL BUT DO IT ANYWAY",
+      "zoom_in"
+    ],
+    [
+      "s09",
+      "selling item, calling family, cutting expenses for one month.",
+      "SELL SOMETHING BORROW FROM FAMILY CUT EVERYTHING THAT MONTH",
+      "pan_up"
+    ],
+    [
+      "s10",
+      "one month reset complete. Back on track. New financial starting point.",
+      "ONE PAINFUL MONTH RESETS THE WHOLE CYCLE",
+      "zoom_in"
+    ],
+    [
+      "s11",
+      "living paycheck free, money arriving fresh each month. Golden freedom glow.",
+      "FREEDOM FROM SALARY ADVANCE IS WORTH MORE THAN YOU THINK",
+      "pan_down"
+    ]
+  ],
+  "description": "salary advances feel like a lifeline but they keep you trapped every single month. #money #southafrica #finance #rands #salary #moneytok #debt"
+}

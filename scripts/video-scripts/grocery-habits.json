@@ -1,0 +1,108 @@
+{
+  "title": "You're Wasting Thousands At The Supermarket",
+  "script": [
+    [
+      "s01",
+      "The average South African household wastes 30% of its grocery budget."
+    ],
+    [
+      "s02",
+      "You buy things you don't need. You buy things that go off. You buy for convenience."
+    ],
+    [
+      "s03",
+      "That's 1,500 rand a month wasted in a 5,000 rand grocery budget."
+    ],
+    [
+      "s04",
+      "18,000 rand a year thrown in the bin. Literally."
+    ],
+    [
+      "s05",
+      "Shop with a list. Never hungry. Never tired."
+    ],
+    [
+      "s06",
+      "Buy store brands. Same product. Half the price. Checkers house brand beats most name brands."
+    ],
+    [
+      "s07",
+      "Freeze what you won't use in three days. Meal prep on Sundays."
+    ],
+    [
+      "s08",
+      "Sixty60 and Pick n Pay ASAP are convenience taxes. Use them sparingly."
+    ],
+    [
+      "s09",
+      "Cut your grocery bill by 20% this month without eating less."
+    ],
+    [
+      "s10",
+      "1,000 rand saved on groceries is 1,000 rand working for your future."
+    ]
+  ],
+  "scenes": [
+    [
+      "s01",
+      "supermarket trolley full of food, half of which will be thrown away. Waste scene.",
+      "THE AVERAGE SOUTH AFRICAN HOUSEHOLD WASTES 30% OF GROCERY BUDGET",
+      "zoom_in"
+    ],
+    [
+      "s02",
+      "impulse buying at supermarket: snacks, extras, convenience items not on list.",
+      "YOU BUY THINGS YOU DON'T NEED THINGS THAT GO OFF THINGS FOR CONVENIENCE",
+      "pan_up"
+    ],
+    [
+      "s03",
+      "calculating 30% of 5000 rand grocery budget = 1500 rand wasted. Shocking.",
+      "THAT'S 1,500 RAND A MONTH WASTED IN A 5,000 RAND BUDGET",
+      "pan_down"
+    ],
+    [
+      "s04",
+      "food literally going in the bin. Expensive waste visual.",
+      "18,000 RAND A YEAR THROWN IN THE BIN LITERALLY",
+      "zoom_in"
+    ],
+    [
+      "s05",
+      "shopping with a list, not hungry, focused. Efficient supermarket trip.",
+      "SHOP WITH A LIST NEVER HUNGRY NEVER TIRED",
+      "pan_up"
+    ],
+    [
+      "s06",
+      "store brand vs name brand comparison. Same product, half the price.",
+      "BUY STORE BRANDS SAME PRODUCT HALF THE PRICE",
+      "zoom_in"
+    ],
+    [
+      "s07",
+      "meal prepping on Sunday, freezing food, organised fridge.",
+      "FREEZE WHAT YOU WON'T USE MEAL PREP ON SUNDAYS",
+      "pan_down"
+    ],
+    [
+      "s08",
+      "Sixty60 app with convenience fee shown. Use sparingly advice.",
+      "SIXTY60 AND PICK N PAY ASAP ARE CONVENIENCE TAXES USE SPARINGLY",
+      "zoom_in"
+    ],
+    [
+      "s09",
+      "smaller grocery bill at checkout, same amount of food. Smart shopping.",
+      "CUT YOUR GROCERY BILL BY 20% WITHOUT EATING LESS",
+      "pan_up"
+    ],
+    [
+      "s10",
+      "saved 1000 rands going straight into savings. Grocery savings = future wealth.",
+      "1,000 RAND SAVED ON GROCERIES IS 1,000 RAND WORKING FOR YOUR FUTURE",
+      "zoom_in"
+    ]
+  ],
+  "description": "South Africans are wasting thousands of rands at the supermarket every single month. here's how to stop. #money #southafrica #finance #rands #groceries #moneytok #budgeting"
+}

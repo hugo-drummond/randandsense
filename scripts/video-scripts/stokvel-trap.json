@@ -1,0 +1,118 @@
+{
+  "title": "Your Stokvel Is Not Building Wealth",
+  "script": [
+    [
+      "s01",
+      "Stokvels are a South African tradition. But most of them are done wrong."
+    ],
+    [
+      "s02",
+      "You contribute 500 rand a month. 10 members. 5,000 rand every month paid out."
+    ],
+    [
+      "s03",
+      "Sounds great. But you get your 5,000 once a year. And you spend it in a week."
+    ],
+    [
+      "s04",
+      "On food. On clothes. On things you didn't budget for."
+    ],
+    [
+      "s05",
+      "And then next month you're back to contributing."
+    ],
+    [
+      "s06",
+      "A stokvel is a forced savings tool. Not a wealth tool. There is a difference."
+    ],
+    [
+      "s07",
+      "What if your stokvel invested instead of paying out?"
+    ],
+    [
+      "s08",
+      "500 rand per member per month. Invested in an index fund for 5 years."
+    ],
+    [
+      "s09",
+      "That R500 becomes R40,000 per person instead of a December payout."
+    ],
+    [
+      "s10",
+      "Talk to your stokvel about investing instead of spending."
+    ],
+    [
+      "s11",
+      "Real wealth is built slowly. Not spent quickly."
+    ]
+  ],
+  "scenes": [
+    [
+      "s01",
+      "stokvel meeting in a home, friends contributing money. Warm community setting.",
+      "STOKVELS ARE SOUTH AFRICAN TRADITION BUT MOST ARE DONE WRONG",
+      "zoom_in"
+    ],
+    [
+      "s02",
+      "calculating stokvel contributions and payout. Money pooling together.",
+      "500 RAND A MONTH 10 MEMBERS 5,000 RAND PAID OUT MONTHLY",
+      "pan_up"
+    ],
+    [
+      "s03",
+      "receiving 5000 rand payout, excited. But spending it in one week.",
+      "YOU GET YOUR 5,000 ONCE A YEAR AND SPEND IT IN A WEEK",
+      "pan_down"
+    ],
+    [
+      "s04",
+      "buying groceries, clothes, random items with stokvel money. Instant spending.",
+      "ON FOOD ON CLOTHES ON THINGS YOU DIDN'T BUDGET FOR",
+      "zoom_in"
+    ],
+    [
+      "s05",
+      "contributing again next month, cycle repeating. Same position as before.",
+      "AND NEXT MONTH YOU'RE BACK TO CONTRIBUTING",
+      "pan_up"
+    ],
+    [
+      "s06",
+      "savings tool vs wealth building tool comparison. Two different outcomes.",
+      "A STOKVEL IS FORCED SAVINGS NOT WEALTH BUILDING THERE'S A DIFFERENCE",
+      "zoom_in"
+    ],
+    [
+      "s07",
+      "stokvel members discussing investing instead of payouts. New idea energy.",
+      "WHAT IF YOUR STOKVEL INVESTED INSTEAD OF PAYING OUT",
+      "pan_down"
+    ],
+    [
+      "s08",
+      "index fund on phone screen, stokvel money going in monthly. Smart investing.",
+      "500 RAND PER MEMBER INVESTED IN INDEX FUND FOR 5 YEARS",
+      "zoom_in"
+    ],
+    [
+      "s09",
+      "R40,000 per person displayed. Comparison to December payout. Shock and awe.",
+      "THAT R500 BECOMES R40,000 EACH INSTEAD OF A DECEMBER PAYOUT",
+      "pan_up"
+    ],
+    [
+      "s10",
+      "stokvel members agreeing to invest together. Community wealth building.",
+      "TALK TO YOUR STOKVEL ABOUT INVESTING INSTEAD OF SPENDING",
+      "zoom_in"
+    ],
+    [
+      "s11",
+      "five years later, stokvel members wealthy together. Golden warm glow.",
+      "REAL WEALTH IS BUILT SLOWLY NOT SPENT QUICKLY",
+      "pan_down"
+    ]
+  ],
+  "description": "your stokvel is keeping you in the same position every year. here's how to fix it. #money #southafrica #finance #rands #stokvel #moneytok #investing"
+}
