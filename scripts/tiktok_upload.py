@@ -8,13 +8,13 @@ Usage:
   python3 tiktok_upload.py foo.mp4  # upload specific file
 """
 
-import base64, hashlib, http.server, json, os, sys, threading, time, webbrowser, secrets, requests
+import base64, hashlib, json, sys, time, secrets, requests
 from pathlib import Path
 from urllib.parse import urlparse, parse_qs
 
 CLIENT_KEY    = "${TIKTOK_CLIENT_KEY}"
 CLIENT_SECRET = "${TIKTOK_CLIENT_SECRET}"
-REDIRECT_URI  = "http://localhost:8080/callback"
+REDIRECT_URI  = "https://originstudio.co.za/callback"
 SCOPES        = "video.upload,video.publish"
 
 VIDEOS_DIR    = Path.home() / "Desktop/videos"
@@ -55,18 +55,6 @@ def refresh_token_if_needed():
 
 # ── OAuth flow ────────────────────────────────────────────────────────────────
 
-_auth_code = None
-
-class CallbackHandler(http.server.BaseHTTPRequestHandler):
-    def do_GET(self):
-        global _auth_code
-        qs = parse_qs(urlparse(self.path).query)
-        _auth_code = qs.get("code", [None])[0]
-        self.send_response(200)
-        self.end_headers()
-        self.wfile.write(b"<h1>Authorised! You can close this tab.</h1>")
-    def log_message(self, *_): pass
-
 def pkce_pair():
     verifier = secrets.token_urlsafe(64)
     challenge = base64.urlsafe_b64encode(
@@ -75,7 +63,8 @@ def pkce_pair():
     return verifier, challenge
 
 def do_oauth():
-    global _auth_code
+    from playwright.sync_api import sync_playwright
+
     state = secrets.token_urlsafe(16)
     code_verifier, code_challenge = pkce_pair()
 
@@ -89,29 +78,35 @@ def do_oauth():
         f"&code_challenge={code_challenge}"
         f"&code_challenge_method=S256"
     )
-    server = http.server.HTTPServer(("localhost", 8080), CallbackHandler)
-    t = threading.Thread(target=server.serve_forever)
-    t.daemon = True
-    t.start()
 
-    print(f"\nOpening TikTok auth page…")
-    print(f"If it doesn't open: {auth_url}\n")
-    webbrowser.open(auth_url)
+    print(f"\nOpening TikTok auth page…\n")
+    auth_code = None
 
-    for _ in range(300):
-        if _auth_code:
-            break
-        time.sleep(1)
-    server.shutdown()
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=False)
+        page = browser.new_page()
+        page.goto(auth_url)
 
-    if not _auth_code:
-        print("✗ Auth timed out")
+        # Wait for redirect to originstudio.co.za/callback
+        print("Waiting for you to log in…")
+        try:
+            page.wait_for_url("https://originstudio.co.za/callback*", timeout=120_000)
+            url = page.url
+            qs = parse_qs(urlparse(url).query)
+            auth_code = qs.get("code", [None])[0]
+        except Exception as e:
+            print(f"✗ Auth timed out or failed: {e}")
+        finally:
+            browser.close()
+
+    if not auth_code:
+        print("✗ No auth code received")
         sys.exit(1)
 
     r = requests.post(f"{API}/oauth/token/", data={
         "client_key": CLIENT_KEY,
         "client_secret": CLIENT_SECRET,
-        "code": _auth_code,
+        "code": auth_code,
         "grant_type": "authorization_code",
         "redirect_uri": REDIRECT_URI,
         "code_verifier": code_verifier,
