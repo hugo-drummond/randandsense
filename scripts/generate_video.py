@@ -40,7 +40,7 @@ print('Voice...', end=' ', flush=True)
 ft = ' ... '.join([t for _,t in data['script']])
 for a in range(5):
     try:
-        r=requests.post(tts_url,json={'system_instruction':{'parts':[{'text':'You are a young South African man speaking in a South African English accent. Keep the accent consistent and South African throughout — not British, not American.'}]},'contents':[{'parts':[{'text':ft}]}],'generationConfig':{'responseModalities':['AUDIO'],'speechConfig':{'voiceConfig':{'prebuiltVoiceConfig':{'voiceName':'Charon'}}}}},timeout=120)
+        r=requests.post(tts_url,json={'contents':[{'parts':[{'text':ft}]}],'generationConfig':{'responseModalities':['AUDIO'],'speechConfig':{'voiceConfig':{'prebuiltVoiceConfig':{'voiceName':'Charon'}}}}},timeout=120)
         if r.status_code==200 and 'candidates' in r.json():
             pcm=base64.b64decode(r.json()['candidates'][0]['content']['parts'][0]['inlineData']['data'])
             with open(f'{work_dir}/v.pcm','wb') as f: f.write(pcm)
