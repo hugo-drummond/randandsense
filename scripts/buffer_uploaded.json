@@ -1,0 +1,62 @@
+{
+  "broke-people": {
+    "post_id": "69eb7d8117bf951a531446bc",
+    "date": "2026-04-25",
+    "scheduled_at": "2026-04-25T19:00:00+02:00",
+    "video_url": "https://smjyhevejwsprlzqhnvn.supabase.co/storage/v1/object/public/clips/rands/broke-people.mp4"
+  },
+  "buy-now-pay-later": {
+    "post_id": "69eb7d89238dc0cc7afe4f12",
+    "date": "2026-04-26",
+    "scheduled_at": "2026-04-26T19:00:00+02:00",
+    "video_url": "https://smjyhevejwsprlzqhnvn.supabase.co/storage/v1/object/public/clips/rands/buy-now-pay-later.mp4"
+  },
+  "car-broke": {
+    "post_id": "69eb7d8f238dc0cc7afe4f38",
+    "date": "2026-04-27",
+    "scheduled_at": "2026-04-27T19:00:00+02:00",
+    "video_url": "https://smjyhevejwsprlzqhnvn.supabase.co/storage/v1/object/public/clips/rands/car-broke.mp4"
+  },
+  "car-insurance": {
+    "post_id": "69eb7d96238dc0cc7afe4f5e",
+    "date": "2026-04-28",
+    "scheduled_at": "2026-04-28T19:00:00+02:00",
+    "video_url": "https://smjyhevejwsprlzqhnvn.supabase.co/storage/v1/object/public/clips/rands/car-insurance.mp4"
+  },
+  "coffee-habit": {
+    "post_id": "69eb7d9c17bf951a5314479b",
+    "date": "2026-04-29",
+    "scheduled_at": "2026-04-29T19:00:00+02:00",
+    "video_url": "https://smjyhevejwsprlzqhnvn.supabase.co/storage/v1/object/public/clips/rands/coffee-habit.mp4"
+  },
+  "data-airtime": {
+    "post_id": "69eb7da4238dc0cc7afe4f84",
+    "date": "2026-04-30",
+    "scheduled_at": "2026-04-30T19:00:00+02:00",
+    "video_url": "https://smjyhevejwsprlzqhnvn.supabase.co/storage/v1/object/public/clips/rands/data-airtime.mp4"
+  },
+  "electricity-costs": {
+    "post_id": "69eb7dab17bf951a531447c1",
+    "date": "2026-05-01",
+    "scheduled_at": "2026-05-01T19:00:00+02:00",
+    "video_url": "https://smjyhevejwsprlzqhnvn.supabase.co/storage/v1/object/public/clips/rands/electricity-costs.mp4"
+  },
+  "latte-trap": {
+    "post_id": "69eb7db117bf951a531447fa",
+    "date": "2026-05-02",
+    "scheduled_at": "2026-05-02T19:00:00+02:00",
+    "video_url": "https://smjyhevejwsprlzqhnvn.supabase.co/storage/v1/object/public/clips/rands/latte-trap.mp4"
+  },
+  "medical-aid": {
+    "post_id": "69eb7db7238dc0cc7afe5004",
+    "date": "2026-05-03",
+    "scheduled_at": "2026-05-03T19:00:00+02:00",
+    "video_url": "https://smjyhevejwsprlzqhnvn.supabase.co/storage/v1/object/public/clips/rands/medical-aid.mp4"
+  },
+  "parents-lied": {
+    "post_id": "69eb7dbd238dc0cc7afe503e",
+    "date": "2026-05-04",
+    "scheduled_at": "2026-05-04T19:00:00+02:00",
+    "video_url": "https://smjyhevejwsprlzqhnvn.supabase.co/storage/v1/object/public/clips/rands/parents-lied.mp4"
+  }
+}

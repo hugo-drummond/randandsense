@@ -1,22 +1,33 @@
 #!/usr/bin/env python3
-"""Schedule videos via Buffer API. Uploads to TikTok (and optionally IG/FB) as drafts or scheduled posts."""
+"""Schedule Rands and Sense videos via Buffer GraphQL API.
+Uploads each video to Supabase Storage (clips/rands/), then creates a
+scheduled post on the TikTok channel at 7PM SAST, one per day.
+"""
 
 import json, sys, time, requests
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-BUFFER_TOKEN = "${BUFFER_TOKEN}"
-HEADERS      = {"Authorization": f"Bearer {BUFFER_TOKEN}"}
-BASE         = "https://api.buffer.com/v2"
+# ── config ─────────────────────────────────────────────────────────────────────
 
-VIDEOS_DIR   = Path.home() / "Desktop/videos"
-SCRIPTS_DIR  = Path.home() / "randandsense/scripts/video-scripts"
-LOG_FILE     = Path.home() / "randandsense/scripts/buffer_uploaded.json"
+BUFFER_TOKEN  = "${BUFFER_TOKEN}"
+TIKTOK_CH     = "69eb7422031bfa423c3b762e"
+GQL           = "https://api.buffer.com/graphql"
+BUF_HEADERS   = {"Authorization": f"Bearer {BUFFER_TOKEN}", "Content-Type": "application/json"}
 
-SAST         = timezone(timedelta(hours=2))
-POST_HOUR    = 19  # 7PM SAST
+SUPABASE_URL  = "https://smjyhevejwsprlzqhnvn.supabase.co"
+ANON_KEY      = "${SUPABASE_ANON_KEY}"
+BUCKET        = "clips"
+FOLDER        = "rands"
 
-# ── helpers ───────────────────────────────────────────────────────────────────
+VIDEOS_DIR    = Path.home() / "Desktop/videos"
+SCRIPTS_DIR   = Path.home() / "randandsense/scripts/video-scripts"
+LOG_FILE      = Path.home() / "randandsense/scripts/buffer_uploaded.json"
+
+SAST          = timezone(timedelta(hours=2))
+POST_HOUR     = 19
+
+# ── helpers ─────────────────────────────────────────────────────────────────────
 
 def load_log():
     return json.loads(LOG_FILE.read_text()) if LOG_FILE.exists() else {}
@@ -30,63 +41,65 @@ def get_caption(name):
         return json.loads(f.read_text()).get("description", "")
     return ""
 
-def get_profiles():
-    r = requests.get(f"{BASE}/profiles", headers=HEADERS)
-    r.raise_for_status()
-    return r.json().get("data", [])
-
-def upload_media(video_path):
-    """Upload video to Buffer CDN, return media_id."""
-    size = video_path.stat().st_size
-
-    # 1. request upload URL
-    r = requests.post(f"{BASE}/media/upload-url", headers=HEADERS, json={
-        "name": video_path.name,
-        "size": size,
-        "mime_type": "video/mp4",
-    })
-    if r.status_code not in (200, 201):
-        print(f"    ✗ upload URL failed: {r.status_code} {r.text[:200]}")
-        return None
-
-    data      = r.json().get("data", {})
-    upload_url = data.get("upload_url")
-    media_id   = data.get("id") or data.get("media_id")
-
-    if not upload_url:
-        print(f"    ✗ no upload_url in response: {r.text[:200]}")
-        return None
-
-    # 2. PUT video to CDN
-    print(f"    uploading {size//1024//1024}MB...", end=" ", flush=True)
+def upload_to_supabase(video_path):
+    """Upload video to Supabase Storage, return public URL."""
+    dest = f"{FOLDER}/{video_path.name}"
+    url  = f"{SUPABASE_URL}/storage/v1/object/{BUCKET}/{dest}"
+    print(f"    uploading {video_path.stat().st_size // 1024 // 1024}MB to Supabase...", end=" ", flush=True)
     with open(video_path, "rb") as f:
-        r2 = requests.put(upload_url, data=f, headers={"Content-Type": "video/mp4"}, timeout=300)
-    if r2.status_code not in (200, 201, 204):
-        print(f"✗ PUT failed: {r2.status_code}")
-        return None
-    print("uploaded")
-    return media_id
-
-def schedule_post(profile_id, caption, media_id, scheduled_at):
-    """Create a scheduled post on Buffer."""
-    body = {
-        "profile_id": profile_id,
-        "text": caption,
-        "scheduled_at": scheduled_at.isoformat(),
-    }
-    if media_id:
-        body["media"] = {"id": media_id}
-
-    r = requests.post(f"{BASE}/posts", headers=HEADERS, json=body)
+        r = requests.post(
+            url,
+            headers={"Authorization": f"Bearer {ANON_KEY}", "Content-Type": "video/mp4"},
+            data=f,
+            timeout=300,
+        )
     if r.status_code in (200, 201):
-        post_id = r.json().get("data", {}).get("id", "?")
-        return post_id
-    print(f"    ✗ post failed: {r.status_code} {r.text[:300]}")
+        print("uploaded")
+        return f"{SUPABASE_URL}/storage/v1/object/public/{BUCKET}/{dest}"
+    # already exists — just return the URL
+    if r.status_code == 400 and "already exists" in r.text:
+        print("already uploaded")
+        return f"{SUPABASE_URL}/storage/v1/object/public/{BUCKET}/{dest}"
+    print(f"✗ {r.status_code} {r.text[:200]}")
+    return None
+
+CREATE_POST = """
+mutation CreatePost($input: CreatePostInput!) {
+  createPost(input: $input) {
+    ... on PostActionSuccess { post { id dueAt } }
+    ... on InvalidInputError  { message }
+    ... on UnauthorizedError  { message }
+    ... on LimitReachedError  { message }
+    ... on RestProxyError     { message }
+    ... on UnexpectedError    { message }
+  }
+}
+"""
+
+def schedule_buffer_post(video_url, caption, scheduled_at):
+    variables = {
+        "input": {
+            "channelId": TIKTOK_CH,
+            "text": caption,
+            "schedulingType": "automatic",
+            "dueAt": scheduled_at.isoformat(),
+            "mode": "customScheduled",
+            "assets": {"videos": [{"url": video_url}]},
+        }
+    }
+    r = requests.post(GQL, headers=BUF_HEADERS, json={"query": CREATE_POST, "variables": variables})
+    if r.status_code != 200:
+        print(f"    ✗ GQL error {r.status_code}: {r.text[:300]}")
+        return None
+    result = r.json().get("data", {}).get("createPost", {})
+    post = result.get("post")
+    if post:
+        return post.get("id")
+    print(f"    ✗ {result.get('message', result)}")
     return None
 
 def build_schedule(videos, existing):
-    """Assign 7PM SAST slots starting tomorrow, skipping used dates."""
-    used   = set(v["date"] for v in existing.values())
+    used   = {v["date"] for v in existing.values()}
     today  = datetime.now(SAST).date()
     result = {}
     day    = 1
@@ -100,33 +113,10 @@ def build_schedule(videos, existing):
                 break
     return result
 
-# ── main ──────────────────────────────────────────────────────────────────────
+# ── main ────────────────────────────────────────────────────────────────────────
 
 def main():
-    log = load_log()
-
-    # get profiles
-    print("Fetching Buffer profiles...")
-    profiles = get_profiles()
-    if not profiles:
-        print("✗ No profiles found. Make sure TikTok is connected in Buffer.")
-        sys.exit(1)
-
-    print("Connected profiles:")
-    for p in profiles:
-        print(f"  [{p['id']}] {p.get('service','?')} — {p.get('username') or p.get('name','?')}")
-
-    # find TikTok profile
-    tiktok = [p for p in profiles if p.get("service","").lower() == "tiktok"]
-    if not tiktok:
-        print("\n✗ No TikTok profile connected in Buffer.")
-        print("Connect your TikTok account at buffer.com then re-run.")
-        sys.exit(1)
-
-    profile_id = tiktok[0]["id"]
-    print(f"\nUsing TikTok profile: {tiktok[0].get('username','?')} ({profile_id})\n")
-
-    # determine which videos to schedule
+    log         = load_log()
     all_videos  = sorted(f.stem for f in VIDEOS_DIR.glob("*.mp4"))
     unscheduled = [v for v in all_videos if v not in log]
 
@@ -137,27 +127,35 @@ def main():
     print(f"{len(unscheduled)} videos to schedule:")
     for v in unscheduled:
         print(f"  {v}")
+    print()
 
     schedule = build_schedule(unscheduled, log)
-    print()
 
     for name, sched_dt in schedule.items():
         video_path = VIDEOS_DIR / f"{name}.mp4"
         caption    = get_caption(name)
         print(f"[{name}] → {sched_dt.strftime('%d %b %Y %H:%M')} SAST")
 
-        media_id = upload_media(video_path)
+        video_url = upload_to_supabase(video_path)
+        if not video_url:
+            print("    ✗ upload failed, skipping")
+            continue
 
-        post_id = schedule_post(profile_id, caption, media_id, sched_dt)
+        post_id = schedule_buffer_post(video_url, caption, sched_dt)
         if post_id:
-            log[name] = {"post_id": post_id, "date": str(sched_dt.date()), "scheduled_at": sched_dt.isoformat()}
+            log[name] = {
+                "post_id": post_id,
+                "date": str(sched_dt.date()),
+                "scheduled_at": sched_dt.isoformat(),
+                "video_url": video_url,
+            }
             save_log(log)
-            print(f"    ✓ scheduled (post_id={post_id})")
+            print(f"    ✓ scheduled (id={post_id})")
         else:
-            print(f"    ✗ failed — skipping")
-        time.sleep(1)
+            print(f"    ✗ Buffer post failed")
+        time.sleep(2)
 
-    print(f"\n✓ Done!")
+    print("\n✓ Done!")
 
 if __name__ == "__main__":
     main()
