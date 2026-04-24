@@ -219,9 +219,10 @@ def main():
             print(f"✓ publish_id={publish_id}")
             uploaded.append(name)
             save_uploaded(uploaded)
+            time.sleep(15)
         else:
             print("✗ skipped")
-        time.sleep(2)
+            time.sleep(30)
 
     print(f"\n✓ Done! {len(todo)} videos in your TikTok inbox.")
     print("Open TikTok → Inbox → add captions if needed → Post each one.")
