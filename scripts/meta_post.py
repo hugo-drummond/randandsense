@@ -10,7 +10,7 @@ Usage:
 import os, sys, time, requests
 from pathlib import Path
 
-ENV_FILE = Path.home() / "Desktop/env"
+ENV_FILE = Path.home() / "Desktop/Business Documents/Rands and Cents/env"
 GRAPH    = "https://graph.facebook.com/v21.0"
 
 # ── load env ──────────────────────────────────────────────────────────────────
@@ -114,7 +114,7 @@ def post_to_meta(video_url, caption, scheduled_at=None):
     ig_id   = env.get("META_IG_ACCOUNT_ID")
 
     if not all([token, page_id, ig_id]):
-        print("  ✗ Missing Meta credentials in ~/Desktop/env")
+        print("  ✗ Missing Meta credentials in ~/Desktop/Business Documents/Rands and Cents/env")
         return {}
 
     results = {}
