@@ -58,5 +58,11 @@
     "date": "2026-05-04",
     "scheduled_at": "2026-05-04T19:00:00+02:00",
     "video_url": "https://smjyhevejwsprlzqhnvn.supabase.co/storage/v1/object/public/clips/rands/parents-lied.mp4"
+  },
+  "bank-fees": {
+    "post_id": "69ed69fde56655619b92c1b4",
+    "date": "2026-05-05",
+    "scheduled_at": "2026-05-05T19:00:00+02:00",
+    "video_url": "https://smjyhevejwsprlzqhnvn.supabase.co/storage/v1/object/public/clips/rands/bank-fees.mp4"
   }
 }

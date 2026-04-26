@@ -63,6 +63,25 @@ def upload_to_supabase(video_path):
     print(f"✗ {r.status_code} {r.text[:200]}")
     return None
 
+BUFFER_LIMIT = 10
+BUFFER_ORG   = "69eb732798da3108b8960d11"
+
+def get_buffer_queue_count():
+    """Return number of posts currently in Buffer scheduled queue, or None on error."""
+    query = """
+    query {
+      posts(input: {
+        organizationId: "%s",
+        filter: { channelIds: ["%s"], status: [scheduled] }
+      }) { edges { node { id } } }
+    }
+    """ % (BUFFER_ORG, TIKTOK_CH)
+    r = requests.post(GQL, headers=BUF_HEADERS, json={"query": query})
+    if r.status_code != 200:
+        return None
+    edges = r.json().get("data", {}).get("posts", {}).get("edges", [])
+    return len(edges)
+
 CREATE_POST = """
 mutation CreatePost($input: CreatePostInput!) {
   createPost(input: $input) {
@@ -124,12 +143,25 @@ def main():
         print("✓ All videos already scheduled.")
         return
 
-    print(f"{len(unscheduled)} videos to schedule:")
-    for v in unscheduled:
+    queue_count = get_buffer_queue_count()
+    if queue_count is None:
+        print("⚠ Could not fetch Buffer queue count, proceeding anyway...")
+        slots_free = BUFFER_LIMIT
+    else:
+        slots_free = BUFFER_LIMIT - queue_count
+        print(f"Buffer queue: {queue_count}/{BUFFER_LIMIT} ({slots_free} slot{'s' if slots_free != 1 else ''} free)")
+
+    if slots_free <= 0:
+        print("✗ Buffer queue full — will retry next run.")
+        return
+
+    to_schedule = unscheduled[:slots_free]
+    print(f"{len(unscheduled)} unscheduled, scheduling {len(to_schedule)} now:")
+    for v in to_schedule:
         print(f"  {v}")
     print()
 
-    schedule = build_schedule(unscheduled, log)
+    schedule = build_schedule(to_schedule, log)
 
     for name, sched_dt in schedule.items():
         video_path = VIDEOS_DIR / f"{name}.mp4"
