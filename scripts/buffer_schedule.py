@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Schedule Rands and Sense videos via Buffer GraphQL API.
 Uploads each video to Supabase Storage (clips/rands/), then creates a
-scheduled post on the TikTok channel at 7PM SAST, one per day.
+scheduled post on all connected Buffer channels at 7PM SAST, one per day.
 """
 
 import json, sys, time, requests
@@ -11,7 +11,7 @@ from pathlib import Path
 # ── config ─────────────────────────────────────────────────────────────────────
 
 BUFFER_TOKEN  = "${BUFFER_TOKEN}"
-TIKTOK_CH     = "69eb7422031bfa423c3b762e"
+BUFFER_ORG    = "69eb732798da3108b8960d11"
 GQL           = "https://api.buffer.com/graphql"
 BUF_HEADERS   = {"Authorization": f"Bearer {BUFFER_TOKEN}", "Content-Type": "application/json"}
 
@@ -26,6 +26,7 @@ LOG_FILE      = Path.home() / "randandsense/scripts/buffer_uploaded.json"
 
 SAST          = timezone(timedelta(hours=2))
 POST_HOUR     = 19
+BUFFER_LIMIT  = 10  # per channel
 
 # ── helpers ─────────────────────────────────────────────────────────────────────
 
@@ -56,18 +57,31 @@ def upload_to_supabase(video_path):
     if r.status_code in (200, 201):
         print("uploaded")
         return f"{SUPABASE_URL}/storage/v1/object/public/{BUCKET}/{dest}"
-    # already exists — just return the URL
     if r.status_code == 400 and "already exists" in r.text:
         print("already uploaded")
         return f"{SUPABASE_URL}/storage/v1/object/public/{BUCKET}/{dest}"
     print(f"✗ {r.status_code} {r.text[:200]}")
     return None
 
-BUFFER_LIMIT = 10
-BUFFER_ORG   = "69eb732798da3108b8960d11"
+# ── Buffer channel discovery ─────────────────────────────────────────────────
 
-def get_buffer_queue_count():
-    """Return number of posts currently in Buffer scheduled queue, or None on error."""
+def get_connected_channels():
+    """Return list of {id, displayName, service} for all connected Buffer channels."""
+    r = requests.post(GQL, headers=BUF_HEADERS, json={"query": """
+        query {
+          channels(input: { organizationId: "%s" }) {
+            id displayName service isDisconnected
+          }
+        }
+    """ % BUFFER_ORG})
+    if r.status_code != 200:
+        return []
+    channels = r.json().get("data", {}).get("channels", [])
+    active = [c for c in channels if not c.get("isDisconnected")]
+    return active
+
+def get_queue_count(channel_id):
+    """Return number of scheduled posts in Buffer queue for a channel."""
     query = """
     query {
       posts(input: {
@@ -75,12 +89,14 @@ def get_buffer_queue_count():
         filter: { channelIds: ["%s"], status: [scheduled] }
       }) { edges { node { id } } }
     }
-    """ % (BUFFER_ORG, TIKTOK_CH)
+    """ % (BUFFER_ORG, channel_id)
     r = requests.post(GQL, headers=BUF_HEADERS, json={"query": query})
     if r.status_code != 200:
         return None
     edges = r.json().get("data", {}).get("posts", {}).get("edges", [])
     return len(edges)
+
+# ── Buffer posting ────────────────────────────────────────────────────────────
 
 CREATE_POST = """
 mutation CreatePost($input: CreatePostInput!) {
@@ -95,10 +111,10 @@ mutation CreatePost($input: CreatePostInput!) {
 }
 """
 
-def schedule_buffer_post(video_url, caption, scheduled_at):
+def schedule_buffer_post(channel_id, video_url, caption, scheduled_at):
     variables = {
         "input": {
-            "channelId": TIKTOK_CH,
+            "channelId": channel_id,
             "text": caption,
             "schedulingType": "automatic",
             "dueAt": scheduled_at.isoformat(),
@@ -108,14 +124,16 @@ def schedule_buffer_post(video_url, caption, scheduled_at):
     }
     r = requests.post(GQL, headers=BUF_HEADERS, json={"query": CREATE_POST, "variables": variables})
     if r.status_code != 200:
-        print(f"    ✗ GQL error {r.status_code}: {r.text[:300]}")
+        print(f"      ✗ GQL error {r.status_code}: {r.text[:300]}")
         return None
     result = r.json().get("data", {}).get("createPost", {})
     post = result.get("post")
     if post:
         return post.get("id")
-    print(f"    ✗ {result.get('message', result)}")
+    print(f"      ✗ {result.get('message', result)}")
     return None
+
+# ── scheduling logic ──────────────────────────────────────────────────────────
 
 def build_schedule(videos, existing):
     used   = {v["date"] for v in existing.values()}
@@ -135,28 +153,37 @@ def build_schedule(videos, existing):
 # ── main ────────────────────────────────────────────────────────────────────────
 
 def main():
-    log         = load_log()
-    all_videos  = sorted(f.stem for f in VIDEOS_DIR.glob("*.mp4"))
+    log        = load_log()
+    all_videos = sorted(f.stem for f in VIDEOS_DIR.glob("*.mp4"))
     unscheduled = [v for v in all_videos if v not in log]
 
     if not unscheduled:
         print("✓ All videos already scheduled.")
         return
 
-    queue_count = get_buffer_queue_count()
-    if queue_count is None:
-        print("⚠ Could not fetch Buffer queue count, proceeding anyway...")
-        slots_free = BUFFER_LIMIT
-    else:
-        slots_free = BUFFER_LIMIT - queue_count
-        print(f"Buffer queue: {queue_count}/{BUFFER_LIMIT} ({slots_free} slot{'s' if slots_free != 1 else ''} free)")
+    # discover connected channels
+    channels = get_connected_channels()
+    if not channels:
+        print("✗ No connected Buffer channels found.")
+        return
+    print(f"Connected channels: {', '.join(c['displayName'] + ' (' + c['service'] + ')' for c in channels)}")
 
-    if slots_free <= 0:
-        print("✗ Buffer queue full — will retry next run.")
+    # use the most constrained channel to determine free slots
+    # (TikTok free plan = 10 limit; IG/FB may differ but we apply same cap)
+    min_slots = BUFFER_LIMIT
+    for ch in channels:
+        count = get_queue_count(ch["id"])
+        if count is not None:
+            slots = BUFFER_LIMIT - count
+            print(f"  {ch['displayName']}: {count}/{BUFFER_LIMIT} scheduled ({slots} free)")
+            min_slots = min(min_slots, slots)
+
+    if min_slots <= 0:
+        print("✗ Buffer queue full on at least one channel — will retry next run.")
         return
 
-    to_schedule = unscheduled[:slots_free]
-    print(f"{len(unscheduled)} unscheduled, scheduling {len(to_schedule)} now:")
+    to_schedule = unscheduled[:min_slots]
+    print(f"\n{len(unscheduled)} unscheduled, scheduling {len(to_schedule)} now:")
     for v in to_schedule:
         print(f"  {v}")
     print()
@@ -173,18 +200,25 @@ def main():
             print("    ✗ upload failed, skipping")
             continue
 
-        post_id = schedule_buffer_post(video_url, caption, sched_dt)
-        if post_id:
+        post_ids = {}
+        for ch in channels:
+            print(f"    → {ch['displayName']} ({ch['service']})", end=" ", flush=True)
+            post_id = schedule_buffer_post(ch["id"], video_url, caption, sched_dt)
+            if post_id:
+                print(f"✓ {post_id}")
+                post_ids[ch["service"]] = post_id
+            else:
+                print("✗ failed")
+
+        if post_ids:
             log[name] = {
-                "post_id": post_id,
+                "post_ids": post_ids,
                 "date": str(sched_dt.date()),
                 "scheduled_at": sched_dt.isoformat(),
                 "video_url": video_url,
             }
             save_log(log)
-            print(f"    ✓ scheduled (id={post_id})")
-        else:
-            print(f"    ✗ Buffer post failed")
+
         time.sleep(2)
 
     print("\n✓ Done!")
