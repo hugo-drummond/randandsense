@@ -64,5 +64,29 @@
     "date": "2026-05-05",
     "scheduled_at": "2026-05-05T19:00:00+02:00",
     "video_url": "https://smjyhevejwsprlzqhnvn.supabase.co/storage/v1/object/public/clips/rands/bank-fees.mp4"
+  },
+  "life-cover-wrong": {
+    "post_ids": {
+      "tiktok": "69ee52ab48db1c78e014cb7b"
+    },
+    "date": "2026-05-06",
+    "scheduled_at": "2026-05-06T19:00:00+02:00",
+    "video_url": "https://smjyhevejwsprlzqhnvn.supabase.co/storage/v1/object/public/clips/rands/life-cover-wrong.mp4"
+  },
+  "personal-loans": {
+    "post_ids": {
+      "tiktok": "69efc7580a1f209cc747b0c9"
+    },
+    "date": "2026-05-07",
+    "scheduled_at": "2026-05-07T19:00:00+02:00",
+    "video_url": "https://smjyhevejwsprlzqhnvn.supabase.co/storage/v1/object/public/clips/rands/personal-loans.mp4"
+  },
+  "rent-money": {
+    "post_ids": {
+      "tiktok": "69f0f5c70a1f209cc750924b"
+    },
+    "date": "2026-05-08",
+    "scheduled_at": "2026-05-08T19:00:00+02:00",
+    "video_url": "https://smjyhevejwsprlzqhnvn.supabase.co/storage/v1/object/public/clips/rands/rent-money.mp4"
   }
 }
