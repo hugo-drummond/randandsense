@@ -1,23 +1,32 @@
-import requests, base64, json, subprocess, os, shutil, time, sys, asyncio
+import requests, base64, json, subprocess, os, shutil, time, sys, asyncio, hashlib
 from PIL import Image
+
+FFMPEG    = '/opt/homebrew/opt/ffmpeg-full/bin/ffmpeg'
+FFPROBE   = '/opt/homebrew/opt/ffmpeg-full/bin/ffprobe'
+GEMINI_KEY = '${GEMINI_API_KEY}'
+IMG_URL   = f'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent?key={GEMINI_KEY}'
 
 script_path = sys.argv[1]
 output_path = sys.argv[2]
 speed = float(sys.argv[3]) if len(sys.argv) > 3 else 1.1
 
-api_key = '${GEMINI_API_KEY}'
-style_ref = os.path.expanduser('~/randandsense/scripts/veo-style-ref.png')
+style_ref   = os.path.expanduser('~/randandsense/scripts/veo-style-ref.png')
+img_library = os.path.expanduser('~/randandsense/scripts/image-library')
+os.makedirs(img_library, exist_ok=True)
 work_dir = f'/tmp/vid-{os.path.basename(script_path).replace(".json","")}'
 os.makedirs(work_dir, exist_ok=True)
 FPS=25; OW=1080; OH=1920; IS=1.3; PZI=0.07
 TTS_VOICE = 'en-ZA-LukeNeural'
 
-with open(script_path) as f: data = json.load(f)
-with open(style_ref, 'rb') as f: ref_b64 = base64.b64encode(f.read()).decode()
-
 ISTYLE = "Match the EXACT 3D animated Pixar-like art style from the reference image. ABSOLUTELY NO text, NO words, NO letters, NO numbers, NO digits anywhere. 9:16 portrait, full bleed edge to edge."
-CHAR = "EXACT SAME CHARACTER from the reference image: Young Black South African man, light blue button-up shirt, short curly hair, slim build"
-img_url = f'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent?key={api_key}'
+CHAR   = "EXACT SAME CHARACTER from the reference image: Young Black South African man, light blue button-up shirt, short curly hair, slim build"
+
+with open(style_ref, 'rb') as f: ref_b64 = base64.b64encode(f.read()).decode()
+with open(script_path) as f: data = json.load(f)
+
+def scene_cache_path(prompt):
+    key = hashlib.md5(prompt.strip().lower().encode()).hexdigest()
+    return os.path.join(img_library, f'{key}.png')
 
 # VOICE (edge-tts — free)
 print('Voice...', end=' ', flush=True)
@@ -30,10 +39,10 @@ async def run_tts():
     await communicate.save(tts_out)
 
 asyncio.run(run_tts())
-subprocess.run(['ffmpeg','-y','-i',tts_out,'-af','aecho=0.97:0.97:10:0.05','-c:a','libmp3lame','-b:a','192k',f'{work_dir}/voice.mp3'],capture_output=True,timeout=15)
-subprocess.run(['ffmpeg','-y','-i',f'{work_dir}/voice.mp3','-c:a','aac','-b:a','192k',f'{work_dir}/voice.m4a'],capture_output=True,timeout=15)
-subprocess.run(['ffmpeg','-y','-i',f'{work_dir}/voice.m4a','-ar','16000','-ac','1',f'{work_dir}/voice.wav'],capture_output=True,timeout=15)
-rr = subprocess.run(['ffprobe','-v','quiet','-print_format','json','-show_format',f'{work_dir}/voice.m4a'],capture_output=True,text=True)
+subprocess.run([FFMPEG,'-y','-i',tts_out,'-af','aecho=0.97:0.97:10:0.05','-c:a','libmp3lame','-b:a','192k',f'{work_dir}/voice.mp3'],capture_output=True,timeout=15)
+subprocess.run([FFMPEG,'-y','-i',f'{work_dir}/voice.mp3','-c:a','aac','-b:a','192k',f'{work_dir}/voice.m4a'],capture_output=True,timeout=15)
+subprocess.run([FFMPEG,'-y','-i',f'{work_dir}/voice.m4a','-ar','16000','-ac','1',f'{work_dir}/voice.wav'],capture_output=True,timeout=15)
+rr = subprocess.run([FFPROBE,'-v','quiet','-print_format','json','-show_format',f'{work_dir}/voice.m4a'],capture_output=True,text=True)
 vd = float(json.loads(rr.stdout)['format']['duration'])
 print(f'{vd:.1f}s')
 
@@ -80,14 +89,18 @@ for g in gr:
 with open(f'{work_dir}/captions.ass','w') as f: f.write(ass)
 print(f'{len(gr)} groups')
 
-# IMAGES
+# IMAGES — Gemini with local library cache (generate once, reuse forever)
 print('Images...')
 for i, sc in enumerate(data['scenes']):
     ip = f'{work_dir}/img-{i+1:02d}.png'
-    if os.path.exists(ip): print(f'  {i+1}/{len(data["scenes"])}: exists'); continue
-    fp = f"{ISTYLE} {CHAR} {sc[1]}"
+    if os.path.exists(ip): print(f'  {i+1}/{len(data["scenes"])}: exists (work)'); continue
+    scene_prompt = sc[1]
+    cached = scene_cache_path(scene_prompt)
+    if os.path.exists(cached):
+        shutil.copy(cached, ip); print(f'  {i+1}/{len(data["scenes"])}: cached'); continue
+    fp = f"{ISTYLE} {CHAR} {scene_prompt}"
     print(f'  {i+1}/{len(data["scenes"])}...', end=' ', flush=True)
-    r = requests.post(img_url, json={'contents':[{'parts':[{'inline_data':{'mime_type':'image/png','data':ref_b64}},{'text':f'Using the EXACT art style and character from this reference: {fp}'}]}],'generationConfig':{'responseModalities':['TEXT','IMAGE']}}, timeout=120)
+    r = requests.post(IMG_URL, json={'contents':[{'parts':[{'inline_data':{'mime_type':'image/png','data':ref_b64}},{'text':f'Using the EXACT art style and character from this reference: {fp}'}]}],'generationConfig':{'responseModalities':['TEXT','IMAGE']}}, timeout=120)
     if r.status_code == 200 and 'candidates' in r.json():
         for p in r.json()['candidates'][0]['content']['parts']:
             if 'inlineData' in p:
@@ -96,15 +109,17 @@ for i, sc in enumerate(data['scenes']):
                 if abs(w/h-t) > 0.05:
                     if w/h > t: nw=int(h*t);l=(w-nw)//2;img=img.crop((l,0,l+nw,h))
                     else: nh=int(w/t);tp2=(h-nh)//2;img=img.crop((0,tp2,w,tp2+nh))
-                img.save(ip); print('OK'); break
-    else: print('FAILED')
+                img.save(ip)
+                shutil.copy(ip, cached)
+                print('OK'); break
+    else: print(f'FAILED ({r.status_code}) — fallback'); shutil.copy(style_ref, ip)
     time.sleep(0.5)
 
 # THUMBNAIL from first scene image (no extra API call)
 print('Thumbnail...', end=' ', flush=True)
 img = Image.open(f'{work_dir}/img-01.png').resize((OW, OH), Image.LANCZOS)
 img.save(f'{work_dir}/thumb.png')
-subprocess.run(['ffmpeg','-y','-loop','1','-i',f'{work_dir}/thumb.png','-f','lavfi','-i','anullsrc=r=44100:cl=stereo','-c:v','libx264','-crf','18','-r','25','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-t','1',f'{work_dir}/thumb-norm.mp4'],capture_output=True,timeout=15)
+subprocess.run([FFMPEG,'-y','-loop','1','-i',f'{work_dir}/thumb.png','-f','lavfi','-i','anullsrc=r=44100:cl=stereo','-c:v','libx264','-crf','18','-r','25','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-t','1',f'{work_dir}/thumb-norm.mp4'],capture_output=True,timeout=15)
 print('OK')
 
 # RENDER
@@ -122,24 +137,24 @@ for i in range(ns):
     fd = f'{work_dir}/sc-{i:02d}'; os.makedirs(fd,exist_ok=True)
     for fn in range(tf):
         pr = fn/max(tf-1,1); fr = kb(src,pr); fr.save(f'{fd}/f-{fn:04d}.png')
-    subprocess.run(['ffmpeg','-y','-framerate',str(FPS),'-i',f'{fd}/f-%04d.png','-c:v','libx264','-crf','18','-pix_fmt','yuv420p','-r',str(FPS),'-an',f'{work_dir}/clip-{i:02d}.mp4'],capture_output=True,timeout=120)
+    subprocess.run([FFMPEG,'-y','-framerate',str(FPS),'-i',f'{fd}/f-%04d.png','-c:v','libx264','-crf','18','-pix_fmt','yuv420p','-r',str(FPS),'-an',f'{work_dir}/clip-{i:02d}.mp4'],capture_output=True,timeout=120)
     shutil.rmtree(fd); print(f'  Scene {i+1}/{ns}')
 
 # ASSEMBLE
 print('Assembling...')
 with open(f'{work_dir}/cc.txt','w') as f:
     for i in range(ns): f.write(f"file '{work_dir}/clip-{i:02d}.mp4'\n")
-subprocess.run(['ffmpeg','-y','-f','concat','-safe','0','-i',f'{work_dir}/cc.txt','-c:v','libx264','-crf','18','-r','25','-movflags','+faststart',f'{work_dir}/visual.mp4'],capture_output=True,timeout=180)
-subprocess.run(['ffmpeg','-y','-i',f'{work_dir}/visual.mp4','-vf',f"ass={work_dir}/captions.ass",'-c:v','libx264','-crf','18','-r','25','-movflags','+faststart',f'{work_dir}/vc.mp4'],capture_output=True,timeout=300)
+subprocess.run([FFMPEG,'-y','-f','concat','-safe','0','-i',f'{work_dir}/cc.txt','-c:v','libx264','-crf','18','-r','25','-movflags','+faststart',f'{work_dir}/visual.mp4'],capture_output=True,timeout=180)
+subprocess.run([FFMPEG,'-y','-i',f'{work_dir}/visual.mp4','-vf',f"ass='{work_dir}/captions.ass'",'-c:v','libx264','-crf','18','-r','25','-movflags','+faststart',f'{work_dir}/vc.mp4'],capture_output=True,timeout=300)
 music = os.path.join(os.path.dirname(os.path.abspath(__file__)),'music.mp3')
 fs = max(vd-3, 0)
-subprocess.run(['ffmpeg','-y','-i',f'{work_dir}/vc.mp4','-i',f'{work_dir}/voice.m4a','-i',music,'-filter_complex',f'[1:a]volume=1.4[voice];[2:a]volume=0.10,afade=t=in:d=0.5,afade=t=out:st={fs}:d=2[music];[voice][music]amix=inputs=2:duration=first[aout]','-map','0:v','-map','[aout]','-c:v','copy','-c:a','aac','-b:a','192k','-shortest','-movflags','+faststart',f'{work_dir}/base.mp4'],capture_output=True,timeout=180)
-subprocess.run(['ffmpeg','-y','-i',f'{work_dir}/base.mp4','-filter_complex',f'[0:v]setpts=PTS/{speed}[v];[0:a]atempo={speed}[a]','-map','[v]','-map','[a]','-c:v','libx264','-crf','18','-r','25','-c:a','aac','-b:a','192k','-ar','44100','-movflags','+faststart',f'{work_dir}/base-norm.mp4'],capture_output=True,timeout=120)
+subprocess.run([FFMPEG,'-y','-i',f'{work_dir}/vc.mp4','-i',f'{work_dir}/voice.m4a','-i',music,'-filter_complex',f'[1:a]volume=1.4[voice];[2:a]volume=0.10,afade=t=in:d=0.5,afade=t=out:st={fs}:d=2[music];[voice][music]amix=inputs=2:duration=first[aout]','-map','0:v','-map','[aout]','-c:v','copy','-c:a','aac','-b:a','192k','-shortest','-movflags','+faststart',f'{work_dir}/base.mp4'],capture_output=True,timeout=180)
+subprocess.run([FFMPEG,'-y','-i',f'{work_dir}/base.mp4','-filter_complex',f'[0:v]setpts=PTS/{speed}[v];[0:a]atempo={speed}[a]','-map','[v]','-map','[a]','-c:v','libx264','-crf','18','-r','25','-c:a','aac','-b:a','192k','-ar','44100','-movflags','+faststart',f'{work_dir}/base-norm.mp4'],capture_output=True,timeout=120)
 with open(f'{work_dir}/fc.txt','w') as f:
     f.write(f"file '{work_dir}/thumb-norm.mp4'\n")
     f.write(f"file '{work_dir}/base-norm.mp4'\n")
-subprocess.run(['ffmpeg','-y','-f','concat','-safe','0','-i',f'{work_dir}/fc.txt','-c','copy','-movflags','+faststart',output_path],capture_output=True,timeout=60)
-r = subprocess.run(['ffprobe','-v','quiet','-print_format','json','-show_format',output_path],capture_output=True,text=True)
+subprocess.run([FFMPEG,'-y','-f','concat','-safe','0','-i',f'{work_dir}/fc.txt','-c','copy','-movflags','+faststart',output_path],capture_output=True,timeout=60)
+r = subprocess.run([FFPROBE,'-v','quiet','-print_format','json','-show_format',output_path],capture_output=True,text=True)
 info = json.loads(r.stdout); d = float(info['format']['duration']); sz = int(info['format']['size'])//1024
 print(f'\nDone! {d:.1f}s, {sz}KB')
 if d > 60: print('⚠️ OVER 60s')

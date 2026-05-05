@@ -18,9 +18,9 @@
     "video_url": "https://smjyhevejwsprlzqhnvn.supabase.co/storage/v1/object/public/clips/rands/car-broke.mp4"
   },
   "car-insurance": {
-    "post_id": "69eb7d96238dc0cc7afe4f5e",
-    "date": "2026-04-28",
-    "scheduled_at": "2026-04-28T19:00:00+02:00",
+    "post_id": "69f4eaf4ebb6d538a0cf3a12",
+    "date": "2026-05-11",
+    "scheduled_at": "2026-05-11T19:00:00+02:00",
     "video_url": "https://smjyhevejwsprlzqhnvn.supabase.co/storage/v1/object/public/clips/rands/car-insurance.mp4"
   },
   "coffee-habit": {
@@ -88,5 +88,45 @@
     "date": "2026-05-08",
     "scheduled_at": "2026-05-08T19:00:00+02:00",
     "video_url": "https://smjyhevejwsprlzqhnvn.supabase.co/storage/v1/object/public/clips/rands/rent-money.mp4"
+  },
+  "retirement-late": {
+    "post_ids": {
+      "tiktok": "69f3331664f99768ec94e90c"
+    },
+    "date": "2026-05-09",
+    "scheduled_at": "2026-05-09T19:00:00+02:00",
+    "video_url": "https://smjyhevejwsprlzqhnvn.supabase.co/storage/v1/object/public/clips/rands/retirement-late.mp4"
+  },
+  "salary-advance": {
+    "post_ids": {
+      "tiktok": "69f3910c64f99768ec987a2c"
+    },
+    "date": "2026-05-10",
+    "scheduled_at": "2026-05-10T19:00:00+02:00",
+    "video_url": "https://smjyhevejwsprlzqhnvn.supabase.co/storage/v1/object/public/clips/rands/salary-advance.mp4"
+  },
+  "credit-cards": {
+    "post_ids": {
+      "tiktok": "69f8debbf83c0f198ab6f80e"
+    },
+    "date": "2026-05-12",
+    "scheduled_at": "2026-05-12T19:00:00+02:00",
+    "video_url": "https://smjyhevejwsprlzqhnvn.supabase.co/storage/v1/object/public/clips/rands/credit-cards.mp4"
+  },
+  "funeral-policies": {
+    "post_ids": {
+      "tiktok": "69f8dec6bb3bb98425bb69be"
+    },
+    "date": "2026-05-13",
+    "scheduled_at": "2026-05-13T19:00:00+02:00",
+    "video_url": "https://smjyhevejwsprlzqhnvn.supabase.co/storage/v1/object/public/clips/rands/funeral-policies.mp4"
+  },
+  "nsfas-debt": {
+    "post_ids": {
+      "tiktok": "69f8df8bbb3bb98425bb73a6"
+    },
+    "date": "2026-05-14",
+    "scheduled_at": "2026-05-14T19:00:00+02:00",
+    "video_url": "https://smjyhevejwsprlzqhnvn.supabase.co/storage/v1/object/public/clips/rands/nsfas-debt.mp4"
   }
 }
