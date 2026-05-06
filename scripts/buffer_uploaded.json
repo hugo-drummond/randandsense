@@ -128,5 +128,13 @@
     "date": "2026-05-14",
     "scheduled_at": "2026-05-14T19:00:00+02:00",
     "video_url": "https://smjyhevejwsprlzqhnvn.supabase.co/storage/v1/object/public/clips/rands/nsfas-debt.mp4"
+  },
+  "drip-culture": {
+    "post_ids": {
+      "tiktok": "69fa3053508055e6146346aa"
+    },
+    "date": "2026-05-15",
+    "scheduled_at": "2026-05-15T19:00:00+02:00",
+    "video_url": "https://smjyhevejwsprlzqhnvn.supabase.co/storage/v1/object/public/clips/rands/drip-culture.mp4"
   }
 }
