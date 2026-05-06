@@ -1,0 +1,32 @@
+{
+  "title": "The Debit Order Trap",
+  "script": [
+    ["s01", "Did you know, most South Africans have debit orders they completely forgot about."],
+    ["s02", "A gym they stopped going to. A streaming app they cancelled. An insurance policy they don't need."],
+    ["s03", "Still going off every month. Still draining the account."],
+    ["s04", "The average South African has 6 active debit orders. Most can name 3."],
+    ["s05", "That gap costs hundreds of rands a month."],
+    ["s06", "Open your banking app right now. Go to debit orders."],
+    ["s07", "Scroll every single one. Ask: do I use this? Do I need this? Did I cancel this?"],
+    ["s08", "A 99 rand app. A 150 rand policy. A 200 rand gym. That's 449 rand a month you forgot you were paying."],
+    ["s09", "5,388 rand a year. Gone."],
+    ["s10", "Cancelled debit orders don't always stop. You have to check. You have to dispute."],
+    ["s11", "Your bank will reverse unauthorised debit orders within 40 days. Know your rights."],
+    ["s12", "Audit your debit orders every 3 months. That's free money sitting right there."]
+  ],
+  "scenes": [
+    ["s01", "person staring at phone confused looking at bank statement.", "MOST SOUTH AFRICANS HAVE DEBIT ORDERS THEY FORGOT ABOUT", "zoom_in"],
+    ["s02", "empty gym bag, cancelled app on phone screen, old insurance policy on table.", "A GYM THEY STOPPED GOING TO. AN APP THEY CANCELLED.", "pan_up"],
+    ["s03", "money quietly leaving wallet. Slow drain visual.", "STILL GOING OFF EVERY MONTH", "pan_down"],
+    ["s04", "six debit orders listed. Only three highlighted.", "THE AVERAGE SA HAS 6 DEBIT ORDERS. MOST CAN NAME 3.", "zoom_in"],
+    ["s05", "calculator showing hundreds of rands.", "THAT GAP COSTS HUNDREDS A MONTH", "pan_up"],
+    ["s06", "person opening banking app on phone. Focused expression.", "OPEN YOUR BANKING APP RIGHT NOW", "zoom_in"],
+    ["s07", "finger scrolling through debit order list slowly.", "SCROLL EVERY SINGLE ONE", "pan_down"],
+    ["s08", "three line items: 99, 150, 200 rand. Total: 449.", "99 + 150 + 200 = 449 RAND A MONTH YOU FORGOT", "zoom_in"],
+    ["s09", "5388 written large. Money disappearing.", "5,388 RAND A YEAR. GONE.", "pan_up"],
+    ["s10", "person on phone calling bank to dispute charge.", "CANCELLED DEBIT ORDERS DON'T ALWAYS STOP", "pan_down"],
+    ["s11", "document showing 40-day reversal right. Highlighted text.", "YOUR BANK MUST REVERSE UNAUTHORISED DEBIT ORDERS WITHIN 40 DAYS", "zoom_in"],
+    ["s12", "calendar marked every 3 months. Clean desk, organised finances.", "AUDIT YOUR DEBIT ORDERS EVERY 3 MONTHS. FREE MONEY.", "pan_up"]
+  ],
+  "description": "you are paying for things you forgot you subscribed to. check your debit orders today. #money #southafrica #finance #rands #moneytok #budgeting"
+}

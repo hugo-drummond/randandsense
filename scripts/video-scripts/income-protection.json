@@ -1,0 +1,30 @@
+{
+  "title": "The Cover Nobody Thinks They Need Until They Do",
+  "script": [
+    ["s01", "Did you know, your biggest financial asset is not your car, your house, or your savings."],
+    ["s02", "It's your ability to earn an income. And most South Africans have zero protection for it."],
+    ["s03", "If you earn 20,000 rand a month and you work for 30 more years, you will earn 7.2 million rand."],
+    ["s04", "That future earning power is your most valuable asset. And a single accident or illness can destroy it."],
+    ["s05", "Income protection insurance pays you a percentage of your salary if you can no longer work."],
+    ["s06", "Usually 75 percent. For months or years. Depending on the policy."],
+    ["s07", "It costs between 200 and 600 rand a month depending on your income and occupation."],
+    ["s08", "Life insurance pays your family when you die. Income protection keeps you alive financially when you can't work."],
+    ["s09", "Most people insure their car before they insure their income. The car earns nothing. You do."],
+    ["s10", "If your employer has a group scheme, check if income protection is included. It may already be there."],
+    ["s11", "If not, ask a broker about a standalone disability or income protection policy. One claim pays for decades of premiums."]
+  ],
+  "scenes": [
+    ["s01", "person at work. Focus on them, not possessions.", "YOUR BIGGEST ASSET IS NOT YOUR CAR OR YOUR HOUSE", "zoom_in"],
+    ["s02", "income stream stopped. Zero protection.", "IT'S YOUR ABILITY TO EARN. AND MOST SAS HAVE ZERO PROTECTION.", "pan_up"],
+    ["s03", "20,000/month x 30 years = 7.2 million rand calculation.", "IF YOU EARN 20K A MONTH FOR 30 YEARS THAT'S 7.2 MILLION RAND", "pan_down"],
+    ["s04", "accident or illness cutting income stream suddenly.", "ONE ACCIDENT CAN DESTROY YOUR FUTURE EARNING POWER", "zoom_in"],
+    ["s05", "income protection policy document. Monthly payout highlighted.", "INCOME PROTECTION PAYS YOU IF YOU CAN'T WORK", "pan_up"],
+    ["s06", "75% of salary being paid out. Months of coverage.", "USUALLY 75% OF YOUR SALARY. FOR MONTHS OR YEARS.", "zoom_in"],
+    ["s07", "200 to 600 rand monthly cost shown.", "COSTS BETWEEN 200 AND 600 RAND A MONTH", "pan_down"],
+    ["s08", "life insurance vs income protection comparison.", "LIFE INSURANCE PAYS WHEN YOU DIE. THIS KEEPS YOU ALIVE FINANCIALLY.", "zoom_in"],
+    ["s09", "car insured, income not. Mismatch.", "MOST PEOPLE INSURE THEIR CAR BEFORE THEIR INCOME. THE CAR EARNS NOTHING.", "pan_up"],
+    ["s10", "payslip with group scheme benefits listed.", "CHECK IF YOUR EMPLOYER'S GROUP SCHEME INCLUDES INCOME PROTECTION", "pan_down"],
+    ["s11", "broker meeting. Simple document signed.", "ONE CLAIM PAYS FOR DECADES OF PREMIUMS", "zoom_in"]
+  ],
+  "description": "most South Africans insure their car but not their ability to earn money. this is the cover nobody thinks about until it's too late. #money #southafrica #insurance #finance #rands #moneytok"
+}

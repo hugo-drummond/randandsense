@@ -1,0 +1,30 @@
+{
+  "title": "The Tax Hack Nobody Tells You About",
+  "script": [
+    ["s01", "Did you know, you can legally pay less tax in South Africa and nobody at work tells you how."],
+    ["s02", "It's called a Retirement Annuity. And SARS lets you deduct up to 27.5 percent of your income from tax."],
+    ["s03", "If you earn 25,000 rand a month, you can contribute up to 6,875 rand into an RA and pay no tax on that money."],
+    ["s04", "That means your taxable income drops. Which means your monthly tax bill drops."],
+    ["s05", "You could reduce your monthly PAYE by 1,500 to 2,000 rand depending on your tax bracket."],
+    ["s06", "That's money that used to go to SARS sitting in your retirement account instead."],
+    ["s07", "And it grows. Every year. Tax-free inside the fund."],
+    ["s08", "You can open an RA with as little as 500 rand a month. Old Mutual, Sanlam, 10X, Allan Gray."],
+    ["s09", "The longer you wait, the more you pay in tax unnecessarily."],
+    ["s10", "SARS will not remind you this option exists. It is your job to know it."],
+    ["s11", "Every rand you put in an RA is a rand SARS doesn't touch. Start today."]
+  ],
+  "scenes": [
+    ["s01", "tax form with money legally being redirected. Smart expression.", "YOU CAN LEGALLY PAY LESS TAX AND NOBODY TELLS YOU", "zoom_in"],
+    ["s02", "retirement annuity document. 27.5% highlighted.", "SARS LETS YOU DEDUCT UP TO 27.5% OF YOUR INCOME", "pan_up"],
+    ["s03", "salary of 25,000 rand. 6,875 contribution shown.", "CONTRIBUTE 6,875 RAND AND PAY NO TAX ON THAT MONEY", "pan_down"],
+    ["s04", "taxable income bar dropping lower.", "YOUR TAXABLE INCOME DROPS. YOUR TAX BILL DROPS.", "zoom_in"],
+    ["s05", "monthly tax saving: 1,500 to 2,000 rand.", "YOU COULD SAVE 1,500 TO 2,000 RAND IN MONTHLY TAX", "pan_up"],
+    ["s06", "money flowing from tax column into retirement fund column.", "MONEY THAT WENT TO SARS NOW SITS IN YOUR RETIREMENT ACCOUNT", "zoom_in"],
+    ["s07", "compound growth chart over 20 years. Tax-free label.", "AND IT GROWS. TAX-FREE INSIDE THE FUND.", "pan_down"],
+    ["s08", "phone showing RA options: 10X, Allan Gray, Old Mutual. 500 rand minimum.", "OPEN AN RA FROM 500 RAND A MONTH", "zoom_in"],
+    ["s09", "tax bills piling up for someone who waited.", "THE LONGER YOU WAIT THE MORE TAX YOU PAY UNNECESSARILY", "pan_up"],
+    ["s10", "SARS website. No notification for you. You figure it out yourself.", "SARS WILL NOT REMIND YOU THIS EXISTS", "pan_down"],
+    ["s11", "money in RA growing. SARS gets nothing from it.", "EVERY RAND IN YOUR RA IS A RAND SARS DOESN'T TOUCH", "zoom_in"]
+  ],
+  "description": "you are legally allowed to pay less tax in South Africa. most people never use this. #money #southafrica #tax #sars #finance #rands #moneytok"
+}

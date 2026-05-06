@@ -1,0 +1,30 @@
+{
+  "title": "How Food Inflation Is Robbing You",
+  "script": [
+    ["s01", "Did you know, your grocery bill has gone up over 30 percent in the last three years. And your salary probably hasn't."],
+    ["s02", "Bread that cost 14 rand in 2021 costs over 20 rand today. Cooking oil doubled. Eggs almost doubled."],
+    ["s03", "This is food inflation. And it hits lower and middle income households hardest."],
+    ["s04", "Because food takes up a bigger share of their budget than anything else."],
+    ["s05", "But there are things you can do right now without changing your life dramatically."],
+    ["s06", "Buy dry goods in bulk. Rice, lentils, oats, maize meal. Bought in 5kg bags, the saving is 20 to 30 percent."],
+    ["s07", "Shop at Aldi, Boxer, or Shoprite instead of Pick n Pay or Woolworths for basics. Same product. Different price."],
+    ["s08", "Compare price per 100g, not price per item. The bigger box is not always cheaper per unit."],
+    ["s09", "Frozen vegetables are as nutritious as fresh. And they're cheaper. And they don't go off."],
+    ["s10", "Plan your meals for the week before you shop. A list stops impulse buying."],
+    ["s11", "Food inflation is real. But a R800 grocery bill is not inevitable if you shop with intention."]
+  ],
+  "scenes": [
+    ["s01", "grocery receipt. Total higher than expected. Concerned face.", "YOUR GROCERY BILL IS UP 30% IN 3 YEARS", "zoom_in"],
+    ["s02", "bread, cooking oil, eggs side by side with 2021 vs today prices.", "BREAD. OIL. EGGS. ALL MORE EXPENSIVE.", "pan_up"],
+    ["s03", "pie chart: food as % of household budget. Larger slice for lower income.", "FOOD INFLATION HITS LOWER INCOME HOUSEHOLDS HARDEST", "pan_down"],
+    ["s04", "family eating dinner. Food budget stress visible.", "FOOD IS THE BIGGEST PART OF THE BUDGET", "zoom_in"],
+    ["s05", "person at supermarket making smart choices.", "THERE ARE THINGS YOU CAN DO RIGHT NOW", "pan_up"],
+    ["s06", "bulk bags of rice, lentils, maize meal. Saving percentage shown.", "BUY DRY GOODS IN BULK. SAVE 20 TO 30 PERCENT", "zoom_in"],
+    ["s07", "Boxer vs Woolworths price comparison on same product.", "BOXER. SHOPRITE. SAME PRODUCT. DIFFERENT PRICE.", "pan_down"],
+    ["s08", "price per 100g label comparison on two products.", "COMPARE PRICE PER 100G NOT PRICE PER ITEM", "zoom_in"],
+    ["s09", "frozen vegetables in freezer. Fresh vs frozen cost comparison.", "FROZEN VEGETABLES. AS NUTRITIOUS. CHEAPER. DON'T GO OFF.", "pan_up"],
+    ["s10", "person writing meal plan. Grocery list on paper.", "PLAN YOUR MEALS. A LIST STOPS IMPULSE BUYING.", "pan_down"],
+    ["s11", "smart grocery shop. Reasonable total on receipt.", "A HIGH GROCERY BILL IS NOT INEVITABLE IF YOU SHOP WITH INTENTION", "zoom_in"]
+  ],
+  "description": "food inflation in South Africa is real. but you can fight back. #money #southafrica #groceries #finance #rands #foodinflation #moneytok"
+}

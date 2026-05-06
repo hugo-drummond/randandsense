@@ -115,11 +115,18 @@ for i, sc in enumerate(data['scenes']):
     else: print(f'FAILED ({r.status_code}) — fallback'); shutil.copy(style_ref, ip)
     time.sleep(0.5)
 
-# THUMBNAIL from first scene image (no extra API call)
-print('Thumbnail...', end=' ', flush=True)
-img = Image.open(f'{work_dir}/img-01.png').resize((OW, OH), Image.LANCZOS)
-img.save(f'{work_dir}/thumb.png')
-subprocess.run([FFMPEG,'-y','-loop','1','-i',f'{work_dir}/thumb.png','-f','lavfi','-i','anullsrc=r=44100:cl=stereo','-c:v','libx264','-crf','18','-r','25','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-t','1',f'{work_dir}/thumb-norm.mp4'],capture_output=True,timeout=15)
+# INTRO — 2.5s animated zoom-in with fade from black (no API cost)
+print('Intro...', end=' ', flush=True)
+INTRO_DUR = 2.5
+INTRO_FRAMES = int(INTRO_DUR * FPS)
+subprocess.run([FFMPEG,'-y',
+    '-loop','1','-i',f'{work_dir}/img-01.png',
+    '-f','lavfi','-i','anullsrc=r=44100:cl=stereo',
+    '-filter_complex',f"[0:v]scale=iw*2:ih*2,zoompan=z='min(zoom+0.003,1.2)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={INTRO_FRAMES}:s={OW}x{OH}:fps={FPS},fade=t=in:st=0:d=0.4[v]",
+    '-map','[v]','-map','1:a',
+    '-c:v','libx264','-crf','18','-r',str(FPS),'-pix_fmt','yuv420p',
+    '-c:a','aac','-b:a','192k','-t',str(INTRO_DUR),
+    f'{work_dir}/thumb-norm.mp4'],capture_output=True,timeout=60)
 print('OK')
 
 # RENDER

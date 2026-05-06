@@ -1,0 +1,30 @@
+{
+  "title": "Buy Second Hand and Win",
+  "script": [
+    ["s01", "Did you know, a new car loses 20 percent of its value the moment you drive it off the lot."],
+    ["s02", "By year three, it's worth 40 to 50 percent of what you paid. That's not your asset. That's their profit."],
+    ["s03", "A 3-year-old car with 40,000km has most of its useful life ahead of it. And costs half the price."],
+    ["s04", "The same logic applies to furniture, appliances, phones, and clothing."],
+    ["s05", "A Samsung S22 bought new in 2022 cost 18,000 rand. You can buy one now for 5,000 to 7,000 rand."],
+    ["s06", "Same phone. Same performance for 95 percent of tasks. One fifth of the price."],
+    ["s07", "Facebook Marketplace, Gumtree, and OLX are full of people upgrading and selling perfectly good items."],
+    ["s08", "A second hand couch in good condition costs 1,000 rand. New from the store: 8,000 to 15,000 rand."],
+    ["s09", "The stigma around buying second hand is a marketing invention. The rich buy assets. The broke buy new."],
+    ["s10", "Before any purchase over 1,000 rand, check Marketplace first. Always."],
+    ["s11", "Your money buys twice as much when you shop where depreciation already happened."]
+  ],
+  "scenes": [
+    ["s01", "new car on dealer lot. 20% depreciation arrow immediately.", "A NEW CAR LOSES 20% THE MOMENT YOU DRIVE IT OFF", "zoom_in"],
+    ["s02", "3-year depreciation chart. 40-50% value gone.", "BY YEAR THREE IT'S WORTH HALF WHAT YOU PAID", "pan_up"],
+    ["s03", "3-year-old car in good condition. Half price tag.", "A 3-YEAR-OLD CAR COSTS HALF AND HAS MOST ITS LIFE AHEAD", "pan_down"],
+    ["s04", "furniture, phone, appliance all with second-hand tags.", "THE SAME LOGIC APPLIES TO FURNITURE, PHONES, APPLIANCES", "zoom_in"],
+    ["s05", "Samsung phone: 18,000 new in 2022 vs 6,000 now.", "SAMSUNG S22: 18,000 RAND NEW. 6,000 RAND NOW.", "pan_up"],
+    ["s06", "same phone doing same tasks. Fraction of price.", "SAME PHONE. SAME PERFORMANCE. ONE FIFTH OF THE PRICE.", "zoom_in"],
+    ["s07", "Marketplace and Gumtree listings. Good items cheap.", "MARKETPLACE, GUMTREE, OLX. FULL OF PERFECTLY GOOD ITEMS.", "pan_down"],
+    ["s08", "couch: 1,000 rand second hand vs 10,000 rand in store.", "SECOND HAND COUCH: 1,000. STORE COUCH: 8,000 TO 15,000.", "zoom_in"],
+    ["s09", "wealthy person choosing second hand. Knowing smile.", "THE STIGMA AROUND SECOND HAND IS A MARKETING INVENTION", "pan_up"],
+    ["s10", "phone showing Marketplace before any big purchase.", "CHECK MARKETPLACE FIRST FOR ANY PURCHASE OVER 1,000 RAND", "pan_down"],
+    ["s11", "money stretching further. Smart buyer celebrating.", "YOUR MONEY BUYS TWICE AS MUCH WHERE DEPRECIATION ALREADY HAPPENED", "zoom_in"]
+  ],
+  "description": "buying second hand is one of the smartest financial habits you can build. the rich know this. #money #southafrica #finance #rands #secondhand #moneytok"
+}

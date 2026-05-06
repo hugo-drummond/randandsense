@@ -1,0 +1,30 @@
+{
+  "title": "The Clothing Account Trap",
+  "script": [
+    ["s01", "Did you know, a clothing account at Edgars or Jet charges you up to 27 percent interest per year."],
+    ["s02", "That's higher than most personal loans. Higher than most credit cards."],
+    ["s03", "A 1,500 rand jacket on your Edgars account. Minimum payments only. You'll pay over 2,000 rand for that jacket."],
+    ["s04", "And it takes 18 months to pay off."],
+    ["s05", "Meanwhile the jacket is out of fashion. Maybe it doesn't even fit anymore."],
+    ["s06", "Clothing accounts are designed to feel like free money. Buy now, worry later."],
+    ["s07", "But later always comes. Usually when you can least afford it."],
+    ["s08", "If you have a clothing account, pay it off aggressively. Then close it."],
+    ["s09", "If you want new clothes, save for 4 to 6 weeks and buy cash. That jacket costs 1,500 rand. Not 2,000."],
+    ["s10", "Second hand is also an option. Marketplace, Gumtree, Cotton On vintage. Quality clothes for a fraction of the price."],
+    ["s11", "Your wardrobe does not need to cost you a year of interest."]
+  ],
+  "scenes": [
+    ["s01", "clothing store loyalty card. Interest rate visible.", "CLOTHING ACCOUNTS CHARGE UP TO 27% INTEREST A YEAR", "zoom_in"],
+    ["s02", "comparison chart: personal loan rate vs clothing account rate.", "HIGHER THAN MOST CREDIT CARDS", "pan_up"],
+    ["s03", "jacket on hanger with price tag. Account statement showing true cost.", "A 1,500 RAND JACKET COSTS YOU OVER 2,000 RAND", "pan_down"],
+    ["s04", "18-month payment calendar. Small payments each month.", "AND TAKES 18 MONTHS TO PAY OFF", "zoom_in"],
+    ["s05", "old jacket hanging in wardrobe, out of fashion.", "THE JACKET IS OUT OF FASHION. MAYBE DOESN'T FIT.", "pan_up"],
+    ["s06", "buy now pay later screen. Appealing offer.", "DESIGNED TO FEEL LIKE FREE MONEY", "zoom_in"],
+    ["s07", "bill arriving. Stress. Reality check.", "BUT LATER ALWAYS COMES", "pan_down"],
+    ["s08", "paying off account aggressively. Scissors cutting card.", "PAY IT OFF. THEN CLOSE IT.", "zoom_in"],
+    ["s09", "cash payment for jacket. Receipt showing 1,500 rand exactly.", "SAVE FOR 6 WEEKS. BUY CASH. JACKET COSTS 1,500 NOT 2,000", "pan_up"],
+    ["s10", "second hand marketplace app. Nice clothes at low prices.", "GUMTREE. MARKETPLACE. QUALITY CLOTHES FOR A FRACTION", "pan_down"],
+    ["s11", "neat minimal wardrobe. No debt.", "YOUR WARDROBE DOES NOT NEED TO COST A YEAR OF INTEREST", "zoom_in"]
+  ],
+  "description": "clothing accounts are one of the most expensive forms of debt in South Africa. here's the real cost. #money #southafrica #finance #rands #debt #moneytok"
+}

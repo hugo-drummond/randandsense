@@ -1,0 +1,30 @@
+{
+  "title": "Pay Extra Into Your Bond Every Month",
+  "script": [
+    ["s01", "Did you know, paying 500 rand extra into your home loan every month can save you over 200,000 rand."],
+    ["s02", "Home loans in South Africa run at prime linked rates. Right now that's around 11 to 12 percent."],
+    ["s03", "On a 1.2 million rand bond over 20 years, you pay back nearly 2.9 million rand in total."],
+    ["s04", "That extra 1.7 million is pure interest. The bank's profit from your loan."],
+    ["s05", "But every extra rand you pay goes directly off the capital. Which reduces the interest you owe."],
+    ["s06", "500 rand extra per month from month one can cut 3 to 4 years off your loan term."],
+    ["s07", "And save you over 200,000 rand in interest payments."],
+    ["s08", "Call your bank and ask them to apply your extra payment to capital. Some banks don't do this automatically."],
+    ["s09", "You don't need a financial advisor for this. You need discipline and a phone call."],
+    ["s10", "That's 500 rand. Two Uber Eats orders. One tank of petrol. A DSTV bill."],
+    ["s11", "Put it in your bond instead. Future you will retire 4 years earlier."]
+  ],
+  "scenes": [
+    ["s01", "home loan statement. Extra payment highlighted.", "500 RAND EXTRA PER MONTH SAVES YOU 200,000 RAND", "zoom_in"],
+    ["s02", "South African Reserve Bank prime rate visual.", "HOME LOANS RUNNING AT 11 TO 12 PERCENT", "pan_up"],
+    ["s03", "1.2M bond. 2.9M total repayment over 20 years.", "YOU PAY BACK 2.9 MILLION ON A 1.2M BOND", "pan_down"],
+    ["s04", "1.7 million highlighted: pure interest to bank.", "1.7 MILLION IS PURE INTEREST. THE BANK'S PROFIT.", "zoom_in"],
+    ["s05", "extra rand going directly to capital reduction.", "EVERY EXTRA RAND REDUCES THE CAPITAL YOU OWE", "pan_up"],
+    ["s06", "timeline: 20 years vs 16 years with extra payment.", "500 RAND EXTRA CUTS 3 TO 4 YEARS OFF YOUR LOAN", "zoom_in"],
+    ["s07", "200,000 rand saved. Celebration.", "SAVE OVER 200,000 RAND IN INTEREST", "pan_down"],
+    ["s08", "person on phone with bank. Asking about capital payment.", "CALL YOUR BANK. ASK THEM TO APPLY EXTRA PAYMENT TO CAPITAL.", "zoom_in"],
+    ["s09", "confident person. Simple task. No advisor needed.", "YOU DON'T NEED A FINANCIAL ADVISOR. YOU NEED A PHONE CALL.", "pan_up"],
+    ["s10", "500 rand: Uber Eats, petrol, DSTV comparison.", "500 RAND. TWO UBER EATS ORDERS. ONE TANK OF PETROL.", "pan_down"],
+    ["s11", "person relaxing early retirement. Freedom.", "PUT IT IN YOUR BOND. RETIRE 4 YEARS EARLIER.", "zoom_in"]
+  ],
+  "description": "paying 500 rand extra into your bond every month is one of the best financial moves you can make in South Africa. #money #southafrica #homeloan #bond #finance #rands #moneytok"
+}

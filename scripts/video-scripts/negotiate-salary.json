@@ -1,0 +1,30 @@
+{
+  "title": "You're Allowed to Ask for More Money",
+  "script": [
+    ["s01", "Did you know, the single biggest financial mistake most South Africans make is never negotiating their salary."],
+    ["s02", "Your employer made you an offer. That offer was not their ceiling. It was their opening position."],
+    ["s03", "Studies show 85 percent of people who negotiate a job offer get more money. But most never try."],
+    ["s04", "A 2,000 rand raise compounded over 5 years with annual increases is worth over 150,000 rand."],
+    ["s05", "And every future raise is calculated on a higher base. The effect multiplies."],
+    ["s06", "You don't need to threaten to leave. You need to ask confidently with reasons."],
+    ["s07", "Say: based on my research and what I bring to this role, I was expecting something closer to X. Is there flexibility?"],
+    ["s08", "Then stop talking. Let them respond. The person who speaks first loses."],
+    ["s09", "If they say no, ask what performance would look like to get a review in 6 months. Get it in writing."],
+    ["s10", "Also negotiate your package: remote days, extra leave, medical aid, training budget. Salary isn't everything."],
+    ["s11", "You will not be fired for asking professionally. You will lose money for never asking at all."]
+  ],
+  "scenes": [
+    ["s01", "person at desk looking at job offer letter. Hesitating.", "THE BIGGEST FINANCIAL MISTAKE: NEVER NEGOTIATING YOUR SALARY", "zoom_in"],
+    ["s02", "negotiation table. Employer with cards in hand.", "THAT OFFER WAS NOT THEIR CEILING. IT WAS THEIR OPENING.", "pan_up"],
+    ["s03", "85% statistic. People who ask, get more.", "85% OF PEOPLE WHO NEGOTIATE GET MORE MONEY", "pan_down"],
+    ["s04", "2,000 rand raise compounded over 5 years = 150,000.", "A 2,000 RAND RAISE IS WORTH OVER 150,000 IN 5 YEARS", "zoom_in"],
+    ["s05", "each raise building on a higher base. Multiplying effect.", "EVERY FUTURE RAISE IS CALCULATED ON A HIGHER BASE", "pan_up"],
+    ["s06", "confident professional. Calm negotiation.", "YOU DON'T NEED TO THREATEN TO LEAVE. JUST ASK CONFIDENTLY.", "zoom_in"],
+    ["s07", "person speaking clearly in meeting. Calm confident expression.", "BASED ON MY RESEARCH I WAS EXPECTING SOMETHING CLOSER TO X", "pan_down"],
+    ["s08", "silence in room. Person waiting. Employer thinking.", "THEN STOP TALKING. THE FIRST PERSON TO SPEAK LOSES.", "zoom_in"],
+    ["s09", "performance milestones on paper. Getting it in writing.", "IF THEY SAY NO, ASK FOR A 6-MONTH REVIEW. GET IT IN WRITING.", "pan_up"],
+    ["s10", "package benefits: remote work, leave, medical aid, training.", "ALSO NEGOTIATE REMOTE DAYS, LEAVE, TRAINING. SALARY ISN'T EVERYTHING.", "pan_down"],
+    ["s11", "person confident walking out of successful negotiation.", "YOU WILL LOSE MONEY FOR NEVER ASKING AT ALL", "zoom_in"]
+  ],
+  "description": "most South Africans never negotiate their salary. here's exactly what to say and when to stop talking. #money #southafrica #salary #finance #rands #moneytok"
+}

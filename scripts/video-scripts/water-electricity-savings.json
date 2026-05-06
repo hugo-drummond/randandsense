@@ -1,0 +1,30 @@
+{
+  "title": "Cut Your Utility Bills in Half",
+  "script": [
+    ["s01", "Did you know, the average South African household wastes 30 percent of their electricity and water budget every month."],
+    ["s02", "Not because they're careless. Because nobody told them where it actually goes."],
+    ["s03", "Your geyser is responsible for 40 to 50 percent of your electricity bill. That's the single biggest drain."],
+    ["s04", "Turn it down to 55 degrees. Wrap it in an insulation blanket. Install a timer. That alone saves 200 to 400 rand a month."],
+    ["s05", "Old appliances use significantly more electricity than new ones. A 10-year-old fridge uses twice the power of a modern one."],
+    ["s06", "LED bulbs use 80 percent less electricity than old bulbs. And they last 10 years."],
+    ["s07", "Fix leaking taps. A single dripping tap wastes up to 30 litres a day. Over a month that's on your bill."],
+    ["s08", "Full loads only in your washing machine. Cold wash where possible. The motor uses the same electricity. The heating doesn't."],
+    ["s09", "Pool pumps and geysers on timers. Run them at night or off-peak. Some municipalities charge less then."],
+    ["s10", "These are not lifestyle sacrifices. This is just knowing how your money flows out of your home."],
+    ["s11", "Small changes across a full year compound into thousands of rands saved. No income increase required."]
+  ],
+  "scenes": [
+    ["s01", "electricity and water meters running. Household unaware.", "THE AVERAGE SA HOUSEHOLD WASTES 30% OF UTILITY BUDGET", "zoom_in"],
+    ["s02", "person confused looking at high utility bill.", "NOT BECAUSE THEY'RE CARELESS. NOBODY TOLD THEM WHERE IT GOES.", "pan_up"],
+    ["s03", "geyser highlighted on electricity pie chart. 40-50%.", "YOUR GEYSER IS 40 TO 50% OF YOUR ELECTRICITY BILL", "pan_down"],
+    ["s04", "geyser thermostat set to 55 degrees. Insulation blanket. Timer.", "TURN DOWN TO 55 DEGREES. WRAP IT. TIMER. SAVES 200-400 RAND.", "zoom_in"],
+    ["s05", "old vs new fridge energy comparison. Old uses double.", "OLD FRIDGE USES TWICE THE POWER OF A MODERN ONE", "pan_up"],
+    ["s06", "LED vs old bulb. 80% less electricity. 10 year lifespan.", "LED BULBS USE 80% LESS ELECTRICITY AND LAST 10 YEARS", "zoom_in"],
+    ["s07", "dripping tap. 30 litres per day calculation.", "A DRIPPING TAP WASTES 30 LITRES A DAY. IT'S ON YOUR BILL.", "pan_down"],
+    ["s08", "full washing machine load. Cold water setting.", "FULL LOADS ONLY. COLD WASH. THE HEATING IS WHAT COSTS.", "zoom_in"],
+    ["s09", "pool pump on timer. Night setting.", "POOL PUMPS AND GEYSERS ON TIMERS. RUN THEM OFF-PEAK.", "pan_up"],
+    ["s10", "calm household. Aware of money flows. No sacrifices made.", "NOT LIFESTYLE SACRIFICES. JUST KNOWING WHERE YOUR MONEY GOES.", "pan_down"],
+    ["s11", "annual savings adding up. Thousands of rands.", "SMALL CHANGES OVER A YEAR COMPOUND INTO THOUSANDS SAVED", "zoom_in"]
+  ],
+  "description": "your geyser is eating 40 to 50 percent of your electricity bill. here's how to fight back without changing your lifestyle. #money #southafrica #electricity #loadshedding #finance #rands #moneytok"
+}

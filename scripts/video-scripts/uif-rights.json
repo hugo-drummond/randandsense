@@ -1,0 +1,30 @@
+{
+  "title": "You're Paying UIF But Never Claiming It",
+  "script": [
+    ["s01", "Did you know, every employed South African pays into UIF every single month."],
+    ["s02", "1 percent of your salary. Your employer matches it. Every month. For your entire working life."],
+    ["s03", "But when people lose their jobs, most of them never claim it."],
+    ["s04", "They don't know how. Or they think they don't qualify. Or they just give up at the queue."],
+    ["s05", "If you earn 15,000 rand a month and lose your job, UIF can pay you up to 58 percent of that."],
+    ["s06", "That's 8,700 rand a month. For up to 238 days."],
+    ["s07", "You paid for this. It is your money. It is your right."],
+    ["s08", "You can now claim online at uif.labour.gov.za. No queue. No Department of Labour building."],
+    ["s09", "You need your ID, last six payslips, UI-19 form from your employer, and bank statements."],
+    ["s10", "The system is slow. The system is frustrating. But it pays out. Persist."],
+    ["s11", "Every month you delay is money left on the table. Start your claim within 6 months of losing your job."]
+  ],
+  "scenes": [
+    ["s01", "payslip showing UIF deduction. Close-up.", "EVERY EMPLOYED SA PAYS INTO UIF EVERY MONTH", "zoom_in"],
+    ["s02", "1% deduction highlighted. Employer contribution matching.", "1% OF YOUR SALARY. EMPLOYER MATCHES IT. EVERY MONTH.", "pan_up"],
+    ["s03", "person sitting at home after job loss. Not claiming anything.", "MOST PEOPLE NEVER CLAIM IT WHEN THEY LOSE THEIR JOB", "pan_down"],
+    ["s04", "long queue at government building. Giving up.", "THEY DON'T KNOW HOW. OR THEY JUST GIVE UP AT THE QUEUE.", "zoom_in"],
+    ["s05", "salary of 15,000 rand. 58% calculation shown.", "UIF CAN PAY YOU UP TO 58% OF YOUR SALARY", "pan_up"],
+    ["s06", "8,700 rand monthly. 238 days calendar.", "THAT'S 8,700 RAND A MONTH FOR UP TO 238 DAYS", "zoom_in"],
+    ["s07", "person holding their own money. Confident expression.", "YOU PAID FOR THIS. IT IS YOUR RIGHT.", "pan_down"],
+    ["s08", "laptop open on government website. Easy navigation.", "CLAIM ONLINE. NO QUEUE. NO GOVERNMENT BUILDING.", "zoom_in"],
+    ["s09", "documents checklist: ID, payslips, UI-19, bank statements.", "WHAT YOU NEED: ID, 6 PAYSLIPS, UI-19, BANK STATEMENTS", "pan_up"],
+    ["s10", "person frustrated but persisting on laptop. Determination.", "THE SYSTEM IS SLOW. PERSIST. IT PAYS OUT.", "pan_down"],
+    ["s11", "6-month calendar countdown. Urgency without panic.", "START YOUR CLAIM WITHIN 6 MONTHS OF LOSING YOUR JOB", "zoom_in"]
+  ],
+  "description": "you pay into UIF your entire working life. most South Africans never claim it when they need it. here's how. #money #southafrica #uif #finance #rands #moneytok"
+}

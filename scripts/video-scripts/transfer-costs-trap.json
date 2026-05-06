@@ -1,0 +1,30 @@
+{
+  "title": "The Hidden Costs of Buying Property",
+  "script": [
+    ["s01", "Did you know, when you buy a house in South Africa the price on the listing is not what you pay."],
+    ["s02", "There are additional costs that can add 5 to 8 percent to the purchase price. And most first-time buyers don't know until they sign."],
+    ["s03", "Transfer duty: if your property is over 1.1 million rand, you pay SARS a percentage of the purchase price. It scales up."],
+    ["s04", "On a 2 million rand property, transfer duty alone is around 55,000 rand."],
+    ["s05", "Conveyancing fees: the attorney who registers the transfer charges you. On a 2 million rand property, expect 25,000 to 35,000 rand."],
+    ["s06", "Bond registration costs: the attorney who registers your home loan also charges you. Another 15,000 to 25,000 rand."],
+    ["s07", "That's 95,000 to 115,000 rand in costs on top of your deposit."],
+    ["s08", "Most banks require a 10 percent deposit. On a 2 million rand house that's 200,000 rand."],
+    ["s09", "So to buy a 2 million rand house you need 295,000 to 315,000 rand in cash available. Before you move in."],
+    ["s10", "This is not designed to discourage you from buying. It's designed to make sure you're not blindsided."],
+    ["s11", "Know the full cost before you fall in love with a listing."]
+  ],
+  "scenes": [
+    ["s01", "property listing on phone. Price shown. Hidden costs not visible.", "THE LISTING PRICE IS NOT WHAT YOU PAY", "zoom_in"],
+    ["s02", "5 to 8 percent additional costs appearing next to purchase price.", "HIDDEN COSTS CAN ADD 5 TO 8 PERCENT TO THE PRICE", "pan_up"],
+    ["s03", "SARS transfer duty document. Threshold at 1.1 million rand.", "TRANSFER DUTY: SARS TAKES A CUT IF YOUR PROPERTY IS OVER 1.1M", "pan_down"],
+    ["s04", "55,000 rand transfer duty on 2M property.", "ON A 2M PROPERTY: TRANSFER DUTY ALONE IS 55,000 RAND", "zoom_in"],
+    ["s05", "conveyancing attorney fee invoice: 25,000 to 35,000.", "CONVEYANCING FEES: 25,000 TO 35,000 RAND", "pan_up"],
+    ["s06", "bond registration fees: 15,000 to 25,000.", "BOND REGISTRATION: ANOTHER 15,000 TO 25,000 RAND", "zoom_in"],
+    ["s07", "total: up to 115,000 rand extra. On top of deposit.", "TOTAL EXTRA COSTS: 95,000 TO 115,000 RAND", "pan_down"],
+    ["s08", "10% deposit on 2M = 200,000 rand in cash.", "DEPOSIT ON 2M HOUSE: 200,000 RAND CASH", "zoom_in"],
+    ["s09", "total cash needed: 295,000 to 315,000 rand.", "TO BUY A 2M HOUSE YOU NEED UP TO 315,000 IN CASH AVAILABLE", "pan_up"],
+    ["s10", "person making informed decision. Not blindsided.", "KNOW THIS BEFORE YOU MAKE AN OFFER", "pan_down"],
+    ["s11", "person reviewing full cost breakdown before falling in love with listing.", "KNOW THE FULL COST BEFORE YOU FALL IN LOVE WITH A LISTING", "zoom_in"]
+  ],
+  "description": "buying property in South Africa costs far more than the listing price. here are the numbers nobody shows you upfront. #money #southafrica #property #realestate #finance #rands #moneytok"
+}

@@ -5,7 +5,7 @@ Run once to kick off; loops forever checking every 6 hours.
   python3 auto_pipeline.py
 """
 
-import json, os, re, subprocess, sys, time, requests
+import json, os, subprocess, sys, time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -15,14 +15,11 @@ VIDEOS_DIR    = Path.home() / "Desktop/videos"
 LOG_FILE      = Path(__file__).parent / "buffer_uploaded.json"
 PIPELINE_LOG  = Path(__file__).parent / "pipeline_log.json"
 
-API_KEY       = "${GEMINI_API_KEY}"
-GEMINI_URL    = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key={API_KEY}"
-
 GENERATE_SCRIPT = Path(__file__).parent / "generate_video.py"
 SCHEDULE_SCRIPT = Path(__file__).parent / "buffer_schedule.py"
 META_SCRIPT     = Path(__file__).parent / "meta_post.py"
 
-MIN_UNBUILT   = 5    # generate new topics when fewer than this many unbuilt scripts remain
+MIN_UNBUILT   = 5    # warn when fewer than this many unbuilt scripts remain
 BUILD_PARALLEL = 4   # max simultaneous video builds
 LOOP_SLEEP    = 6 * 3600  # check every 6 hours
 
@@ -49,72 +46,14 @@ def built_videos():
 def scheduled_videos():
     return set(load_json(LOG_FILE, {}).keys())
 
-# ── script generation ────────────────────────────────────────────────────────────
+# ── script management ────────────────────────────────────────────────────────────
 
-PROMPT_TEMPLATE = """You are a South African personal finance content creator.
-Generate {n} NEW video scripts for TikTok on SA personal finance topics.
-Topics must be DIFFERENT from these already used: {used}.
-
-Each script must:
-- Open with "Did you know, ..."
-- Be 10-12 lines (sentences), punchy and specific to South Africa (rands, local brands, SASSA, load shedding costs, etc.)
-- Have NO call-to-action, NO "link in bio", NO product plugs
-- Use real numbers (rand amounts, percentages) where possible
-
-Return ONLY a valid JSON object with this exact structure (no markdown, no explanation):
-{{
-  "slug-name": {{
-    "title": "Short title",
-    "script": [["s01","First line."],["s02","Second line."],...],
-    "scenes": [["s01","Visual description for image gen. NO TEXT IN IMAGE.","CAPTION TEXT","zoom_in"],["s02","...","...","pan_up"],...],
-    "description": "caption with hashtags #money #southafrica #finance #rands #moneytok"
-  }},
-  ...
-}}
-
-Slug names: lowercase, hyphens only, descriptive (e.g. "taxi-fare-trap", "srd-grant-facts").
-Scene motion: alternate between zoom_in, pan_up, pan_down, zoom_out.
-"""
-
-def generate_new_scripts(n=10):
+def check_scripts_low():
     used = existing_topics()
-    log(f"Generating {n} new scripts (avoiding {len(used)} existing topics)...")
-
-    prompt = PROMPT_TEMPLATE.format(n=n, used=", ".join(sorted(used)))
-    r = requests.post(GEMINI_URL, json={
-        "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {"temperature": 0.9, "maxOutputTokens": 8192},
-    }, timeout=120)
-
-    if r.status_code != 200:
-        log(f"✗ Gemini error {r.status_code}: {r.text[:200]}")
-        return 0
-
-    text = r.json()["candidates"][0]["content"]["parts"][0]["text"]
-
-    # strip markdown fences if present
-    text = re.sub(r"^```(?:json)?\s*", "", text.strip())
-    text = re.sub(r"\s*```$", "", text.strip())
-
-    try:
-        scripts = json.loads(text)
-    except json.JSONDecodeError as e:
-        log(f"✗ JSON parse error: {e}")
-        log(f"  Raw: {text[:500]}")
-        return 0
-
-    saved = 0
-    for slug, data in scripts.items():
-        out = SCRIPTS_DIR / f"{slug}.json"
-        if out.exists():
-            log(f"  skip {slug} (already exists)")
-            continue
-        out.write_text(json.dumps(data, indent=2))
-        log(f"  ✓ {slug}")
-        saved += 1
-
-    log(f"Generated {saved} new scripts")
-    return saved
+    built = built_videos()
+    unbuilt = [t for t in used if t not in built]
+    if len(unbuilt) < MIN_UNBUILT:
+        log(f"⚠ Only {len(unbuilt)} unbuilt scripts remaining — add more scripts to video-scripts/ manually")
 
 # ── video building ───────────────────────────────────────────────────────────────
 
@@ -211,11 +150,8 @@ def run_once():
     log(f"Status: {len(topics)} scripts, {len(built)} videos, {len(scheduled)} scheduled")
     log(f"  → {len(unbuilt)} to build, {len(unscheduled)} to schedule")
 
-    # generate more scripts if running low
-    if len(unbuilt) < MIN_UNBUILT:
-        generate_new_scripts(n=10)
-        topics  = existing_topics()
-        unbuilt = [t for t in topics if t not in built]
+    # warn if running low on scripts
+    check_scripts_low()
 
     # build pending videos
     if unbuilt:

@@ -1,0 +1,30 @@
+{
+  "title": "The Supermarket Trick That Costs You Thousands",
+  "script": [
+    ["s01", "Did you know, supermarkets are designed to make you spend more than you planned. Every layout decision is intentional."],
+    ["s02", "The essentials — bread, milk, eggs — are always at the back of the store. You walk past everything else to get there."],
+    ["s03", "Eye level shelves hold the most expensive products. The cheaper ones are at the bottom. Always."],
+    ["s04", "Multi-buys feel like savings. Three for 30 rand sounds better than 11 rand each. But you only needed one."],
+    ["s05", "The bigger pack is not always cheaper per unit. You have to check the price per 100g, not the price per item."],
+    ["s06", "Store brands cost 20 to 40 percent less than name brands. In most categories the quality is identical."],
+    ["s07", "Shopping hungry costs you an average of 20 percent more per trip. Eat before you shop."],
+    ["s08", "No list means no control. A list is not a suggestion. Stick to it."],
+    ["s09", "Loyalty programmes do save money if you're disciplined. Woolworths Rewards, Checkers Xtra Savings. Use them."],
+    ["s10", "One unplanned item per trip at 50 rand is 600 rand a year wasted."],
+    ["s11", "The store does not want you to spend less. That's your job. Walk in with a plan."]
+  ],
+  "scenes": [
+    ["s01", "supermarket bird's eye view. Strategic layout visible.", "EVERY SUPERMARKET LAYOUT DECISION IS INTENTIONAL", "zoom_in"],
+    ["s02", "person walking past many aisles to reach bread at back.", "ESSENTIALS ARE ALWAYS AT THE BACK SO YOU PASS EVERYTHING FIRST", "pan_up"],
+    ["s03", "eye-level expensive brands. Bottom shelf cheaper ones.", "EYE LEVEL = MOST EXPENSIVE. LOOK DOWN FOR SAVINGS.", "pan_down"],
+    ["s04", "three for 30 deal. Person buys three, only needed one.", "MULTI-BUYS FEEL LIKE SAVINGS. BUT YOU ONLY NEEDED ONE.", "zoom_in"],
+    ["s05", "price per 100g comparison. Big pack vs small pack.", "CHECK PRICE PER 100G NOT PRICE PER ITEM", "pan_up"],
+    ["s06", "store brand next to name brand. Same product. 30% cheaper.", "STORE BRANDS: 20 TO 40% LESS. USUALLY IDENTICAL QUALITY.", "zoom_in"],
+    ["s07", "hungry shopper with full trolley. Extra 20% spent.", "SHOPPING HUNGRY COSTS YOU 20% MORE PER TRIP. EAT FIRST.", "pan_down"],
+    ["s08", "shopping list on paper. Sticking to it.", "NO LIST MEANS NO CONTROL. A LIST IS NOT A SUGGESTION.", "zoom_in"],
+    ["s09", "loyalty card. Checkers Xtra Savings. Real savings shown.", "USE YOUR LOYALTY PROGRAMMES. THEY DO SAVE MONEY.", "pan_up"],
+    ["s10", "one unplanned item x 12 months = 600 rand.", "ONE UNPLANNED ITEM PER TRIP = 600 RAND A YEAR WASTED", "pan_down"],
+    ["s11", "person walking in with list. Intentional. In control.", "WALK IN WITH A PLAN. THE STORE IS WORKING AGAINST YOU.", "zoom_in"]
+  ],
+  "description": "supermarkets are designed to make you spend more. here's how to fight back every time you shop. #money #southafrica #groceries #finance #rands #moneytok"
+}

@@ -1,0 +1,30 @@
+{
+  "title": "The Balloon Payment Trap",
+  "script": [
+    ["s01", "Did you know, your car finance has a trick built into it that most people don't see coming."],
+    ["s02", "It's called a balloon payment. And it's costing South Africans billions."],
+    ["s03", "When you take car finance with a 20 or 30 percent residual, your monthly repayment looks lower."],
+    ["s04", "But at the end of your term, you owe a lump sum. Sometimes 60,000 rand. Sometimes 100,000."],
+    ["s05", "Most people can't pay it. So they refinance. Which means more interest. More years. More money lost."],
+    ["s06", "A 350,000 rand car with a 30 percent balloon. You pay 60 months. Then you still owe 105,000 rand."],
+    ["s07", "You've been paying for 5 years and you still don't own the car."],
+    ["s08", "Dealers love balloon payments because they bring customers back. That's not a coincidence."],
+    ["s09", "Before you sign anything, ask: what is the residual amount? What happens at the end of the term?"],
+    ["s10", "The cheapest car payment is not always the cheapest car."],
+    ["s11", "Read the full finance agreement. Especially the last page."]
+  ],
+  "scenes": [
+    ["s01", "person signing car finance documents. Excited expression.", "YOUR CAR FINANCE HAS A TRICK MOST PEOPLE DON'T SEE COMING", "zoom_in"],
+    ["s02", "balloon floating with rand sign. Ominous.", "IT'S CALLED A BALLOON PAYMENT", "pan_up"],
+    ["s03", "lower monthly payment highlighted but fine print below.", "YOUR MONTHLY REPAYMENT LOOKS LOWER", "pan_down"],
+    ["s04", "large lump sum number at end of term. Shock on face.", "AT THE END YOU OWE A LUMP SUM. SOMETIMES 100,000 RAND.", "zoom_in"],
+    ["s05", "refinancing paperwork. More years added to timeline.", "MOST PEOPLE REFINANCE. MORE INTEREST. MORE YEARS.", "pan_up"],
+    ["s06", "350,000 rand car. 60 months payments. 105,000 still owed.", "AFTER 5 YEARS YOU STILL OWE 105,000 RAND", "zoom_in"],
+    ["s07", "5-year calendar crossed off. Person still paying.", "PAYING FOR 5 YEARS AND YOU STILL DON'T OWN THE CAR", "pan_down"],
+    ["s08", "car dealer shaking hands. Knowing smile.", "DEALERS LOVE BALLOON PAYMENTS BECAUSE THEY BRING CUSTOMERS BACK", "zoom_in"],
+    ["s09", "person pointing at contract asking questions. Assertive.", "ASK: WHAT IS THE RESIDUAL? WHAT HAPPENS AT THE END?", "pan_up"],
+    ["s10", "two car offers: cheap monthly vs no balloon. True cost comparison.", "THE CHEAPEST MONTHLY IS NOT ALWAYS THE CHEAPEST CAR", "pan_down"],
+    ["s11", "hand flipping to last page of finance agreement. Magnifying glass.", "READ THE FULL FINANCE AGREEMENT. ESPECIALLY THE LAST PAGE.", "zoom_in"]
+  ],
+  "description": "balloon payments on car finance are one of the most expensive traps in South Africa. here's what to watch for. #money #southafrica #carfinance #finance #rands #moneytok"
+}

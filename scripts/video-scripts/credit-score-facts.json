@@ -1,0 +1,30 @@
+{
+  "title": "Your Credit Score Is Not What You Think",
+  "script": [
+    ["s01", "Did you know, most South Africans have a credit score but have never seen it. And that score controls their financial life."],
+    ["s02", "Your credit score determines if you get a home loan. What interest rate you pay. Whether you can rent a flat."],
+    ["s03", "In South Africa your score is held by TransUnion, Experian, Compuscan, and XDS."],
+    ["s04", "You are entitled to one free credit report from each bureau per year. Most people never claim it."],
+    ["s05", "A score above 670 is considered good. Above 750 is excellent. Below 580 and banks start saying no."],
+    ["s06", "Three things hurt your score most: missing payments, defaulting on accounts, and applying for too much credit at once."],
+    ["s07", "Three things build your score: paying on time every month, keeping old accounts open, keeping your credit usage below 30 percent of your limit."],
+    ["s08", "If you pay your phone contract and accounts on time for 12 months, your score goes up. Consistently."],
+    ["s09", "Closing a credit card you've had for years can hurt your score because it shortens your credit history."],
+    ["s10", "Check your report at annualcreditreport.co.za or through your bank app. Some banks show it for free."],
+    ["s11", "You cannot improve what you don't measure. Check your score today."]
+  ],
+  "scenes": [
+    ["s01", "credit score number on phone screen. Person seeing it for the first time.", "MOST SAS HAVE NEVER SEEN THEIR CREDIT SCORE", "zoom_in"],
+    ["s02", "home loan, interest rate, rental application all tied to one number.", "IT CONTROLS YOUR HOME LOAN, INTEREST RATE, RENTAL APPLICATIONS", "pan_up"],
+    ["s03", "four credit bureau logos: TransUnion, Experian, Compuscan, XDS.", "YOUR SCORE IS HELD BY 4 BUREAUS IN SOUTH AFRICA", "pan_down"],
+    ["s04", "free report entitlement document. Unclaimed.", "ONE FREE REPORT EACH YEAR. MOST PEOPLE NEVER CLAIM IT.", "zoom_in"],
+    ["s05", "score range: 580, 670, 750 marked on scale.", "ABOVE 670 IS GOOD. ABOVE 750 IS EXCELLENT. BELOW 580: BANKS SAY NO.", "pan_up"],
+    ["s06", "three red flags: missed payment, default, too many applications.", "THREE THINGS HURT YOUR SCORE MOST", "zoom_in"],
+    ["s07", "three green flags: pay on time, keep old accounts, stay under 30%.", "THREE THINGS BUILD YOUR SCORE", "pan_down"],
+    ["s08", "12-month payment streak. Score climbing.", "PAY ON TIME FOR 12 MONTHS. SCORE GOES UP. CONSISTENTLY.", "zoom_in"],
+    ["s09", "old credit card being cut. Score dropping.", "CLOSING AN OLD ACCOUNT CAN HURT YOUR SCORE. DON'T.", "pan_up"],
+    ["s10", "bank app showing free credit score check.", "CHECK YOUR SCORE IN YOUR BANK APP. SOME BANKS SHOW IT FREE.", "pan_down"],
+    ["s11", "person reviewing their credit score. Taking action.", "YOU CANNOT IMPROVE WHAT YOU DON'T MEASURE", "zoom_in"]
+  ],
+  "description": "your credit score controls more of your financial life than you realise. here's everything you need to know. #money #southafrica #creditscore #finance #rands #moneytok"
+}
