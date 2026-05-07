@@ -1,10 +1,32 @@
 import requests, base64, json, subprocess, os, shutil, time, sys, asyncio, hashlib
+from datetime import date
 from PIL import Image
 
 FFMPEG    = '/opt/homebrew/opt/ffmpeg-full/bin/ffmpeg'
 FFPROBE   = '/opt/homebrew/opt/ffmpeg-full/bin/ffprobe'
 GEMINI_KEY = '${GEMINI_API_KEY}'
 IMG_URL   = f'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent?key={GEMINI_KEY}'
+
+VEO_ENABLED = False  # Veo video generation is disabled — images + ffmpeg assembly only
+DAILY_IMAGE_LIMIT = 15  # max new images per day (~$0.59). Cached images are free.
+
+_counter_path = os.path.expanduser('~/randandsense/scripts/.daily_image_count.json')
+
+def _load_counter():
+    today = str(date.today())
+    if os.path.exists(_counter_path):
+        d = json.load(open(_counter_path))
+        if d.get('date') == today:
+            return d['count']
+    return 0
+
+def _save_counter(n):
+    json.dump({'date': str(date.today()), 'count': n}, open(_counter_path, 'w'))
+
+_images_generated_today = _load_counter()
+if _images_generated_today >= DAILY_IMAGE_LIMIT:
+    print(f'Daily image limit reached ({_images_generated_today}/{DAILY_IMAGE_LIMIT}). Aborting.')
+    sys.exit(1)
 
 script_path = sys.argv[1]
 output_path = sys.argv[2]
@@ -98,6 +120,9 @@ for i, sc in enumerate(data['scenes']):
     cached = scene_cache_path(scene_prompt)
     if os.path.exists(cached):
         shutil.copy(cached, ip); print(f'  {i+1}/{len(data["scenes"])}: cached'); continue
+    if _images_generated_today >= DAILY_IMAGE_LIMIT:
+        print(f'  {i+1}/{len(data["scenes"])}: daily limit reached ({_images_generated_today}/{DAILY_IMAGE_LIMIT}) — using fallback')
+        shutil.copy(style_ref, ip); continue
     fp = f"{ISTYLE} {CHAR} {scene_prompt}"
     print(f'  {i+1}/{len(data["scenes"])}...', end=' ', flush=True)
     r = requests.post(IMG_URL, json={'contents':[{'parts':[{'inline_data':{'mime_type':'image/png','data':ref_b64}},{'text':f'Using the EXACT art style and character from this reference: {fp}'}]}],'generationConfig':{'responseModalities':['TEXT','IMAGE']}}, timeout=120)
@@ -111,7 +136,8 @@ for i, sc in enumerate(data['scenes']):
                     else: nh=int(w/t);tp2=(h-nh)//2;img=img.crop((0,tp2,w,tp2+nh))
                 img.save(ip)
                 shutil.copy(ip, cached)
-                print('OK'); break
+                _images_generated_today += 1; _save_counter(_images_generated_today)
+                print(f'OK ({_images_generated_today}/{DAILY_IMAGE_LIMIT})'); break
     else: print(f'FAILED ({r.status_code}) — fallback'); shutil.copy(style_ref, ip)
     time.sleep(0.5)
 
