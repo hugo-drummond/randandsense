@@ -8,7 +8,7 @@ GEMINI_KEY = '${GEMINI_API_KEY}'
 IMG_URL   = f'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent?key={GEMINI_KEY}'
 
 VEO_ENABLED = False  # Veo video generation is disabled — images + ffmpeg assembly only
-DAILY_IMAGE_LIMIT = 15  # max new images per day (~$0.59). Cached images are free.
+DAILY_IMAGE_LIMIT = 0  # image generation paused
 
 _counter_path = os.path.expanduser('~/randandsense/scripts/.daily_image_count.json')
 
