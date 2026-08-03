@@ -41,27 +41,38 @@ function SuccessContent() {
 
         {email && (
           <p className="mt-2 text-sm text-[var(--text-light)]">
-            {emailSent ? `Download link sent to ${email}` : emailError ? "Couldn't send email — use the download links below" : `Sending download link to ${email}...`}
+            {emailSent
+              ? `Download links sent to ${email}`
+              : emailError
+                ? "We couldn't send your email — message us on WhatsApp and we'll send your files straight away"
+                : `Sending download links to ${email}...`}
           </p>
         )}
 
-        {/* Direct download links */}
+        {/* Files are delivered by email as signed, expiring links. They are not
+            linked directly here: a static URL would let anyone download a paid
+            planner without buying it. */}
         <div className="mt-6 space-y-3">
           {purchasedProducts.map((p) => (
-            <a
+            <div
               key={p!.slug}
-              href={`/downloads/${p!.slug}.pdf`}
-              download
-              className="flex items-center justify-between rounded-xl border border-[var(--card-border)] bg-white px-5 py-4 text-left transition-colors hover:bg-[var(--bg)]"
+              className="flex items-center justify-between rounded-xl border border-[var(--card-border)] bg-white px-5 py-4 text-left"
             >
               <div>
                 <p className="font-semibold text-[var(--primary)]">{p!.name}</p>
                 <p className="text-xs text-[var(--text-light)]">PDF · {p!.pages} pages</p>
               </div>
-              <span className="rounded-lg bg-[var(--accent)] px-4 py-2 text-sm font-bold text-white">Download</span>
-            </a>
+              <span className="rounded-lg bg-[var(--success)]/10 px-4 py-2 text-sm font-bold text-[var(--success)]">
+                Emailed
+              </span>
+            </div>
           ))}
         </div>
+
+        <p className="mt-4 text-xs text-[var(--text-light)]">
+          Your download links are valid for 48 hours. Can&apos;t find the email? Check your spam folder or{" "}
+          <a href="https://wa.me/27615295698" className="underline">WhatsApp us</a>.
+        </p>
 
         <div className="mt-8 rounded-xl bg-[var(--bg)] p-6">
           <h2 className="font-semibold text-[var(--primary)]">What to do next</h2>

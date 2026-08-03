@@ -1,39 +1,68 @@
 import { NextRequest, NextResponse } from "next/server";
 import crypto from "crypto";
 import { getProduct } from "@/data/products";
-import fs from "fs";
-import path from "path";
 
-const SECRET = process.env.DOWNLOAD_SECRET || "${DOWNLOAD_SECRET}";
+/**
+ * Paid product delivery.
+ *
+ * The PDFs are deliberately NOT stored in `public/`. Anything under `public/`
+ * is served statically by filename, and because the filenames are the product
+ * slugs they were trivially guessable — which bypassed this route entirely and
+ * made every paid planner a free download.
+ *
+ * They now live in private storage and are fetched server-side only after the
+ * signed token has been verified, so the bytes never have a public URL.
+ */
 
-// Verify a signed download token
-function verifyToken(token: string): { slug: string; email: string; expires: number } | null {
+const SECRET = process.env.DOWNLOAD_SECRET;
+const STORAGE_BASE = process.env.DOWNLOADS_BASE_URL;
+const STORAGE_TOKEN = process.env.DOWNLOADS_AUTH_TOKEN;
+
+type TokenData = { slug: string; email: string; expires: number };
+
+function verifyToken(token: string): TokenData | null {
+  if (!SECRET) return null; // unset secret must never validate anything
+
   try {
     const [payload, sig] = token.split(".");
-    const expected = crypto.createHmac("sha256", SECRET).update(payload).digest("hex");
-    if (sig !== expected) return null;
+    if (!payload || !sig) return null;
 
-    const data = JSON.parse(Buffer.from(payload, "base64url").toString());
-    if (Date.now() > data.expires) return null; // Expired
+    const expected = crypto.createHmac("sha256", SECRET).update(payload).digest("hex");
+
+    // constant-time compare — a plain !== leaks signature bytes through timing
+    const a = Buffer.from(sig, "hex");
+    const b = Buffer.from(expected, "hex");
+    if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return null;
+
+    const data = JSON.parse(Buffer.from(payload, "base64url").toString()) as TokenData;
+    if (Date.now() > data.expires) return null;
     return data;
   } catch {
     return null;
   }
 }
 
-// Generate a signed download token (called after payment)
+/** Issue a 48-hour download token. Called after payment is confirmed. */
 export function generateDownloadToken(slug: string, email: string): string {
-  const payload = {
-    slug,
-    email,
-    expires: Date.now() + 48 * 60 * 60 * 1000, // 48 hours
-  };
+  if (!SECRET) {
+    throw new Error("DOWNLOAD_SECRET is not set — refusing to issue a download token");
+  }
+
+  const payload = { slug, email, expires: Date.now() + 48 * 60 * 60 * 1000 };
   const encoded = Buffer.from(JSON.stringify(payload)).toString("base64url");
   const sig = crypto.createHmac("sha256", SECRET).update(encoded).digest("hex");
   return `${encoded}.${sig}`;
 }
 
 export async function GET(req: NextRequest) {
+  if (!SECRET || !STORAGE_BASE) {
+    console.error("Download route misconfigured: DOWNLOAD_SECRET or DOWNLOADS_BASE_URL is unset");
+    return NextResponse.json(
+      { error: "Downloads are temporarily unavailable. Contact us on WhatsApp and we'll send your file." },
+      { status: 503 },
+    );
+  }
+
   const token = req.nextUrl.searchParams.get("token");
   if (!token) {
     return NextResponse.json({ error: "Missing download token" }, { status: 400 });
@@ -41,7 +70,10 @@ export async function GET(req: NextRequest) {
 
   const data = verifyToken(token);
   if (!data) {
-    return NextResponse.json({ error: "Invalid or expired download link. Contact us on WhatsApp for help." }, { status: 403 });
+    return NextResponse.json(
+      { error: "Invalid or expired download link. Contact us on WhatsApp for help." },
+      { status: 403 },
+    );
   }
 
   const product = getProduct(data.slug);
@@ -49,21 +81,29 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ error: "Product not found" }, { status: 404 });
   }
 
-  // Read the PDF
-  const pdfPath = path.join(process.cwd(), "public", "downloads", `${data.slug}.pdf`);
-  if (!fs.existsSync(pdfPath)) {
-    return NextResponse.json({ error: "File not found" }, { status: 404 });
+  // Only reachable with a valid token, so the slug is trusted at this point —
+  // but strip path characters anyway rather than relying on that.
+  const safeSlug = data.slug.replace(/[^a-z0-9-]/gi, "");
+
+  const upstream = await fetch(`${STORAGE_BASE.replace(/\/$/, "")}/${safeSlug}.pdf`, {
+    headers: STORAGE_TOKEN ? { Authorization: `Bearer ${STORAGE_TOKEN}` } : {},
+    cache: "no-store",
+  });
+
+  if (!upstream.ok) {
+    console.error(`Download fetch failed for ${safeSlug}: ${upstream.status}`);
+    return NextResponse.json(
+      { error: "We couldn't retrieve your file. Contact us on WhatsApp and we'll send it over." },
+      { status: 502 },
+    );
   }
 
-  const pdfBuffer = fs.readFileSync(pdfPath);
+  const buyer = data.email.split("@")[0].replace(/[^a-z0-9-]/gi, "");
 
-  // Return PDF with buyer's email watermark in the filename
-  // Full PDF watermarking would require a server-side PDF library
-  // For now, the signed token + expiring link is the protection
-  return new NextResponse(pdfBuffer, {
+  return new NextResponse(upstream.body, {
     headers: {
       "Content-Type": "application/pdf",
-      "Content-Disposition": `attachment; filename="${product.slug}-${data.email.split("@")[0]}.pdf"`,
+      "Content-Disposition": `attachment; filename="${product.slug}-${buyer}.pdf"`,
       "Cache-Control": "no-store",
     },
   });
