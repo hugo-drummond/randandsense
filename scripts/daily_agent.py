@@ -10,6 +10,7 @@ Runs after the 7PM post goes live. Each run:
 import json, os, sys, subprocess, time, requests
 from datetime import datetime, timedelta, timezone, date
 from pathlib import Path
+from _env import get
 
 # ── paths ──────────────────────────────────────────────────────────────────────
 SCRIPTS_DIR   = Path(__file__).parent
@@ -24,14 +25,14 @@ POST_HOUR     = 19
 BUFFER_LIMIT  = 10
 
 # ── Buffer API ─────────────────────────────────────────────────────────────────
-BUFFER_TOKEN  = "${BUFFER_TOKEN}"
+BUFFER_TOKEN  = get("BUFFER_TOKEN")
 BUFFER_ORG    = "69eb732798da3108b8960d11"
 GQL           = "https://api.buffer.com/graphql"
 BUF_HEADERS   = {"Authorization": f"Bearer {BUFFER_TOKEN}", "Content-Type": "application/json"}
 
 # ── Supabase ──────────────────────────────────────────────────────────────────
 SUPABASE_URL  = "https://smjyhevejwsprlzqhnvn.supabase.co"
-ANON_KEY      = "${SUPABASE_ANON_KEY}"
+ANON_KEY      = get("SUPABASE_ANON_KEY")
 
 def sb_upsert(row):
     r = requests.post(

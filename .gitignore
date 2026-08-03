@@ -41,3 +41,11 @@ yarn-error.log*
 next-env.d.ts
 scripts/image-library/
 scripts/.tiktok_token*.json
+
+# allow the documented template, block real secrets and token state
+!.env.example
+scripts/.tiktok_token.json
+scripts/*_token.json
+__pycache__/
+*.pyc
+scripts/*.log

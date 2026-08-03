@@ -7,16 +7,17 @@ scheduled post on all connected Buffer channels at 7PM SAST, one per day.
 import json, sys, time, requests
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from _env import get
 
 # ── config ─────────────────────────────────────────────────────────────────────
 
-BUFFER_TOKEN  = "${BUFFER_TOKEN}"
+BUFFER_TOKEN  = get("BUFFER_TOKEN")
 BUFFER_ORG    = "69eb732798da3108b8960d11"
 GQL           = "https://api.buffer.com/graphql"
 BUF_HEADERS   = {"Authorization": f"Bearer {BUFFER_TOKEN}", "Content-Type": "application/json"}
 
 SUPABASE_URL  = "https://smjyhevejwsprlzqhnvn.supabase.co"
-ANON_KEY      = "${SUPABASE_ANON_KEY}"
+ANON_KEY      = get("SUPABASE_ANON_KEY")
 BUCKET        = "clips"
 FOLDER        = "rands"
 

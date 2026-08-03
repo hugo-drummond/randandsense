@@ -9,12 +9,13 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 from meta_schedule import schedule_to_meta, load_env
+from _env import get
 
 SCRIPTS_DIR  = Path(__file__).parent
 BUF_LOG      = SCRIPTS_DIR / "buffer_uploaded.json"
 SCRIPTS_DATA = SCRIPTS_DIR / "video-scripts"
 SUPABASE_URL = "https://smjyhevejwsprlzqhnvn.supabase.co"
-ANON_KEY     = "${SUPABASE_ANON_KEY}"
+ANON_KEY     = get("SUPABASE_ANON_KEY")
 SAST         = timezone(timedelta(hours=2))
 
 def get_caption(slug):

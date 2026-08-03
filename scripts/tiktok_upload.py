@@ -11,9 +11,10 @@ Usage:
 import base64, hashlib, json, sys, time, secrets, requests
 from pathlib import Path
 from urllib.parse import urlparse, parse_qs
+from _env import get
 
-CLIENT_KEY    = "${TIKTOK_CLIENT_KEY}"
-CLIENT_SECRET = "${TIKTOK_CLIENT_SECRET}"
+CLIENT_KEY    = get("TIKTOK_CLIENT_KEY")
+CLIENT_SECRET = get("TIKTOK_CLIENT_SECRET")
 REDIRECT_URI  = "https://originstudio.co.za/callback"
 SCOPES        = "video.upload,video.publish"
 

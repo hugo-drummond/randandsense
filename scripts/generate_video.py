@@ -1,10 +1,11 @@
 import requests, base64, json, subprocess, os, shutil, time, sys, asyncio, hashlib
 from datetime import date
 from PIL import Image
+from _env import get
 
 FFMPEG    = '/opt/homebrew/opt/ffmpeg-full/bin/ffmpeg'
 FFPROBE   = '/opt/homebrew/opt/ffmpeg-full/bin/ffprobe'
-GEMINI_KEY = '${GEMINI_API_KEY}'
+GEMINI_KEY = get('GEMINI_API_KEY')
 IMG_URL   = f'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent?key={GEMINI_KEY}'
 
 VEO_ENABLED = False  # Veo video generation is disabled — images + ffmpeg assembly only
