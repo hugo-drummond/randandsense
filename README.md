@@ -23,11 +23,14 @@ Being precise about this, because "fully automated" gets thrown around loosely:
 | Video assembly | automated |
 | Upload and scheduling | automated |
 | Posting to Facebook + Instagram | automated |
-| Posting to TikTok | **semi** — uploads to your TikTok inbox as drafts; you tap publish |
+| Posting to TikTok | automated via Buffer — **currently needs a fresh Buffer token** |
 
-So the honest description is that **production and distribution are automated; authorship is not.** Give it a script file and it does everything else, forever, on a six-hour loop.
+So: **production and distribution are automated; authorship is not.** Give it a script file and it does everything else, forever, on a six-hour loop.
 
-TikTok's API only permits direct publishing for audited partner apps, so inbox upload is the available path rather than a shortcut. Image generation was paused to control cost, not because it stopped working.
+Two caveats on the current state, both reversible and neither architectural:
+
+- **The Buffer token needs replacing.** Buffer is what posts to TikTok on a schedule, and it ran that way end to end. The stored token is no longer valid, so that leg is idle until it's reissued. `tiktok_upload.py` is the fallback — it pushes drafts to the TikTok inbox for manual publishing, because direct API publishing requires an audited partner app.
+- **Image generation is paused** (`DAILY_IMAGE_LIMIT = 0`) to control cost, not because it broke. Raising the limit resumes it.
 
 ---
 
@@ -53,7 +56,7 @@ A launchd daemon runs `auto_pipeline.py` continuously on a six-hour loop:
 
 1. Scan `scripts/video-scripts/` for scripts with no built video
 2. Build them four at a time, 10-minute timeout each
-3. Upload to Supabase Storage, then schedule via Buffer's GraphQL API — one post per day at 19:00 SAST
+3. Upload to Supabase Storage, then schedule via Buffer's GraphQL API — one post per day at 19:00 SAST, which is what publishes to TikTok
 4. Post the same videos directly to Facebook and Instagram via the Graph API
 
 A second job, `daily_agent.py`, runs at 20:00 each night: marks the day's post published, deletes the local video file to reclaim disk, and queues a replacement.

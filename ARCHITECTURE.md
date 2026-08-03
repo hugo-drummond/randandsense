@@ -143,18 +143,20 @@ Three paths, each with a different auth model and a different degree of automati
 
 | Path | Platform | Mechanism | Automated? |
 |---|---|---|---|
-| `buffer_schedule.py` | TikTok via Buffer | GraphQL, one post/day at 19:00 SAST | fully |
+| `buffer_schedule.py` | TikTok via Buffer | GraphQL, one post/day at 19:00 SAST | fully — **primary path** |
 | `meta_post.py` | Facebook Page + Instagram Reels | Graph API, immediate | fully |
 | `meta_schedule.py` | Facebook | Graph API, scheduled | fully |
-| `tiktok_upload.py` | TikTok direct | OAuth PKCE + chunked upload to **inbox** | drafts only |
+| `tiktok_upload.py` | TikTok direct | OAuth PKCE + chunked upload to **inbox** | fallback — drafts only |
 
 **Buffer** is the primary scheduler. Videos upload to Supabase Storage first so Buffer receives a public URL rather than a file, then the script queries connected channels for free slots (max 10 queued per channel) and books the next available 19:00.
 
 **Meta** runs alongside as a redundant path. Instagram requires creating a media container and polling it — up to 18 attempts at 10-second intervals — until it reports `FINISHED` before publishing can proceed.
 
-**TikTok** uses `post/publish/inbox/video/init/` with chunked upload and a 15-second gap between videos to avoid throttling. This lands drafts in the account inbox for manual publishing. Direct publish requires an audited partner app, so this is the ceiling of what the public API allows.
+**TikTok** is published by Buffer, not by direct API call — that is the automated path and it has run the channel end to end. `tiktok_upload.py` exists as a fallback: it uses `post/publish/inbox/video/init/` with chunked upload and a 15-second gap between videos to avoid throttling, landing drafts in the account inbox for manual publishing. Direct API publishing requires an audited partner app, which is why the scheduler route is preferred rather than merely convenient.
 
 Failed Buffer posts land in `buffer_retry_queue.json` and are retried by the nightly agent once slots free up.
+
+Note that Buffer's **legacy REST** API is deprecated with a sunset of 1 February 2027. `buffer_schedule.py` already targets the GraphQL API, so it is unaffected.
 
 ---
 
@@ -229,7 +231,7 @@ The channel is the top of this funnel: videos build the audience, the free plann
 
 - **Image generation is off** (`DAILY_IMAGE_LIMIT = 0`), so current builds reuse the reference image rather than generating per-scene visuals. Cost control, reversible by raising the limit.
 - **Generative video is disabled** (`VEO_ENABLED = False`) — stills plus Ken Burns, not generated footage.
-- **TikTok posting needs a human.** Inbox drafts only, until the app is audited for direct publish.
+- **The Buffer token needs reissuing.** Buffer is what publishes to TikTok on schedule; with the stored token invalid, that leg is idle and the inbox fallback requires a human until it's replaced.
 - **Single point of failure.** Everything runs on one Mac via launchd. If it sleeps, the channel stops.
 - **No tests, no CI.** The pipeline is verified by watching the output video.
 - **No content disclaimers.** Scripts name specific financial products and providers with no "not financial advice" notice attached. Given the FAIS Act, that's the most important gap here.
