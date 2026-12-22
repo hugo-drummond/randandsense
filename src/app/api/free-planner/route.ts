@@ -2,11 +2,33 @@ import { NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
+const FROM = "Rands and Sense <hello@randandcents.co.za>";
+
+/** Adds someone who ticked the box to the Resend contact list. If that fails, emails us the address so it isn't lost. */
+async function saveSignUp(email: string): Promise<boolean> {
+  try {
+    const { error } = await resend.contacts.create({ email, unsubscribed: false });
+    if (!error) return true;
+    console.error("[Sign-up] Contact not saved:", error.name, error.message);
+
+    const note = await resend.emails.send({
+      from: FROM,
+      to: "hello@randandcents.co.za",
+      subject: "New sign-up to add to the list",
+      text: `${email} ticked "email me budget tips, and tell me when new planners are ready" but could not be added to the Resend contact list automatically. Please add them by hand.`,
+    });
+    if (!note.error) return true;
+    console.error("[Sign-up] Fallback email failed:", note.error.name, note.error.message);
+  } catch (err) {
+    console.error("[Sign-up] Failed:", err);
+  }
+  return false;
+}
 
 export async function POST(req: NextRequest) {
   const { email, marketing, recaptchaToken } = await req.json();
 
-  if (!email) {
+  if (typeof email !== "string" || !email.includes("@")) {
     return NextResponse.json({ error: "Email required" }, { status: 400 });
   }
 
@@ -45,16 +67,16 @@ export async function POST(req: NextRequest) {
         <ol style="color:#5c5263;font-size:13px;padding-left:20px;margin:0 0 16px;">
           <li style="margin-bottom:4px;">Print it out or open it in any PDF app</li>
           <li style="margin-bottom:4px;">Write down everything you spend for 7 days</li>
-          <li>Check your totals at the end — you'll be surprised</li>
+          <li>Check your totals at the end</li>
         </ol>
 
         <p style="color:#241a2b;font-size:14px;margin:16px 0 0;">If anything doesn't work or you have questions, reply to this email and we'll help.</p>
       </div>
 
-      <div style="margin-top:24px;padding:16px;background:#fff;border:1px solid #e5e7eb;border-radius:12px;text-align:center;">
-        <p style="color:#241a2b;font-size:14px;font-weight:600;margin:0 0 8px;">Stay tuned!</p>
-        <p style="color:#5c5263;font-size:13px;margin:0;">We're putting the finishing touches on our full range of budget planners — debt trackers, savings goals, couples planners, and more. You'll be the first to know when they drop.</p>
-      </div>
+      ${marketing === true ? `<div style="margin-top:24px;padding:16px;background:#fff;border:1px solid #e5e7eb;border-radius:12px;text-align:center;">
+        <p style="color:#241a2b;font-size:14px;font-weight:600;margin:0 0 8px;">You're on the list</p>
+        <p style="color:#5c5263;font-size:13px;margin:0;">We'll send you budget tips and tell you when the new planners are ready. To stop, reply to any email with "unsubscribe".</p>
+      </div>` : ""}
 
       <div style="text-align:center;margin-top:24px;">
         <p style="color:#5c5263;font-size:11px;">randandcents.co.za</p>
@@ -64,7 +86,7 @@ export async function POST(req: NextRequest) {
 
   try {
     const { data, error } = await resend.emails.send({
-      from: "Rands and Sense <hello@randandcents.co.za>",
+      from: FROM,
       to: email,
       subject: "Your free budget planner is here!",
       html,
@@ -75,13 +97,10 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Failed to send" }, { status: 500 });
     }
 
-    // Log marketing opt-in
-    if (marketing) {
-      console.log(`[Marketing opt-in] ${email}`);
-      // TODO: Add to Resend Audience when set up
-    }
+    // Only when they ticked the box themselves
+    const subscribed = marketing === true ? await saveSignUp(email) : false;
 
-    return NextResponse.json({ success: true, id: data?.id });
+    return NextResponse.json({ success: true, id: data?.id, subscribed });
   } catch (err) {
     console.error("Email error:", err);
     return NextResponse.json({ error: "Failed to send" }, { status: 500 });

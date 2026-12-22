@@ -21,6 +21,7 @@ export default function FreePlannerForm() {
   const [marketing, setMarketing] = useState(false);
   const [state, setState] = useState<"idle" | "sending" | "sent">("idle");
   const [error, setError] = useState("");
+  const [subscribed, setSubscribed] = useState(false);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -33,6 +34,7 @@ export default function FreePlannerForm() {
         body: JSON.stringify({ email, marketing, recaptchaToken: await captchaToken() }),
       });
       if (!resp.ok) throw new Error();
+      setSubscribed((await resp.json()).subscribed === true);
       setState("sent");
     } catch {
       setError(`The planner didn't send. Check your email address and try again, or write to ${EMAIL}.`);
@@ -45,6 +47,11 @@ export default function FreePlannerForm() {
       <div role="status">
         <h3 className="!text-2xl">Your planner is on its way</h3>
         <p className="mt-2">We sent it to <strong className="break-all">{email}</strong>. If it isn&apos;t there in a few minutes, look in your spam folder.</p>
+        {marketing && (
+          <p className="mt-2">
+            {subscribed ? "You're also on the list for budget tips and new planners." : `We couldn't add you to the list for new planners. Write to ${EMAIL} and we'll add you.`}
+          </p>
+        )}
         <Link href="/start" className="link mt-4 inline-block">See what to do first</Link>
       </div>
     );

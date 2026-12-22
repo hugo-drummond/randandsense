@@ -30,7 +30,7 @@ export default function PrivacyPage() {
 
         <section>
           <h2>Third parties</h2>
-          <p>We use Yoco for payments, Resend for email delivery, Vercel for hosting and visitor statistics, and Google Analytics for anonymous site usage data. None of these parties receive your data for their own marketing purposes.</p>
+          <p>We use Yoco for payments, Resend for sending email and keeping our mailing list, Vercel for hosting and visitor statistics, and Google Analytics for anonymous site usage data. None of these parties receive your data for their own marketing purposes.</p>
         </section>
 
         <section>
