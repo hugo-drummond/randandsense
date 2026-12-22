@@ -51,28 +51,28 @@ export async function POST(req: NextRequest) {
 
   const link = `${baseUrl}/downloads/free-7-day-planner.pdf`;
 
-  // Written as a plain letter on purpose: cards, buttons and "free" subjects land in Gmail's Promotions tab.
+  // Written like a note from a person on purpose: cards, buttons, "free" subjects and receipt-style
+  // wording ("you asked for", "if the link doesn't work") land in Gmail's Promotions or Updates tab.
   const paragraphs = [
-    "Hi,",
-    "Here's the 7-day budget planner you asked for:",
-    link,
-    "Print it, or open it on your phone. For the next 7 days, write down everything you spend, even the small things. On day 7, add it up and see where the money went.",
+    "Hi there,",
+    "Thanks for trying the planner. You can open it here: {link}",
+    "The trick is to write down the small stuff too. The R25 coffee, the airtime, the bank fee you didn't notice. Do that for a week, add it up on day 7, and it's usually pretty clear where the money is going.",
+    "How far does your money usually get you, the 15th or the 20th? Reply and tell me, it helps me decide what to make next.",
     ...(marketing === true
-      ? ["You also asked for budget tips, so I'll send you those, and tell you when new planners are ready. If you'd rather not get them, reply \"stop\"."]
+      ? ["I'll also send you a budget tip now and then, since you ticked the box. Just reply \"stop\" if you've had enough."]
       : []),
-    "If the link doesn't work or you have a question, just reply to this email.",
-    "Rands and Sense",
+    "Good luck this week,\nRands and Sense",
   ];
-  const text = paragraphs.join("\n\n");
+  const text = paragraphs.join("\n\n").replace("{link}", link);
   const html = paragraphs
-    .map((p) => `<p>${p === link ? `<a href="${link}">${link}</a>` : p}</p>`)
+    .map((p) => `<p>${p.replace("{link}", `<a href="${link}">7-day planner</a>`).replace("\n", "<br>")}</p>`)
     .join("\n");
 
   try {
     const { data, error } = await resend.emails.send({
       from: FROM,
       to: email,
-      subject: "Your 7-day budget planner",
+      subject: "Where your money goes this week",
       html,
       text,
     });
