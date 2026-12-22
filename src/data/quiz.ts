@@ -19,7 +19,7 @@ export const quizQuestions: QuizQuestion[] = [
     id: 2,
     question: "Have you tried budgeting before?",
     options: [
-      { label: "Never — this is my first time", value: "never" },
+      { label: "Never, this is my first time", value: "never" },
       { label: "Yes, but I gave up after a few days", value: "tried" },
       { label: "I've tried apps but they don't stick", value: "apps" },
       { label: "I budget sometimes but not consistently", value: "inconsistent" },
@@ -41,7 +41,7 @@ export const quizQuestions: QuizQuestion[] = [
     options: [
       { label: "I just want to dip my toes in", value: "casual" },
       { label: "I'm ready to give it a proper go", value: "ready" },
-      { label: "I'm dead serious — I need a full system", value: "serious" },
+      { label: "I'm serious and I need a full system", value: "serious" },
       { label: "I want to start small and build up", value: "gradual" },
     ],
   },
@@ -62,7 +62,7 @@ export function getQuizResult(answers: Record<number, string>): QuizResult {
     return {
       title: "Start with the basics",
       description:
-        "You're not looking to overhaul everything overnight — and that's smart. The 30-Day Budget Tracker is the perfect starting point. Track your spending for one month and see exactly where your rands are going.",
+        "You're not looking to overhaul everything overnight, and that's smart. Begin with the 30-Day Budget Tracker. Track your spending for one month and see exactly where your rands are going.",
       recommendedSlug: "30-day-budget-tracker",
       recommendedName: "30-Day Budget Tracker",
     };
@@ -82,7 +82,7 @@ export function getQuizResult(answers: Record<number, string>): QuizResult {
     return {
       title: "You need the full system",
       description:
-        "You're ready to take control of everything — budgeting, debt, savings, and expenses. The Complete Finance Bundle gives you every tool you need in one package, and saves you money compared to buying individually.",
+        "You're ready to take on budgeting, debt, savings and expenses together. The Complete Finance Bundle gives you every tool you need in one package, and saves you money compared to buying individually.",
       recommendedSlug: "complete-finance-bundle",
       recommendedName: "Complete Finance Bundle",
     };

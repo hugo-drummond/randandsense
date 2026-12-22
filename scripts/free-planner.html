@@ -1,0 +1,22 @@
+<!doctype html><meta charset="utf-8"><title>Free 7-day budget planner</title>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Rethink+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>@page{size:A4;margin:0}*{box-sizing:border-box;margin:0;-webkit-print-color-adjust:exact}body{font:11.5pt/1.45 'Rethink Sans',sans-serif;color:#241a2b}
+.p{width:210mm;height:297mm;padding:16mm;position:relative;break-after:page;overflow:hidden}.p:last-child{break-after:auto}
+h1,h2{font-family:'Dela Gothic One';font-weight:400;line-height:1.05;letter-spacing:-.01em}h2{font-size:30pt}
+.cover{background:#ffa62b}.cover h1{font-size:62pt}.cover p{font-size:16pt;margin-top:7mm;max-width:105mm;line-height:1.3}.cover img{position:absolute;right:0;bottom:12mm;width:178mm}
+.top{display:flex;justify-content:space-between;align-items:end;border-bottom:1.2mm solid #241a2b;padding-bottom:4mm}.top span{font-weight:600}
+table{width:100%;border-collapse:collapse;margin-top:5mm;table-layout:fixed}th{text-align:left;font-size:10.5pt;padding:2mm 2mm}td{border-bottom:.3mm solid #b9b2bf;border-right:.3mm solid #ddd8e0;height:10.9mm}td:last-child{border-right:0}
+.t{display:grid;grid-template-columns:repeat(3,1fr);gap:5mm;margin-top:7mm}.t div{border:.8mm solid #241a2b;border-radius:2mm;height:22mm;padding:2.5mm 3mm;font-weight:700}
+.t .n{background:#e3efe8}.t .w{background:#fbe3e6}.t .d{background:#ffe3bd}
+ol{margin-top:9mm;padding-left:9mm;font-size:15pt}ol li{padding-left:3mm;margin-bottom:7mm;max-width:150mm}ol b{display:block}
+.q{margin-top:9mm;font-weight:700;font-size:13pt}.q i{display:block;border-bottom:.4mm solid #857c8b;height:11mm}
+.f{position:absolute;bottom:9mm;left:16mm;font-size:9pt;color:#5c5263}</style>
+<body></body><script>
+const F='<p class="f">Rands and Sense, randandcents.co.za</p>';
+const day=n=>`<section class="p"><div class="top"><h2>Day ${n}</h2><span>Date ______________</span></div><table><colgroup><col style="width:52%"><col style="width:20%"><col style="width:14%"><col style="width:14%"></colgroup><tr><th>What I spent it on<th>Rand<th>Need<th>Want</tr>${'<tr><td><td><td><td></tr>'.repeat(16)}</table><div class="t"><div class="n">Needs</div><div class="w">Wants</div><div class="d">Spent today</div></div>${F}</section>`;
+document.body.innerHTML=`<section class="p cover"><h1>7-day<br>budget<br>planner</h1><p>Write down every rand for one week and see where it goes.</p><img src="../public/images/brand/pair.webp"></section>
+<section class="p"><div class="top"><h2>How it works</h2></div><ol><li><b>Write down everything you spend.</b>Do it the same day, even if it's R5.</li><li><b>Tick need or want.</b>Go with your first answer. Nobody else is reading this.</li><li><b>Add up each day.</b>It takes a minute, and it's the part that changes things.</li><li><b>On day 7, fill in the last page.</b>Pick one thing to change. Only one.</li></ol>
+<p class="q" style="margin-top:14mm">My pay after tax<i></i></p><p class="q">Rent and debit orders<i></i></p><p class="q">What I want this week to show me<i></i></p>${F}</section>`
++[1,2,3,4,5,6,7].map(day).join('')+`<section class="p"><div class="top"><h2>Your week, added up</h2></div><div class="t" style="margin-top:9mm"><div class="n">All needs</div><div class="w">All wants</div><div class="d">Spent this week</div></div>
+<p class="q">What surprised me most<i></i></p><p class="q">The want I would miss the least<i></i></p><p class="q">What it costs me in a month (this week x 4)<i></i></p><p class="q">The one thing I'll change before next payday<i></i></p><p style="margin-top:16mm;background:#e9f2fa;border-radius:2mm;padding:6mm;font-size:13pt"><b>Want to do a whole month?</b><br>The 30-day budget tracker does the same thing from one payday to the next. See randandcents.co.za/products.</p>${F}</section>`;
+</script>

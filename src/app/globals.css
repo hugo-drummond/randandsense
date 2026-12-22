@@ -1,35 +1,77 @@
 @import "tailwindcss";
 
-:root {
-  --primary: #0d4f4f;
-  --secondary: #1a6b6b;
-  --accent: #e94560;
-  --bg: #f0f7f5;
-  --text: #2C2C2C;
-  --text-light: #6b7280;
-  --card: #ffffff;
-  --card-border: #e5e7eb;
-  --success: #10b981;
-  --background: var(--bg);
-  --foreground: var(--text);
+/*
+  Every South African knows a note by its colour, so the notes are the palette:
+  R10 green, R20 brown, R50 red, R100 blue, R200 orange. Ink is the outline
+  colour of the cartoon people in the videos.
+*/
+@theme {
+  --color-ink: #241a2b;
+  --color-ink-soft: #5c5263;
+  --color-paper: #ffffff;
+  --color-sky: #e9f2fa;
+  --color-r10: #2f7d52;
+  --color-r20: #8b5e3c;
+  --color-r50: #c43a4b;
+  --color-r100: #2b69ae;
+  --color-r200: #ffa62b;
+  --font-sans: var(--font-body), system-ui, sans-serif;
+  --font-display: var(--font-heading), var(--font-body), sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-primary: var(--primary);
-  --color-secondary: var(--secondary);
-  --color-accent: var(--accent);
-  --color-card: var(--card);
-  --color-card-border: var(--card-border);
-  --color-success: var(--success);
-  --color-text-light: var(--text-light);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@layer base {
+  html { scroll-padding-top: 6rem; }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 400; text-wrap: balance; }
+  h1 { font-size: clamp(2.5rem, 1.5rem + 4.2vw, 5rem); line-height: 1.02; letter-spacing: -0.015em; }
+  h2 { font-size: clamp(1.8rem, 1.3rem + 2vw, 3rem); line-height: 1.1; letter-spacing: -0.01em; }
+  h3 { font-size: 1.2rem; line-height: 1.25; }
+  p { text-wrap: pretty; }
+  button, [type="submit"] { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--color-r100); outline-offset: 3px; border-radius: 4px; }
+  .on-ink :focus-visible, .on-ink:focus-visible { outline-color: var(--color-r200); }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .wrap { width: 100%; max-width: 76rem; margin-inline: auto; padding-inline: 1.25rem; }
+  @media (min-width: 640px) { .wrap { padding-inline: 2rem; } }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 3.25rem; padding: 0.7rem 1.5rem;
+    border: 2.5px solid var(--color-ink); border-radius: 0.6rem;
+    font-weight: 700; line-height: 1.2; text-align: center;
+    transition: background-color 0.15s, color 0.15s;
+  }
+  .btn-ink { background: var(--color-ink); color: #fff; }
+  .btn-ink:hover { background: #fff; color: var(--color-ink); }
+  .btn-orange { background: var(--color-r200); color: var(--color-ink); }
+  .btn-orange:hover { background: var(--color-ink); color: #fff; }
+  .btn-line { background: transparent; color: var(--color-ink); }
+  .btn-line:hover { background: var(--color-ink); color: #fff; }
+  .btn:disabled { opacity: 0.55; cursor: default; }
+
+  .link { font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  .link:hover { text-decoration-color: var(--color-r200); }
+
+  .field {
+    width: 100%; min-height: 3.25rem; padding: 0.6rem 0.9rem;
+    border: 2.5px solid var(--color-ink); border-radius: 0.6rem;
+    background: #fff; color: var(--color-ink); font-size: 1.0625rem;
+  }
+  .field::placeholder { color: #857c8b; }
+
+  .prose-page h2 { font-size: 1.35rem; margin-top: 2.25rem; }
+  .prose-page p, .prose-page ul { margin-top: 0.6rem; color: var(--color-ink-soft); max-width: 68ch; }
+  .prose-page ul { list-style: disc; padding-left: 1.25rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }

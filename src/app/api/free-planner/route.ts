@@ -30,34 +30,34 @@ export async function POST(req: NextRequest) {
   const html = `
     <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;max-width:500px;margin:0 auto;padding:20px;">
       <div style="text-align:center;margin-bottom:24px;">
-        <h1 style="color:#0d4f4f;font-size:24px;margin:0;">Rands and Sense</h1>
+        <h1 style="color:#241a2b;font-size:24px;margin:0;">Rands and Sense</h1>
       </div>
 
-      <div style="background:#f0f7f5;border-radius:12px;padding:24px;">
-        <p style="color:#2C2C2C;font-size:15px;margin:0 0 16px;">Hey!</p>
-        <p style="color:#2C2C2C;font-size:15px;margin:0 0 8px;">Here's your free 7-day budget planner. Hope you like it!</p>
+      <div style="background:#e9f2fa;border-radius:12px;padding:24px;">
+        <p style="color:#241a2b;font-size:15px;margin:0 0 16px;">Hey!</p>
+        <p style="color:#241a2b;font-size:15px;margin:0 0 8px;">Here's your free 7-day budget planner. Hope you like it!</p>
 
         <div style="text-align:center;padding:20px 0;">
-          <a href="${baseUrl}/downloads/free-7-day-planner.pdf" style="display:inline-block;padding:14px 36px;background:#e94560;color:white;border-radius:8px;text-decoration:none;font-weight:600;font-size:16px;">Download Your Planner</a>
+          <a href="${baseUrl}/downloads/free-7-day-planner.pdf" style="display:inline-block;padding:14px 36px;background:#ffa62b;color:#241a2b;border-radius:8px;text-decoration:none;font-weight:600;font-size:16px;">Download Your Planner</a>
         </div>
 
-        <p style="color:#2C2C2C;font-size:14px;margin:0 0 8px;">Quick tips to get started:</p>
-        <ol style="color:#6b7280;font-size:13px;padding-left:20px;margin:0 0 16px;">
+        <p style="color:#241a2b;font-size:14px;margin:0 0 8px;">Quick tips to get started:</p>
+        <ol style="color:#5c5263;font-size:13px;padding-left:20px;margin:0 0 16px;">
           <li style="margin-bottom:4px;">Print it out or open it in any PDF app</li>
           <li style="margin-bottom:4px;">Write down everything you spend for 7 days</li>
           <li>Check your totals at the end — you'll be surprised</li>
         </ol>
 
-        <p style="color:#2C2C2C;font-size:14px;margin:16px 0 0;">If anything doesn't work or you have questions, just <a href="https://wa.me/27615295698" style="color:#25D366;font-weight:600;text-decoration:none;">WhatsApp us</a> — we're here to help.</p>
+        <p style="color:#241a2b;font-size:14px;margin:16px 0 0;">If anything doesn't work or you have questions, reply to this email and we'll help.</p>
       </div>
 
       <div style="margin-top:24px;padding:16px;background:#fff;border:1px solid #e5e7eb;border-radius:12px;text-align:center;">
-        <p style="color:#0d4f4f;font-size:14px;font-weight:600;margin:0 0 8px;">Stay tuned!</p>
-        <p style="color:#6b7280;font-size:13px;margin:0;">We're putting the finishing touches on our full range of budget planners — debt trackers, savings goals, couples planners, and more. You'll be the first to know when they drop.</p>
+        <p style="color:#241a2b;font-size:14px;font-weight:600;margin:0 0 8px;">Stay tuned!</p>
+        <p style="color:#5c5263;font-size:13px;margin:0;">We're putting the finishing touches on our full range of budget planners — debt trackers, savings goals, couples planners, and more. You'll be the first to know when they drop.</p>
       </div>
 
       <div style="text-align:center;margin-top:24px;">
-        <p style="color:#6b7280;font-size:11px;">randandcents.co.za</p>
+        <p style="color:#5c5263;font-size:11px;">randandcents.co.za</p>
       </div>
     </div>
   `;

@@ -1,99 +1,68 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
-import { quizQuestions, getQuizResult } from "@/data/quiz";
-import type { QuizResult } from "@/data/quiz";
+import { useEffect, useRef, useState } from "react";
+import PlannerCover from "@/components/PlannerCover";
+import { getProduct } from "@/data/products";
+import { getQuizResult, quizQuestions } from "@/data/quiz";
 
 export default function QuizPage() {
-  const [current, setCurrent] = useState(0);
+  const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<Record<number, string>>({});
-  const [result, setResult] = useState<QuizResult | null>(null);
+  const heading = useRef<HTMLHeadingElement>(null);
+  const moved = useRef(false);
 
-  const question = quizQuestions[current];
+  // Move focus to the new question so keyboard and screen reader users land on it.
+  useEffect(() => {
+    if (moved.current) heading.current?.focus();
+  }, [step]);
 
-  function handleAnswer(value: string) {
-    const updated = { ...answers, [question.id]: value };
-    setAnswers(updated);
+  const go = (n: number) => { moved.current = true; setStep(n); };
+  const total = quizQuestions.length;
 
-    if (current < quizQuestions.length - 1) {
-      setCurrent(current + 1);
-    } else {
-      setResult(getQuizResult(updated));
-    }
-  }
-
-  function restart() {
-    setCurrent(0);
-    setAnswers({});
-    setResult(null);
-  }
-
-  if (result) {
+  if (step >= total) {
+    const result = getQuizResult(answers);
+    const product = getProduct(result.recommendedSlug);
     return (
-      <div className="mx-auto max-w-2xl px-4 py-16 sm:px-6 sm:py-24">
-        <div className="rounded-2xl border border-[var(--card-border)] bg-[var(--card)] p-8 text-center shadow-sm">
-          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[var(--success)]/10 text-3xl">
-            &#10003;
-          </div>
-          <h1 className="mt-6 text-2xl font-bold text-[var(--primary)]">{result.title}</h1>
-          <p className="mt-4 text-[var(--text-light)]">{result.description}</p>
-          <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:justify-center">
-            <Link
-              href={`/products/${result.recommendedSlug}`}
-              className="rounded-lg bg-[var(--accent)] px-6 py-3 font-semibold text-white hover:opacity-90 transition-opacity"
-            >
-              View {result.recommendedName}
-            </Link>
-            <button
-              onClick={restart}
-              className="rounded-lg border border-[var(--card-border)] px-6 py-3 font-semibold text-[var(--primary)] hover:bg-gray-50 transition-colors"
-            >
-              Retake Quiz
-            </button>
+      <section className="flex-1 bg-sky">
+        <div className="wrap grid items-center gap-10 py-14 md:grid-cols-[minmax(0,18rem)_1fr] lg:gap-20 lg:py-24">
+          <PlannerCover slug={result.recommendedSlug} className="mx-auto w-52 md:w-full" />
+          <div>
+            <h1 ref={heading} tabIndex={-1} className="!text-[clamp(2.2rem,1.5rem+2.6vw,3.6rem)] outline-none">{result.title}</h1>
+            <p className="mt-4 max-w-[56ch] text-lg text-ink-soft">{result.description}</p>
+            {product?.comingSoon && <p className="mt-4 max-w-[56ch] text-lg">It isn&apos;t on sale yet, so begin with the free 7-day planner. It uses the same daily pages.</p>}
+            <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4">
+              {product?.comingSoon && <Link href="/free" className="btn btn-orange">Get the free 7-day planner</Link>}
+              <Link href={`/products/${result.recommendedSlug}`} className={product?.comingSoon ? "link" : "btn btn-orange"}>Look at the {result.recommendedName}</Link>
+              <button onClick={() => { setAnswers({}); go(0); }} className="link">Start again</button>
+            </div>
           </div>
         </div>
-      </div>
+      </section>
     );
   }
 
+  const q = quizQuestions[step];
   return (
-    <div className="mx-auto max-w-2xl px-4 py-16 sm:px-6 sm:py-24">
-      <div className="text-center">
-        <h1 className="text-3xl font-bold text-[var(--primary)]">Find Your Perfect Planner</h1>
-        <p className="mt-3 text-[var(--text-light)]">Answer 4 quick questions and we&apos;ll recommend the right one for you.</p>
-      </div>
-
-      {/* Progress */}
-      <div className="mt-10 flex gap-2">
-        {quizQuestions.map((_, i) => (
-          <div
-            key={i}
-            className={`h-2 flex-1 rounded-full transition-colors ${
-              i <= current ? "bg-[var(--accent)]" : "bg-[var(--card-border)]"
-            }`}
-          />
-        ))}
-      </div>
-
-      {/* Question */}
-      <div className="mt-10 rounded-2xl border border-[var(--card-border)] bg-[var(--card)] p-8 shadow-sm">
-        <p className="text-sm font-medium text-[var(--text-light)]">
-          Question {current + 1} of {quizQuestions.length}
-        </p>
-        <h2 className="mt-2 text-xl font-bold text-[var(--primary)]">{question.question}</h2>
-        <div className="mt-6 space-y-3">
-          {question.options.map((opt) => (
-            <button
-              key={opt.value}
-              onClick={() => handleAnswer(opt.value)}
-              className="w-full rounded-xl border border-[var(--card-border)] px-5 py-4 text-left font-medium text-[var(--primary)] transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent)]/5"
-            >
-              {opt.label}
+    <section className="flex-1 bg-sky">
+      <div className="wrap max-w-[52rem] py-14 lg:py-20">
+        <div className="flex items-center justify-between gap-4">
+          <p className="font-bold">Question {step + 1} of {total}</p>
+          {step > 0 && <button onClick={() => go(step - 1)} className="link">Back</button>}
+        </div>
+        <div className="mt-3 flex gap-1.5" aria-hidden="true">
+          {quizQuestions.map((_, i) => <span key={i} className={`h-3 flex-1 rounded-[3px] border-2 border-ink ${i <= step ? "bg-r200" : "bg-white"}`} />)}
+        </div>
+        <h1 ref={heading} tabIndex={-1} className="mt-10 !text-[clamp(1.9rem,1.4rem+2.2vw,3.2rem)] outline-none">{q.question}</h1>
+        <div className="mt-8 grid gap-3">
+          {q.options.map((o) => (
+            <button key={o.value} onClick={() => { setAnswers({ ...answers, [q.id]: o.value }); go(step + 1); }}
+              className={`min-h-[3.75rem] rounded-[0.6rem] border-[2.5px] border-ink px-5 py-3 text-left text-lg font-semibold leading-snug hover:bg-r200 ${answers[q.id] === o.value ? "bg-r200" : "bg-white"}`}>
+              {o.label}
             </button>
           ))}
         </div>
       </div>
-    </div>
+    </section>
   );
 }

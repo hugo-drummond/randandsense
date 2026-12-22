@@ -58,7 +58,7 @@ export async function GET(req: NextRequest) {
   if (!SECRET || !STORAGE_BASE) {
     console.error("Download route misconfigured: DOWNLOAD_SECRET or DOWNLOADS_BASE_URL is unset");
     return NextResponse.json(
-      { error: "Downloads are temporarily unavailable. Contact us on WhatsApp and we'll send your file." },
+      { error: "Downloads are temporarily unavailable. Email hello@randandcents.co.za and we'll send your file." },
       { status: 503 },
     );
   }
@@ -71,7 +71,7 @@ export async function GET(req: NextRequest) {
   const data = verifyToken(token);
   if (!data) {
     return NextResponse.json(
-      { error: "Invalid or expired download link. Contact us on WhatsApp for help." },
+      { error: "Invalid or expired download link. Email hello@randandcents.co.za for help." },
       { status: 403 },
     );
   }
@@ -93,7 +93,7 @@ export async function GET(req: NextRequest) {
   if (!upstream.ok) {
     console.error(`Download fetch failed for ${safeSlug}: ${upstream.status}`);
     return NextResponse.json(
-      { error: "We couldn't retrieve your file. Contact us on WhatsApp and we'll send it over." },
+      { error: "We couldn't retrieve your file. Email hello@randandcents.co.za and we'll send it over." },
       { status: 502 },
     );
   }

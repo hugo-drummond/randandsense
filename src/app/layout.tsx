@@ -1,20 +1,21 @@
 import type { Metadata } from "next";
-import { Geist } from "next/font/google";
+import { Dela_Gothic_One, Rethink_Sans } from "next/font/google";
 import Script from "next/script";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import WhatsAppButton from "@/components/WhatsAppButton";
 import { BasketProvider } from "@/context/BasketContext";
 
-const geist = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
+const heading = Dela_Gothic_One({ variable: "--font-heading", weight: "400", subsets: ["latin"] });
+const body = Rethink_Sans({ variable: "--font-body", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Rands and Sense — Budget Planners for South Africa",
-  description: "Digital budget planners and trackers in Rands. Works with GoodNotes, OneNote, Notability, or print at home. Get your money sorted.",
+  title: "Rands and Sense: budget planners for South Africa",
+  description: "Budget planners in rand that run from payday to payday. Start with the free 7-day planner. Print it at home or fill it in on your tablet.",
   openGraph: {
     title: "Rands and Sense",
-    description: "Digital budget planners for South Africans who want to get their money sorted.",
+    description: "Make your money last until the 25th. Budget planners in rand, made in South Africa.",
     type: "website",
     url: "https://randandcents.co.za",
     images: [{ url: "/images/og-image.png", width: 1200, height: 630 }],
@@ -25,7 +26,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${geist.variable} h-full antialiased`}>
+    <html lang="en-ZA" className={`${heading.variable} ${body.variable} h-full`}>
       <head>
         <Script src="https://www.googletagmanager.com/gtag/js?id=G-YT8EK1NN82" strategy="afterInteractive" />
         <Script id="gtag-init" strategy="afterInteractive">{`
@@ -44,12 +45,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               "@type": "Organization",
               name: "Rands and Sense",
               url: "https://randandcents.co.za",
-              logo: "https://randandcents.co.za/images/logo-sm.png",
+              logo: "https://randandcents.co.za/images/brand/logo.png",
               description: "Digital budget planners for South Africans. Download instantly, priced in Rands.",
               contactPoint: {
                 "@type": "ContactPoint",
                 contactType: "customer support",
-                telephone: "+27615295698",
+                email: "hello@randandcents.co.za",
                 availableLanguage: "English",
               },
               sameAs: [
@@ -64,8 +65,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Header />
           <main className="flex-1">{children}</main>
           <Footer />
-          <WhatsAppButton />
         </BasketProvider>
+        <Analytics />
       </body>
     </html>
   );

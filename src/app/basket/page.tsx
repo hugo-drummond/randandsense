@@ -2,98 +2,49 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useBasket } from "@/context/BasketContext";
 import CheckoutModal from "@/components/CheckoutModal";
+import PlannerCover from "@/components/PlannerCover";
+import { useBasket } from "@/context/BasketContext";
 
 export default function BasketPage() {
   const { items, removeItem, clearBasket, totalPrice, getProduct } = useBasket();
+  const list = items.map((i) => getProduct(i.slug)).filter((p) => p !== undefined);
+  const total = `R${Math.round(totalPrice / 100)}`;
 
-  if (items.length === 0) {
+  if (list.length === 0)
     return (
-      <div className="px-4 py-20 text-center">
-        <div className="mx-auto max-w-md">
-          <svg className="mx-auto h-16 w-16 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
-          </svg>
-          <h1 className="mt-4 text-2xl font-bold text-[var(--primary)]">Your basket is empty</h1>
-          <p className="mt-2 text-[var(--text-light)]">Browse our planners and add something you like.</p>
-          <Link href="/products" className="mt-6 inline-block rounded-xl bg-[var(--accent)] px-8 py-3 font-bold text-white hover:opacity-90">
-            Browse Products
-          </Link>
+      <section className="flex-1 overflow-hidden bg-r200">
+        <div className="wrap grid items-end gap-8 pt-14 md:grid-cols-[1.3fr_1fr] lg:pt-20">
+          <div className="pb-6 md:pb-20">
+            <h1>Nothing in here yet</h1>
+            <p className="mt-5 max-w-[40ch] text-xl leading-snug">That&apos;s one way to stick to a budget.</p>
+            <Link href="/products" className="btn btn-ink mt-7">Look at the planners</Link>
+          </div>
+          <Image src="/images/brand/broke.webp" alt="" width={661} height={1422} loading="eager" sizes="240px" className="mx-auto -mb-20 h-auto w-44 md:w-60" />
         </div>
-      </div>
+      </section>
     );
-  }
 
   return (
-    <div className="px-4 py-8">
-      <div className="mx-auto max-w-3xl">
-        <h1 className="text-2xl font-bold text-[var(--primary)]">Your Basket</h1>
-        <p className="mt-1 text-sm text-[var(--text-light)]">{items.length} item{items.length !== 1 ? "s" : ""}</p>
-
-        <div className="mt-6 space-y-4">
-          {items.map((item) => {
-            const product = getProduct(item.slug);
-            if (!product) return null;
-            return (
-              <div key={item.slug} className="flex items-center gap-4 rounded-xl border border-[var(--card-border)] bg-white p-4">
-                <Link href={`/products/${product.slug}`} className="relative h-20 w-16 shrink-0 overflow-hidden rounded-lg bg-[#f5f5f0]">
-                  <Image src={product.image} alt={product.name} fill className="object-contain" sizes="64px" />
-                </Link>
-                <div className="flex-1">
-                  <Link href={`/products/${product.slug}`} className="font-semibold text-[var(--primary)] hover:underline">{product.name}</Link>
-                  <p className="text-xs text-[var(--text-light)]">{product.shortDescription}</p>
-                </div>
-                <div className="text-right">
-                  <p className="text-lg font-bold text-[var(--accent)]">{product.displayPrice}</p>
-                  <button
-                    onClick={() => removeItem(item.slug)}
-                    className="mt-1 text-xs text-red-500 hover:underline"
-                  >
-                    Remove
-                  </button>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-
-        {/* Order summary */}
-        <div className="mt-8 rounded-xl border border-[var(--card-border)] bg-white p-6">
-          <h2 className="text-lg font-bold text-[var(--primary)]">Order Summary</h2>
-          <div className="mt-4 space-y-2">
-            {items.map((item) => {
-              const product = getProduct(item.slug);
-              if (!product) return null;
-              return (
-                <div key={item.slug} className="flex justify-between text-sm">
-                  <span className="text-[var(--text-light)]">{product.name}</span>
-                  <span className="font-medium">{product.displayPrice}</span>
-                </div>
-              );
-            })}
-          </div>
-          <div className="mt-4 flex justify-between border-t border-[var(--card-border)] pt-4">
-            <span className="text-lg font-bold text-[var(--primary)]">Total</span>
-            <span className="text-lg font-bold text-[var(--accent)]">R{Math.round(totalPrice / 100)}</span>
-          </div>
-
-          <div className="mt-4">
-            <CheckoutModal slugs={items.map((i) => i.slug).join(",")} displayPrice={`R${Math.round(totalPrice / 100)}`} />
-          </div>
-          <p className="mt-2 text-center text-xs text-[var(--text-light)]">
-            Instant download · Secure payment
-          </p>
-
-          <div className="mt-4 flex items-center justify-between">
-            <button onClick={clearBasket} className="text-xs text-red-500 hover:underline">
-              Clear basket
-            </button>
-            <Link href="/products" className="text-xs text-[var(--accent)] hover:underline">
-              Continue shopping
-            </Link>
-          </div>
-        </div>
+    <div className="wrap max-w-[56rem] py-14 lg:py-20">
+      <h1>Your basket</h1>
+      <ul className="mt-10">
+        {list.map((p) => (
+          <li key={p.slug} className="grid grid-cols-[4.5rem_1fr_auto] items-center gap-5 border-b-2 border-ink/15 py-5">
+            <PlannerCover slug={p.slug} />
+            <div>
+              <Link href={`/products/${p.slug}`} className="text-lg font-bold hover:underline">{p.name}</Link>
+              <button onClick={() => removeItem(p.slug)} className="mt-1 block py-1 underline underline-offset-4" aria-label={`Remove ${p.name}`}>Remove</button>
+            </div>
+            <span className="text-lg font-bold">{p.displayPrice}</span>
+          </li>
+        ))}
+      </ul>
+      <div className="mt-8 ml-auto max-w-[24rem]">
+        <p className="flex items-baseline justify-between"><span className="text-lg font-bold">Total</span><span className="font-display text-4xl">{total}</span></p>
+        <div className="mt-5"><CheckoutModal slugs={list.map((p) => p.slug).join(",")} displayPrice={total} /></div>
+        <p className="mt-3 text-[0.95rem] text-ink-soft">Pay by card through Yoco. The PDFs come by email.</p>
+        <div className="mt-5 flex justify-between"><Link href="/products" className="link">Keep looking</Link><button onClick={clearBasket} className="underline underline-offset-4">Empty the basket</button></div>
       </div>
     </div>
   );
