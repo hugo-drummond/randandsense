@@ -72,7 +72,7 @@ export async function POST(req: NextRequest) {
     const { data, error } = await resend.emails.send({
       from: FROM,
       to: email,
-      subject: "Where your money goes this week",
+      subject: "Your 7-day budget planner",
       html,
       text,
     });
