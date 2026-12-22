@@ -45,8 +45,9 @@ export default function FreePlannerForm() {
   if (state === "sent")
     return (
       <div role="status">
-        <h3 className="!text-2xl">Your planner is on its way</h3>
-        <p className="mt-2">We sent it to <strong className="break-all">{email}</strong>. If it isn&apos;t there in a few minutes, look in your spam folder.</p>
+        <h3 className="!text-2xl">Your planner is ready</h3>
+        <a href="/downloads/free-7-day-planner.pdf" download="7-day-budget-planner.pdf" className="btn btn-ink mt-4">Download the planner</a>
+        <p className="mt-4">We also sent a copy to <strong className="break-all">{email}</strong>. If you can&apos;t see it, look in your Promotions or spam folder.</p>
         {marketing && (
           <p className="mt-2">
             {subscribed ? "You're also on the list for budget tips and new planners." : `We couldn't add you to the list for new planners. Write to ${EMAIL} and we'll add you.`}
