@@ -54,7 +54,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 availableLanguage: "English",
               },
               sameAs: [
-                "https://www.tiktok.com/@randandsense",
+                "https://www.tiktok.com/@randsandsensesa",
+                "https://www.youtube.com/@randsandsenseza",
                 "https://www.instagram.com/randsandcent/",
                 "https://www.facebook.com/profile.php?id=61573251336063",
               ],
