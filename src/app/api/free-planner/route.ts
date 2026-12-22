@@ -49,47 +49,32 @@ export async function POST(req: NextRequest) {
 
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://randandcents.co.za";
 
-  const html = `
-    <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;max-width:500px;margin:0 auto;padding:20px;">
-      <div style="text-align:center;margin-bottom:24px;">
-        <h1 style="color:#241a2b;font-size:24px;margin:0;">Rands and Sense</h1>
-      </div>
+  const link = `${baseUrl}/downloads/free-7-day-planner.pdf`;
 
-      <div style="background:#e9f2fa;border-radius:12px;padding:24px;">
-        <p style="color:#241a2b;font-size:15px;margin:0 0 16px;">Hey!</p>
-        <p style="color:#241a2b;font-size:15px;margin:0 0 8px;">Here's your free 7-day budget planner. Hope you like it!</p>
-
-        <div style="text-align:center;padding:20px 0;">
-          <a href="${baseUrl}/downloads/free-7-day-planner.pdf" style="display:inline-block;padding:14px 36px;background:#ffa62b;color:#241a2b;border-radius:8px;text-decoration:none;font-weight:600;font-size:16px;">Download Your Planner</a>
-        </div>
-
-        <p style="color:#241a2b;font-size:14px;margin:0 0 8px;">Quick tips to get started:</p>
-        <ol style="color:#5c5263;font-size:13px;padding-left:20px;margin:0 0 16px;">
-          <li style="margin-bottom:4px;">Print it out or open it in any PDF app</li>
-          <li style="margin-bottom:4px;">Write down everything you spend for 7 days</li>
-          <li>Check your totals at the end</li>
-        </ol>
-
-        <p style="color:#241a2b;font-size:14px;margin:16px 0 0;">If anything doesn't work or you have questions, reply to this email and we'll help.</p>
-      </div>
-
-      ${marketing === true ? `<div style="margin-top:24px;padding:16px;background:#fff;border:1px solid #e5e7eb;border-radius:12px;text-align:center;">
-        <p style="color:#241a2b;font-size:14px;font-weight:600;margin:0 0 8px;">You're on the list</p>
-        <p style="color:#5c5263;font-size:13px;margin:0;">We'll send you budget tips and tell you when the new planners are ready. To stop, reply to any email with "unsubscribe".</p>
-      </div>` : ""}
-
-      <div style="text-align:center;margin-top:24px;">
-        <p style="color:#5c5263;font-size:11px;">randandcents.co.za</p>
-      </div>
-    </div>
-  `;
+  // Written as a plain letter on purpose: cards, buttons and "free" subjects land in Gmail's Promotions tab.
+  const paragraphs = [
+    "Hi,",
+    "Here's the 7-day budget planner you asked for:",
+    link,
+    "Print it, or open it on your phone. For the next 7 days, write down everything you spend, even the small things. On day 7, add it up and see where the money went.",
+    ...(marketing === true
+      ? ["You also asked for budget tips, so I'll send you those, and tell you when new planners are ready. If you'd rather not get them, reply \"stop\"."]
+      : []),
+    "If the link doesn't work or you have a question, just reply to this email.",
+    "Rands and Sense",
+  ];
+  const text = paragraphs.join("\n\n");
+  const html = paragraphs
+    .map((p) => `<p>${p === link ? `<a href="${link}">${link}</a>` : p}</p>`)
+    .join("\n");
 
   try {
     const { data, error } = await resend.emails.send({
       from: FROM,
       to: email,
-      subject: "Your free budget planner is here!",
+      subject: "Your 7-day budget planner",
       html,
+      text,
     });
 
     if (error) {
