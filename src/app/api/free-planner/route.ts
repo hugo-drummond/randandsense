@@ -33,11 +33,12 @@ export async function POST(req: NextRequest) {
   }
 
   // Verify reCAPTCHA
-  if (recaptchaToken && process.env.RECAPTCHA_SECRET_KEY) {
+  const recaptchaSecret = process.env.RECAPTCHA_SECRET_KEY?.trim();
+  if (recaptchaToken && recaptchaSecret) {
     const captchaResp = await fetch("https://www.google.com/recaptcha/api/siteverify", {
       method: "POST",
       headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: `secret=${process.env.RECAPTCHA_SECRET_KEY}&response=${recaptchaToken}`,
+      body: new URLSearchParams({ secret: recaptchaSecret, response: recaptchaToken }),
     });
     const captchaData = await captchaResp.json();
     if (!captchaData.success || captchaData.score < 0.3) {

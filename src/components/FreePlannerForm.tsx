@@ -5,14 +5,28 @@ import Script from "next/script";
 import { useId, useState } from "react";
 import { EMAIL } from "@/lib";
 
-const SITE_KEY = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY || "";
+// Trimmed because a line break saved with the key makes Google reject it.
+const SITE_KEY = (process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY || "").trim();
 
 type Captcha = { ready: (cb: () => void) => void; execute: (key: string, o: { action: string }) => Promise<string> };
 
 async function captchaToken(): Promise<string> {
   const g = (window as unknown as { grecaptcha?: Captcha }).grecaptcha;
   if (!SITE_KEY || !g) return "";
-  return new Promise((resolve, reject) => g.ready(() => g.execute(SITE_KEY, { action: "free_planner" }).then(resolve, reject)));
+  return new Promise((resolve, reject) => {
+    // ready() never calls back if Google's script stalls, and execute() can throw instead of rejecting.
+    // Either way, reject so the form shows its error rather than staying on "Sending your planner".
+    const timer = setTimeout(() => reject(new Error("reCAPTCHA timed out")), 10_000);
+    g.ready(async () => {
+      try {
+        resolve(await g.execute(SITE_KEY, { action: "free_planner" }));
+      } catch (err) {
+        reject(err);
+      } finally {
+        clearTimeout(timer);
+      }
+    });
+  });
 }
 
 export default function FreePlannerForm() {
